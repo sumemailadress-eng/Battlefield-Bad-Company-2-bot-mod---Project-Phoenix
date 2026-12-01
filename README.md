@@ -1,4 +1,4 @@
-# Project Phoenix â€” bots for Battlefield: Bad Company 2
+# Project Phoenix - MP bots for Battlefield: Bad Company 2
 
 Phoenix adds AI soldiers to a **BF-Portable Bad Company 2 dedicated server**, so you can play full matches offline or on a LAN.
 It doesn't change any game files. A small DLL is loaded into the running server, where it creates native AI players
