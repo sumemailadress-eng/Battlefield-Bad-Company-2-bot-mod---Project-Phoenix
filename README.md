@@ -1,4 +1,4 @@
-# Project Phoenix — bots for Battlefield: Bad Company 2
+# Project Phoenix â€” bots for Battlefield: Bad Company 2
 
 Phoenix adds AI soldiers to a **BF-Portable Bad Company 2 dedicated server**, so you can play full matches offline or on a LAN.
 It doesn't change any game files. A small DLL is loaded into the running server, where it creates native AI players
@@ -6,8 +6,9 @@ and drives them through the same input path the game's own AI uses. Bots capture
 tanks, jeeps, quads and boats, fly helicopters, man stationary guns, revive, repair and resupply. They also learn each map
 as they play it.
 
-Current version: **2.0.0**. Most Conquest maps now have full vehicle support, with better bot
-navigation and combat. The full history is in [CHANGELOG.md](CHANGELOG.md), and the engine reverse-engineering notes
+**Version 3.0. Conquest is currently the only fully supported main game mode.** More improvements are on the way.
+
+The full history is in [CHANGELOG.md](CHANGELOG.md), and the engine reverse-engineering notes
 are in [docs/ENGINE-NOTES.md](docs/ENGINE-NOTES.md).
 
 > Phoenix is a fan project for preserving and playing a game whose official servers are gone. It needs your own
@@ -16,14 +17,35 @@ are in [docs/ENGINE-NOTES.md](docs/ENGINE-NOTES.md).
 
 ---
 
-## Test the scoreboard
+## Squad orders and rides in 2.0.14
 
-1. Close any older Phoenix server instance and start this build with **Phoenix-Classic-Launcher.exe**. Set the server and game paths if prompted and join a local match. Three or four bots per team are enough.
-2. Once the bots spawn, get a kill or let a bot kill you. Open **Tab** and take a screenshot or note which names appear.
-3. While the match is running, double-click **Check-Scoreboard.bat**. It reads the server's admin player list and saves it under `reports\scoreboard-rcon-*.txt`. It checks BF-Portable server 1. To check another instance, pass its number with `-ScoreboardServer` when running `Phoenix-Launcher.ps1`.
-4. Keep that report and the latest `reports\<run>\runtime.log` with your Tab result. The `scoreboard probe:` rows show the server roster, the network slot, and whether each identity is set. The report also records when the admin list is unavailable.
+Join a squad with Phoenix bots. On foot, aim at a flag or M-COM and press the order key (default Q). Phoenix uses the human order input and sight direction. You can also type `!order A` in squad chat, substituting the objective letter shown on the map. The order persists through capture until another objective is ordered, the issuer leaves the squad, or the objective disappears.
 
-The test build gathers evidence about the missing Tab rows. The backend account script was part of an earlier identity experiment and is optional for this test. For a gameplay check, watch infantry enter saved routes around buildings and on stairs. Set `VerifyFootRoutes=0` in `phoenix.ini` and restart if you want to compare the old route entry behavior.
+Aim at a nearby friendly bot-driven jeep or other ground transport and press Q, or type `!ride` in team chat. A driver with a spare passenger seat and a reachable shoulder within walking distance pulls over, waits up to 14 seconds after stopping, and resumes the route when you board. Chat acknowledgments use BotChat.
+
+## Infantry, vehicles and the scoreboard
+
+On a bot-filled server, watch the killfeed while staying away from combat. Each authoritative death is checked against the stock HUD sends. In runtime.log, native and supplemented count recipients for that death. Both are zero when no game client is connected.
+
+US and RU bots use faction-specific names with a class tag, such as Joe McKenny [MEDIC] or Sergey Tchaikovsky [ENGINEER]. Watch the same bot on Tab across a respawn. Its tag follows the applied kit, while its name and rank stay with the player.
+
+- Watch an attack helicopter with an empty gunner seat. A newly deployed friendly bot can join its pilot in flight. Crewed tanks and IFVs can receive gunners too.
+- Watch a named bot through a death and respawn on Tab. A returning bot has priority for its previous network slot. Its match kills, deaths and kill points carry through a replacement player object. Enemy kills use the map's regular kill award.
+- Check several soldiers' primaries on both sides. Choices favor weapons missing from the team. A usable M1 Garand remains a rare choice.
+- On a map with an AH-64 or Mi-28, watch the pilot fire separate rocket inputs during a ground pass and pull away. Tanks facing enemy armour can stop on their route and back off if crowded and their rear is clear.
+- On an infantry route, look for an actual ammo box. A bot with an empty primary checks its pistol, requests ammo through team chat and heads for a live friendly box. It can draw its primary again after a refill. Engineers check their equipped launcher and rounds before engaging vehicles.
+
+## Test teammate supplies
+
+With Equipment=1, carriers check their live weapon slots and look for a human within 55 metres or a bot within 22 metres with health below 90 or at most ten primary rounds in reserve. They approach before deploying. Carriers can also stage bags for humans within 20 metres. With bot chat on, a carrier can tell you when you are within eight metres of its active bag. For an in-game check, stay on foot near a friendly carrier and watch your health or reserve count. With BotChat=1 or 2, a bot recipient can thank its team for an observed bag effect. Human recipients speak for themselves. The runtime log records bag selection, active bag entities, and confirmed changes separately.
+
+## Test ranks and bot chat
+
+Infantry can sprint on clear forward runs over 12 metres. Enemy-spotted callouts require a visible enemy on foot and a fresh native mark credited to the speaking bot. Teams cycle through eight lines per event.
+
+Start a fresh server with Phoenix-Launcher.bat. Each bot name has a repeatable randomized rank from 1 through 50. Check the same name in Squads before and after a respawn. Set RandomRanks=0 in phoenix.ini to use rank 0.
+
+The launcher’s BOT CHAT button cycles through Off, Team, and Team + Banter. Restart the server to apply changes. Team is the default. Team callouts cover low health, low ammo, sustained enemy fire, an open vehicle seat and Rush objectives. A bot can thank a teammate when a deployed friendly ammo box increases its primary reserve or a medkit restores its health. A bot returning near its downed position before a scheduled respawn can thank its reviver. These acknowledgments are addressed to the team. Public banter sometimes calls out another named Phoenix bot after a likely kill.
 
 ---
 
@@ -140,7 +162,7 @@ The test build gathers evidence about the missing Tab rows. The backend account 
 1. Download the latest release zip from the [Releases page](https://github.com/sumemailadress-eng/Battlefield-Bad-Company-2-bot-mod---Project-Phoenix/releases)
    (the `Project-Phoenix-BC2-...zip` under **Assets**) and extract it anywhere, for example next to your BF-Portable
    folder. That zip has `Phoenix-Classic-Launcher.exe`, `Phoenix-Launcher.bat`, `bin\PhoenixBC2.dll` and
-   `bin\PhoenixAttach.exe` ready to run. Since 1.8.3b the programs are in the repository too, so **Code → Download ZIP**
+   `bin\PhoenixAttach.exe` ready to run. Since 1.8.3b the programs are in the repository too, so **Code â†’ Download ZIP**
    and the "Source code" archives also run as they are.
    The release zip includes a `navcache` folder with the maps already surveyed and what the bots learned on them, so
    the first round on those maps starts straight away. It is merged into your `PhoenixNavcache` when the bots attach.
@@ -206,6 +228,8 @@ Every option is commented in the file itself. The settings are read when the bot
 1. Install [Node.js](https://nodejs.org) (LTS) once.
 2. In `Phoenix-Launcher.bat` click **3D MAP + ROUTE EDITOR** (or run `node tools\Map3D\server.js` and open
    http://localhost:8644/). It finds the shared `PhoenixNavcache` by itself. A map appears once the bots have scanned it.
+   **Colour by** defaults to **Map image (game)**. The editor projects the level's overhead image onto the scan.
+   With a game folder selected, the launcher reads higher-resolution images in the background. Reload the map to use them.
 3. Pick **Foot route** or **Vehicle route**, click along the way the bots should go, finish the route and **Save**.
    Foot routes go into `PhoenixNavcache\<map>.froutes`, vehicle routes into `PhoenixNavcache\<map>.vroutes`; the old
    files are backed up in `PhoenixNavcache\backup_3d\` first.

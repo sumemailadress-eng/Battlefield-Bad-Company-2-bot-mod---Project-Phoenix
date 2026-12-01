@@ -1,3 +1,13 @@
+## 3.0
+
+Conquest is currently the only fully supported main game mode. More improvements are on the way.
+
+- Squad bots follow attack and defend orders. Use `!order B` to send your squad to flag B, or `!ride` to request a pickup from a nearby transport.
+- Tank drivers hold boost on climbs and resume their route after a prolonged stop. Vehicle gunners check their aim before firing. Passengers and gunners take over or dismount when the driver leaves.
+- Helicopters engage enemy aircraft and make attack runs against ground targets. Infantry take shorter pauses between bursts and tap the trigger when using a sidearm.
+- US and RU bots have faction-specific names and current class tags. Optional bot chat adds squad callouts and acknowledgments.
+- The 3D route editor displays BC2 minimaps over the terrain so you can follow roads and landmarks when drawing routes.
+
 # Project Phoenix BC2 — changelog (newest first)
 
 Phoenix adds AI soldiers to your BF-Portable BC2 dedicated server without changing any game files.

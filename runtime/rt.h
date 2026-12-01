@@ -4,7 +4,7 @@
 #include "engine.h"
 #include "bc2_observe.h"
 
-#define PHX_VERSION "2.0.0"
+#define PHX_VERSION "3.0"
 #define MAX_BOTS 48
 #define MAX_CPS 16
 #define MAX_SPAWNS 64
@@ -54,6 +54,7 @@ typedef struct PhxConfig {
     int scanMode;           /* 1.7.1 map scanner: no bots, the map is surveyed flat out (ScanMode=1; the launcher sets it) */
     int scoreboardProbe;    /* log a server-side roster for comparison with Tab and RCON */
     int verifyFootRoutes;   /* verify the approach to a saved infantry route before following it */
+    int randomRanks, botChat;
 } PhxConfig;
 extern PhxConfig g_cfg;
 
@@ -73,13 +74,14 @@ typedef struct SpawnPoint {
     float pos[3]; int posValid;
 } SpawnPoint;
 
-typedef struct UnlockChoice { uint32_t slot, resourceId, weapon; char name[64]; } UnlockChoice;
+typedef struct UnlockChoice { uint32_t slot, resourceId, weapon; char name[160]; } UnlockChoice;
 
 typedef struct KitInfo {
     uint32_t asset, data, resourceId;
     int cls;
     char name[64];
     int choiceCount;
+    uint32_t bagData[3];
     UnlockChoice choices[MAX_UNLOCK_CHOICES];
 } KitInfo;
 
@@ -140,6 +142,10 @@ void rt_log(const char *fmt, ...);
 double rt_now(void);   /* seconds */
 
 /* world.c */
+enum { BAG_NONE, BAG_AMMO, BAG_MED };
+void bots_credit_enemy_kill(uint32_t killer,uint32_t victim);
+void bots_note_drop(uint32_t bag,unsigned team,uint32_t owner,int kind);
+void bots_supply_received(int kind, uint32_t receiver, uint32_t soldier, uint32_t bag);
 void world_tick(double now);
 void world_cp_scan_request(void);
 int  world_find_player(uint32_t pointer, uint32_t id);   /* index into g_world.obs.players or -1 */
@@ -148,6 +154,7 @@ int  world_ray_selftest(void);
 int  world_vehicle_read(uint32_t entity, VehicleInfo *v);   /* 1 = still a live vehicle (position refreshed) */
 
 /* bots.c */
+void bots_chat_command(uint32_t player,unsigned id,const char *text,double now);
 void bots_tick(double now, float dt);
 void bots_stop_all(void);
 int bots_stop_step(double now);   /* 1.6.6: staged stop, 1 = done */

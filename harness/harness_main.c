@@ -42,6 +42,9 @@ int main(int argc, char **argv)
     logf_ = fopen(getenv("HLOG") ? getenv("HLOG") : "harness.log", "w");
     if (getenv("PINTEST")) g_cfg.frozenRespawn = 15;
     if (getenv("SCANMODE")) { g_cfg.scanMode = 1; g_cfg.navBudgetMs = 25; }   /* 1.7.1 map scanner */
+    g_cfg.botChat = getenv("BOTCHAT") ? atoi(getenv("BOTCHAT")) : 1;
+    g_cfg.randomRanks = 1;
+    if (getenv("DELETE_ON_DEATH")) g_cfg.keepPlayers = 0;
     mock_init();
     float dt = 1.0f / 30;
     double nextStatus = 0;

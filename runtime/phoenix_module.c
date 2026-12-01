@@ -11,7 +11,7 @@
 #include <math.h>
 #include <wchar.h>
 
-PhxConfig g_cfg = {15, 0, 6.0f, 2, 1, 2.5f, 5.0f, 1, 15, 1, 1.0f, 0, 1, 1, 1, 1, 1, 0, 0, 4, 0, 2, 30.0f, 2, 1, 1, 1.2f, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1};
+PhxConfig g_cfg = {15, 0, 6.0f, 2, 1, 2.5f, 5.0f, 1, 15, 1, 1.0f, 0, 1, 1, 1, 1, 1, 0, 0, 4, 0, 2, 30.0f, 2, 1, 1, 1.2f, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1};
 WCHAR g_rootDir[1024];
 static HMODULE g_module;
 static HANDLE g_logFile = INVALID_HANDLE_VALUE;
@@ -161,6 +161,8 @@ static void load_config(void)
         else if (!_stricmp(k, "RushObjectives")) g_cfg.objectives = x != 0;
         else if (!_stricmp(k, "BotDamage")) g_cfg.botDamage = fmaxf(0.5f, fminf(3.0f, x));
         else if (!_stricmp(k, "ScoreboardNames")) g_cfg.scoreboard = (int)fmaxf(0, fminf(2, x));
+        else if (!_stricmp(k, "RandomRanks")) g_cfg.randomRanks = x != 0;
+        else if (!_stricmp(k, "BotChat")) g_cfg.botChat = (int)fmaxf(0, fminf(2, x));
         else if (!_stricmp(k, "ScoreboardProbe")) g_cfg.scoreboardProbe = x != 0;
         else if (!_stricmp(k, "VerifyFootRoutes")) g_cfg.verifyFootRoutes = x != 0;
         else if (!_stricmp(k, "FrozenRespawn")) g_cfg.frozenRespawn = fmaxf(0, fminf(600, x));
@@ -220,13 +222,158 @@ static void capture_human_kit_flags(void)
     }
 }
 
+typedef void (__attribute__((thiscall)) *BagUpdate)(void *, void *);
+static const uint32_t bagUpdates[] = {0, 0x86dce0, 0x86e230};
+static const uint32_t bagEntries[] = {0, 0x1758914, 0x175845c};
+typedef struct BagSample {
+    uint32_t player, soldier, weapon;
+    float before;
+} BagSample;
+
+static float supply_value(int kind, uint32_t soldier, uint32_t *weapon)
+{
+    if (kind == BAG_AMMO) return (float)eng_primary_reserve(soldier,weapon);
+    float hp;
+    return eng_read(soldier+0x34,&hp,4) && isfinite(hp) ? hp : -1;
+}
+static void observe_bag(int kind, void *object, void *update)
+{
+    uint32_t bag=(uint32_t)object, weak=0, link=0, owner=0, team=0;
+    float timer;
+    BagSample samples[64]; int n=0;
+    if (GetCurrentThreadId()==g_simThread) {
+        static uint32_t lastSeen[3]; static unsigned seen[3];
+        if (lastSeen[kind]!=bag && seen[kind]<12) {
+            rt_log("supplies: active %s entity %08x",kind==BAG_MED?"medkit":"ammo box",bag);
+            lastSeen[kind]=bag; ++seen[kind];
+        }
+    }
+    if (!g_stopRequested && !g_failed && GetCurrentThreadId()==g_simThread &&
+        g_world.obsReady && eng_read(bag+0x220,&timer,4) && timer<=0) {
+        if (eng_u32(bag+0x50,&weak) && eng_ptr(weak) && eng_u32(weak,&link) && eng_ptr(link))
+            owner=link-0xc18;
+        if (!owner && kind==BAG_AMMO && eng_u32(bag+0x1f0,&weak) && eng_ptr(weak) &&
+            eng_u32(weak,&link) && eng_ptr(link)) eng_u32(link-4+0x240,&owner);
+        uint32_t vt;
+        if (eng_ptr(owner) && eng_u32(owner,&vt) && vt==RB(VA_PLAYER_VT)) eng_u32(owner+PL_TEAM,&team);
+        if (team && (kind==BAG_AMMO || (team<=4 && g_world.humans[team]))) bots_note_drop(bag,team,owner,kind);
+        for (int i=0; team && i<g_world.obs.count && n<64; ++i) {
+            const BC2ObservedPlayer *p=&g_world.obs.players[i];
+            uint32_t soldier, weapon=0;
+            if (p->pointer==owner || p->team!=team || !p->soldierValid || p->entry ||
+                !eng_u32(p->pointer+PL_SOLDIER,&soldier) || soldier!=p->controllable) continue;
+            float value=supply_value(kind,soldier,&weapon);
+            if (value<0 || (kind==BAG_MED && (value<=0 || value>=100))) continue;
+            samples[n++]=(BagSample){p->pointer,soldier,weapon,value};
+        }
+    }
+    ((BagUpdate)RB(bagUpdates[kind]))(object,update);
+    for (int i=0; i<n; ++i) {
+        BagSample *p=&samples[i];
+        uint32_t soldier,weapon=0;
+        if (!eng_u32(p->player+PL_SOLDIER,&soldier) || soldier!=p->soldier) continue;
+        float after=supply_value(kind,soldier,&weapon);
+        if (after<=p->before || weapon!=p->weapon) continue;
+        static int logged[3];
+        if (logged[kind]++<30) rt_log("supplies: confirmed %s bag=%08x provider=%08x recipient=%08x %.1f -> %.1f",
+            kind==BAG_MED?"healing":"resupply",bag,owner,p->player,p->before,after);
+        bots_supply_received(kind,p->player,soldier,bag);
+    }
+}
+static void __attribute__((thiscall)) ammo_update(void *bag,void *update) { observe_bag(BAG_AMMO,bag,update); }
+static void __attribute__((thiscall)) medic_update(void *bag,void *update) { observe_bag(BAG_MED,bag,update); }
+/* Stats event 3 carries the victim and credited killer used by player.onKill.
+   AI killers have no login stats agent, and BC2 skips their award. */
+typedef uint32_t (__attribute__((thiscall)) *StatsMessage)(void *,unsigned,unsigned,uint32_t,unsigned);
+static uint32_t __attribute__((thiscall)) score_message(void *listener,unsigned category,unsigned sub,uint32_t event,unsigned flags)
+{
+    uint32_t type,killer,victim;
+    PhxKillFeed feed={0};
+    int active=0;
+    if (!g_stopRequested && GetCurrentThreadId()==g_simThread && category==0x2c &&
+        eng_u32(event+0x88,&type) && type==3 && eng_u32(event+0x90,&killer) &&
+        eng_u32(event+0x94,&victim)) {
+        active=eng_killfeed_begin(&feed,event,killer,victim);
+        bots_credit_enemy_kill(killer,victim);
+    }
+    uint32_t result=((StatsMessage)RB(0xa40d30))(listener,category,sub,event,flags);
+    if (active) {
+        eng_killfeed_finish(&feed);
+        rt_log("killfeed: %u -> %u [%s] native %u supplemented %u allocation failures %u",
+               feed.killer,feed.victim,feed.weapon,feed.count,feed.added,feed.failed);
+    }
+    return result;
+}
+/* Capture short command text from the received BC2 chat event. Execute on
+   the simulation thread, after the normal chat handler has returned. */
+typedef struct PlayerCommand {uint32_t player,id;char text[40];} PlayerCommand;
+static SRWLOCK commandLock=SRWLOCK_INIT;
+static PlayerCommand pendingCommands[64];
+static unsigned commandCount;
+typedef void (__attribute__((thiscall)) *ChatProcess)(void *);
+static void __attribute__((thiscall)) observe_command(void *object)
+{
+    uint32_t ev=(uint32_t)(uintptr_t)object,connection;
+    PlayerCommand cmd={0};
+    if (eng_u32(ev+4,&connection) && eng_ptr(connection) &&
+        eng_u32(connection+0x1610,&cmd.player) && eng_ptr(cmd.player) &&
+        eng_u32(cmd.player+PL_ID,&cmd.id) && eng_string(ev+12,cmd.text,sizeof cmd.text) &&
+        (cmd.text[0]=='!' || !_stricmp(cmd.text,"Need a ride"))) {
+        AcquireSRWLockExclusive(&commandLock);
+        if (commandCount<64) pendingCommands[commandCount++]=cmd;
+        ReleaseSRWLockExclusive(&commandLock);
+    }
+    ((ChatProcess)RB(0x9ce6d0))(object);
+}
+static void process_commands(double now)
+{
+    PlayerCommand batch[64];unsigned count;
+    AcquireSRWLockExclusive(&commandLock);
+    count=commandCount;memcpy(batch,pendingCommands,count*sizeof *batch);commandCount=0;
+    ReleaseSRWLockExclusive(&commandLock);
+    for (unsigned i=0;i<count;++i) bots_chat_command(batch[i].player,batch[i].id,batch[i].text,now);
+}
+static void supply_observers(int install)
+{
+    void **chatEntry=(void **)RB(0x177e4c0);
+    DWORD protection,discard;
+    if (VirtualProtect(chatEntry,sizeof *chatEntry,PAGE_READWRITE,&protection)) {
+        void *stock=(void *)RB(0x9ce6d0);
+        void *prior=InterlockedCompareExchangePointer(chatEntry,install?(void *)observe_command:stock,
+                                                       install?stock:(void *)observe_command);
+        VirtualProtect(chatEntry,sizeof *chatEntry,protection,&discard);
+        if (install) rt_log("commands: human chat observer %s",prior==stock?"ready":"unavailable");
+    }
+    int feedReady=eng_killfeed_install(install);
+    if (install) rt_log("killfeed: native recipient observer %s",feedReady?"ready":"unavailable");
+    void **scoreEntry=(void **)RB(0x177cfe8);
+    void *originalScore=(void *)RB(0xa40d30);
+    DWORD old,ignored;
+    if (VirtualProtect(scoreEntry,sizeof *scoreEntry,PAGE_READWRITE,&old)) {
+        void *prior=InterlockedCompareExchangePointer(scoreEntry,install?(void *)score_message:originalScore,
+            install?originalScore:(void *)score_message);
+        VirtualProtect(scoreEntry,sizeof *scoreEntry,old,&ignored);
+        if (install) rt_log("scoreboard: kill event observer %s",prior==originalScore?"ready":"unavailable");
+    }
+    for (int kind=BAG_AMMO; kind<=BAG_MED; ++kind) {
+        void *wrapper=kind==BAG_MED?(void *)medic_update:(void *)ammo_update;
+        void *original=(void *)RB(bagUpdates[kind]);
+        void **entry=(void **)RB(bagEntries[kind]);
+        DWORD protection,ignored;
+        if (!VirtualProtect(entry,sizeof *entry,PAGE_READWRITE,&protection)) continue;
+        void *prior=InterlockedCompareExchangePointer(entry,install?wrapper:original,install?original:wrapper);
+        VirtualProtect(entry,sizeof *entry,protection,&ignored);
+        if (install) rt_log("supplies: %s effect observer %s",kind==BAG_MED?"medkit":"ammo box",prior==original?"ready":"unavailable");
+    }
+}
+
 static void after_update(void *context, uint32_t manager, float dt, uint32_t thread)
 {
     (void)context;
     if (g_failed || g_stopped) return;
     uint32_t expected = eng_player_manager();
     if (!expected || expected != manager) return;
-    if (!g_simThread) { g_simThread = thread; rt_log("hook: simulation thread %lu, player manager 0x%08lx", (unsigned long)thread, (unsigned long)manager); }
+    if (!g_simThread) { g_simThread = thread; supply_observers(1); rt_log("hook: simulation thread %lu, player manager 0x%08lx", (unsigned long)thread, (unsigned long)manager); }
     if (thread != g_simThread) return;
     double now = rt_now();
     if (!isfinite(dt) || dt <= 0 || dt > 0.25f) dt = (float)fmin(0.1, fmax(0.005, now - g_lastTick));
@@ -234,6 +381,7 @@ static void after_update(void *context, uint32_t manager, float dt, uint32_t thr
     if (g_stopRequested) {   /* 1.6.6: a few ticks - living soldiers are killed first, then their players go */
         if (!bots_stop_step(now)) return;
         rt_log("stop: all bots removed; the hook stays dormant until the server restarts");
+        supply_observers(0);
         InterlockedExchange(&g_stopped, 1);
         return;
     }
@@ -246,6 +394,7 @@ static void after_update(void *context, uint32_t manager, float dt, uint32_t thr
     navg_tick(now);
     rn_tick(now);   /* 1.7.0: the route network */
     double t2 = rt_now();
+    process_commands(now);
     bots_tick(now, dt);
     double t3 = rt_now(), part[3] = {t1 - t0, t2 - t1, t3 - t2};
     for (int k = 0; k < 3; k++) { tSum[k] += part[k]; if (part[k] > tMax[k]) tMax[k] = part[k]; }

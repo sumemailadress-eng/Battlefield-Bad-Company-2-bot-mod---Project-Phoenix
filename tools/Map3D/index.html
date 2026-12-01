@@ -22,7 +22,7 @@ input[type=range]{flex:1;min-width:80px}
 #load{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:8px;display:none}
 a{color:var(--acc)}
 </style>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.min.js","three/addons/":"/three/examples/jsm/"}}</script>
 </head><body>
 <div id="side">
   <h1><span style="color:var(--acc)">PROJECT PHOENIX</span> 3D map</h1><div style="color:var(--mut);font-size:11px;margin:-4px 0 8px">The bots' lidar scan of the map, and the routes they follow</div>
@@ -66,7 +66,7 @@ a{color:var(--acc)}
   <b>Foot routes</b> lead soldiers to an objective: end one at a flag or M-COM. <b>Vehicle routes</b> lead drivers: start one beside the vehicles. Bots stay on them to the end.<br>Saving writes navcache\\&lt;map&gt;.froutes / .vroutes (old copies go to navcache\\backup_3d). The running bots pick them up within 5 s.
   </div>
 </div>
-<div id="view"></div><div id="hud">Load a map</div><div id="load">Loading…</div>
+<div id="view"></div><div id="hud">Load a map</div><div id="load">Loadingâ€¦</div>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -111,9 +111,11 @@ const last = (() => { try { return localStorage.getItem('phx3d.map'); } catch (e
 $('map').value = info.maps.includes(last) ? last : info.live || info.maps[0];
 $('loadBtn').onclick = () => loadMap($('map').value);
 
+let preferredColour = $('cmode').value;
+let firstTexturedView = true;
 async function loadMap(map) {
     if (Object.values(dirty).some(x => x) && !confirm('Routes not saved. Load another map anyway?')) return;
-    $('load').style.display = 'block'; $('load').textContent = 'Loading the scan of ' + map + '…';
+    $('load').style.display = 'block'; $('load').textContent = 'Loading the scan of ' + map + 'â€¦';
     try { localStorage.setItem('phx3d.map', map); } catch (e) {}
     const buf = await (await fetch('/api/cloud?map=' + map)).arrayBuffer();
     const jl = new DataView(buf).getUint32(0, true);
@@ -163,15 +165,21 @@ async function loadMap(map) {
     cloudMat.uniforms.ymin.value = meta.ymin; cloudMat.uniforms.ymax.value = meta.ymax; cloudMat.uniforms.mode.value = +$('cmode').value;
     $('cut').value = 1000; setCut();
     {   // the map's own image, where it was read from the game files; slope colours otherwise
-        const ti = await (await fetch('/api/texinfo?map=' + map)).json().catch(() => null);
-        $('cmodeTex').disabled = !ti;
-        if (ti) {
-            cloudMat.uniforms.tex.value = await new THREE.TextureLoader().loadAsync('/api/teximg?map=' + map);
-            cloudMat.uniforms.texRect.value.set(ti.x0, ti.z0, ti.x1 - ti.x0, ti.z1 - ti.z0); cloudMat.uniforms.texLines.value = ti.lines ? 1 : 0;
-            if ($('cmode').value === '3' && $('sWall').checked) { $('sWall').checked = false; cloudMat.uniforms.show.value.z = 0; }   // (the walls hide the image: back on with the Walls box)
-            cloudMat.uniforms.tex.value.colorSpace = THREE.NoColorSpace;
-            cloudMat.needsUpdate = true;
-        } else if ($('cmode').value === '3') $('cmode').value = '0';
+        const ti = await fetch('/api/texinfo?map=' + map).then(r => r.json()).catch(() => null);
+        const tex = ti && await new THREE.TextureLoader().loadAsync('/api/teximg?map=' + map).catch(() => null);
+        cloudMat.uniforms.tex.value?.dispose();
+        cloudMat.uniforms.tex.value = tex;
+        $('cmodeTex').disabled = !tex;
+        $('cmode').value = preferredColour === '3' && !tex ? '0' : preferredColour;
+        if (tex) {
+            cloudMat.uniforms.texRect.value.set(ti.x0, ti.z0, ti.x1 - ti.x0, ti.z1 - ti.z0);
+            tex.colorSpace = THREE.NoColorSpace;
+            if (firstTexturedView && preferredColour === '3') {
+                $('sWall').checked = false;
+                cloudMat.uniforms.show.value.z = 0;
+                firstTexturedView = false;
+            }
+        }
         cloudMat.uniforms.mode.value = +$('cmode').value; legend();
     }
     $('ply').href = '/api/ply?map=' + map;
@@ -260,7 +268,7 @@ let overFor = null;
 async function buildOver() {
     groups.over.visible = $('sOver').checked;
     if (!$('sOver').checked || !meta || overFor === meta.map) return;
-    const map = meta.map; overFor = map; groups.over.clear(); $('overCount').textContent = '(looking…)';
+    const map = meta.map; overFor = map; groups.over.clear(); $('overCount').textContent = '(lookingâ€¦)';
     const items = await (await fetch('/api/overhead?map=' + map)).json();
     if (!meta || meta.map !== map) return;
     const col = { bridge: new THREE.Color(0xff9ff3), beam: new THREE.Color(0xffa94d), low: new THREE.Color(0xff4757) }, P = [], C = [];
@@ -318,7 +326,7 @@ function buildVehicles() {
     $('vehCount').textContent = vs.length ? '(' + vs.length + ')' : '(none saved yet)';
     const el = $('vehList'); el.innerHTML = vs.length ? '' : 'None yet: the bots save them while this map runs.';
     vs.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(v => {
-        const d = document.createElement('div'); d.innerHTML = '<span class="sw" style="background:#' + VEH_COLORS[vehKind(v.name)].toString(16).padStart(6, '0') + '"></span> ' + vehShort(v.name) + ' · ' + v.p[0].toFixed(0) + ', ' + v.p[2].toFixed(0) + (v.seen > 1 ? ' · seen ' + v.seen + 'x' : '');
+        const d = document.createElement('div'); d.innerHTML = '<span class="sw" style="background:#' + VEH_COLORS[vehKind(v.name)].toString(16).padStart(6, '0') + '"></span> ' + vehShort(v.name) + ' Â· ' + v.p[0].toFixed(0) + ', ' + v.p[2].toFixed(0) + (v.seen > 1 ? ' Â· seen ' + v.seen + 'x' : '');
         d.onclick = () => { controls.target.copy(T(v.p)); camera.position.copy(T(v.p).add(new THREE.Vector3(0, 70, 45))); }; el.appendChild(d);
     });
 }
@@ -355,8 +363,8 @@ function list() {
     routes.forEach((r, i) => {
         if (!$('r' + r.type).checked) return;
         const d = document.createElement('div'); d.className = i === sel ? 'sel' : '';
-        const name = r.type === 'planned' ? `${r.from} → ${r.to}` : r.type === 'veh' ? 'vehicle' + (r.lv ? ' (LearnViewer)' : r.fb ? ' (Fun-Bots)' : '') : r.kind + ' (used ' + r.uses + ')';
-        d.innerHTML = `<span class="sw" style="background:#${routeColor(r).toString(16).padStart(6, '0')}"></span>#${i} ${name} · ${r.pts.length} pts · ${len(r.pts).toFixed(0)} m`;
+        const name = r.type === 'planned' ? `${r.from} â†’ ${r.to}` : r.type === 'veh' ? 'vehicle' + (r.lv ? ' (LearnViewer)' : r.fb ? ' (Fun-Bots)' : '') : r.kind + ' (used ' + r.uses + ')';
+        d.innerHTML = `<span class="sw" style="background:#${routeColor(r).toString(16).padStart(6, '0')}"></span>#${i} ${name} Â· ${r.pts.length} pts Â· ${len(r.pts).toFixed(0)} m`;
         d.onclick = () => { select(i); focusRoute(r); }; el.appendChild(d);
     });
 }
@@ -369,7 +377,7 @@ function updateUI() {
     const d = Object.entries(dirty).filter(([k, v]) => v).map(([k]) => k === 'learn' ? 'learned' : k === 'veh' ? 'vehicle' : k === 'exits' ? 'water exits' : 'spawn/flag');
     $('save').disabled = !d.length; $('dirty').textContent = d.length ? 'changed: ' + d.join(', ') : 'saved';
     const r = sel >= 0 ? routes[sel] : drawing;
-    $('selInfo').textContent = r ? `${drawing ? 'Drawing' : 'Route #' + sel}: ${r.type}${r.from ? ' ' + r.from + ' → ' + r.to : ''}, ${r.pts.length} pts${pick >= 0 ? ', waypoint ' + pick + ' picked' : ''}` + (over.length ? ' · ' + over.join('; ') : '') : over.join('; ');
+    $('selInfo').textContent = r ? `${drawing ? 'Drawing' : 'Route #' + sel}: ${r.type}${r.from ? ' ' + r.from + ' â†’ ' + r.to : ''}, ${r.pts.length} pts${pick >= 0 ? ', waypoint ' + pick + ' picked' : ''}` + (over.length ? ' Â· ' + over.join('; ') : '') : over.join('; ');
     [['tSel', 'sel'], ['tDraw', 'draw'], ['tExit', 'exit']].forEach(([id, k]) => $(id).classList.toggle('on', tool === k));
 }
 function select(i) { sel = i; pick = -1; rebuildRoutes(); updateUI(); }
@@ -482,7 +490,7 @@ function click(e) {
     const p = pickSurface(e); if (p) msg(`x ${p[0].toFixed(1)}, y ${p[1].toFixed(1)}, z ${p[2].toFixed(1)}`);
     if (sel >= 0 && pick < 0) select(-1);
 }
-renderer.domElement.addEventListener('pointermove', e => { if (!meta || down) return; const p = pickSurface(e); hud.textContent = p ? `x ${p[0].toFixed(1)}  y ${p[1].toFixed(1)}  z ${p[2].toFixed(1)}` + (tool === 'draw' ? '  ·  click to add a waypoint, Enter to finish' : tool === 'exit' ? '  ·  click to add / remove a water exit' : '') : (tool === 'draw' ? 'Click the ground to add waypoints' : meta.map); });
+renderer.domElement.addEventListener('pointermove', e => { if (!meta || down) return; const p = pickSurface(e); hud.textContent = p ? `x ${p[0].toFixed(1)}  y ${p[1].toFixed(1)}  z ${p[2].toFixed(1)}` + (tool === 'draw' ? '  Â·  click to add a waypoint, Enter to finish' : tool === 'exit' ? '  Â·  click to add / remove a water exit' : '') : (tool === 'draw' ? 'Click the ground to add waypoints' : meta.map); });
 
 // ---- buttons / keys
 function delPoint() { const r = routes[sel]; if (sel < 0 || pick < 0) return msg('Pick a waypoint first.'); if (r.pts.length <= 2) return msg('A route needs 2 waypoints; delete the route instead.'); snapshot(); r.pts.splice(pick, 1); delete r.len; pick = Math.min(pick, r.pts.length - 1); touch(r.type); routeLine(r, sel); handles(); updateUI(); }
@@ -509,11 +517,11 @@ $('rev').onclick = () => { if (sel < 0) return; snapshot(); const r = routes[sel
 const sw = c => '<span class="sw" style="background:' + c + '"></span> ';
 function legend() {
     const m = +$('cmode').value; if (cloudMat) cloudMat.uniforms.mode.value = m;
-    $('legend').innerHTML = (m === 3 ? "The map's own top-down image, from your game files. Roads show as they do in game." : m === 0 ? sw('#4dc75c') + 'flat (under 6°) ' + sw('#f2d940') + 'gentle slope / stairs ' + sw('#ff8c26') + 'steep ' + sw('#f23333') + 'very steep / ledge (35°+). Brighter = higher up.'
+    $('legend').innerHTML = (m === 3 ? "The map's own top-down image, from your game files. Roads show as they do in game." : m === 0 ? sw('#4dc75c') + 'flat (under 6Â°) ' + sw('#f2d940') + 'gentle slope / stairs ' + sw('#ff8c26') + 'steep ' + sw('#f23333') + 'very steep / ledge (35Â°+). Brighter = higher up.'
         : m === 1 ? sw('#00b3ff') + 'low ' + sw('#40ff80') + sw('#ffe040') + sw('#ff3020') + 'high (within the play area)' : 'Grey, brighter = higher up.')
         + '<br>' + sw('#14337f') + 'water ' + sw('#c47a52') + 'walls / blocked edges';
 }
-$('cmode').onchange = legend; legend();
+$('cmode').onchange = () => { preferredColour = $('cmode').value; legend(); }; legend();
 function floorMode() { const s = +$('fmode').value === 1 && surf; if (surf) surf.visible = !!s; if (cloudMat) cloudMat.uniforms.floorPts.value = s ? 0 : 1; }
 $('fmode').onchange = floorMode;
 // WASD: move over the map (Q / E down / up, Shift faster)
@@ -540,7 +548,7 @@ addEventListener('keydown', e => {
 $('save').onclick = async () => {
     const strip = t => routes.filter(r => r.type === t).map(({ obj, type, ...r }) => r);
     const body = {}; for (const t of ['learn', 'veh', 'planned']) if (dirty[t]) body[t] = strip(t); if (dirty.exits) body.exits = data.exits;
-    $('save').disabled = true; msg('Saving…');
+    $('save').disabled = true; msg('Savingâ€¦');
     const res = await (await fetch('/api/routes?map=' + meta.map, { method: 'POST', body: JSON.stringify(body) })).json();
     if (res.ok) { dirty = { learn: false, veh: false, planned: false, exits: false }; msg('Saved: ' + res.done.join(', ') + '. Running bots pick them up within 5 s.'); } else msg('Save failed: ' + res.error);
     updateUI();

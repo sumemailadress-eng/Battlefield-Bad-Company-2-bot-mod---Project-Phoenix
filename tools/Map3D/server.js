@@ -20,7 +20,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { findOverhead } = require('./overhead.js');   // bridges and beams
 
-const VERSION = '2.0.0';   // (the launcher restarts an older 3D map server it finds running)
+const VERSION = '3.0';   // (the launcher restarts an older 3D map server it finds running)
 const SERVER = path.join(__dirname, '..', '..');   // (the Phoenix folder: tools\Map3D is inside it)
 const PORT = +(process.argv[3] || 8644);
 function iniValue(file, key) {
@@ -181,6 +181,30 @@ function mapLabel(map) {
     const mode = code ? bc2Mode(code) : '';
     return (name || code) + (mode ? ' - ' + mode : '') + (code ? '  [' + code + ']' : '');
 }
+// TerrainData.SizeXZ from the BC2 level assets. The minimap covers the terrain
+// square around its world origin. Its upper left is positive X and positive Z.
+const terrainWidth = {
+    MP_001: 1024, MP_002: 1024, MP_003: 2048, MP_004: 2048, MP_005: 2048,
+    MP_006: 2048, MP_007: 1024, MP_008: 1024, MP_009: 1024, MP_012: 1024,
+    BC1_OASIS: 2048, BC1_HARVEST_DAY: 2048, SP_02: 2048, SP_005: 2048,
+    NAM_MP_002: 1024, NAM_MP_003: 1024, NAM_MP_005: 1024, NAM_MP_006: 1024, NAM_MP_007: 1024
+};
+function mapTexture(map) {
+    const objectives = read(path.join(NAV, map + '.objectives')) || '';
+    const match = objectives.match(/^level +Levels\/([A-Z0-9_]+)\s*$/im) ||
+        mapLabel(map).match(/\[([A-Z0-9_]+)\]/i);
+    if (!match) return null;
+    let key = match[1].toUpperCase().replace(/_?(SDM|CQ|GR|SR)$/, '').replace(/^(NAM_MP_\d+)R$/, '$1');
+    if (key === 'MP_SP_002') key = 'SP_02';
+    if (key === 'MP_SP_005') key = 'SP_005';
+    if (!Object.hasOwn(terrainWidth, key)) return null;
+    const r = terrainWidth[key] / 2;
+    for (const dir of [path.join(__dirname, 'textures'), path.join(SERVER, 'thumbs')]) {
+        const file = path.join(dir, key + '.png');
+        if (fs.existsSync(file)) return {file, bounds: {x0: r, z0: r, x1: -r, z1: -r}};
+    }
+    return null;
+}
 function reportData(map) {   // Phoenix: <map>.objectives (flags / M-COMs / spawns, written by the bots)
     const t = read(path.join(NAV, map + '.objectives')); const flags = [], spawns = []; let name = '';
     if (t) for (const l of t.split(/\r?\n/)) {
@@ -310,15 +334,21 @@ const send = (res, code, type, body) => { res.writeHead(code, { 'Content-Type': 
 const server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://localhost'); const map = safeMap(u.searchParams.get('map'));
     try {
+        if (/^\/three\/(?:build\/three\.module\.min|examples\/jsm\/(?:controls\/OrbitControls|lines\/Line(?:2|Geometry|Material|Segments2|SegmentsGeometry)))\.js$/.test(u.pathname))
+            return send(res, 200, 'text/javascript', fs.readFileSync(path.join(__dirname, u.pathname.slice(1))));
         if (u.pathname === '/' || u.pathname === '/index.html') return send(res, 200, 'text/html; charset=utf-8', fs.readFileSync(path.join(__dirname, 'index.html')));
         if (u.pathname === '/api/maps') {   // every scanned map in navcache, named from its .objectives file
             const maps = fs.readdirSync(NAV).filter(f => f.endsWith('.nav')).map(f => f.slice(0, -4)).filter(safeMap).sort();
             const names = {}; for (const m of maps) { const n = mapLabel(m); if (n) names[m] = n; }
             return send(res, 200, 'application/json', JSON.stringify({ version: VERSION, server: NAV, maps, names, live: liveMap(), limits: LIMITS, features: FEATURES }));
         }
-        // the map's own top-down image, read from this PC's game files (textures\\<map>.jpg + .json: re\\scripts\\fb_minimap.py)
-        if (u.pathname === '/api/texinfo' && map) { return send(res, 200, 'application/json', 'null'); }
-        if (u.pathname === '/api/teximg' && map) return send(res, 200, 'image/jpeg', fs.readFileSync(path.join(__dirname, 'textures', map + '.jpg')));
+        if ((u.pathname === '/api/texinfo' || u.pathname === '/api/teximg') && map) {
+            const texture = mapTexture(map);
+            if (u.pathname === '/api/texinfo')
+                return send(res, 200, 'application/json', JSON.stringify(texture && texture.bounds));
+            if (!texture) return send(res, 404, 'text/plain', 'No overview for this scan');
+            return send(res, 200, 'image/png', fs.readFileSync(texture.file));
+        }
         if (u.pathname === '/api/roads' && map) return send(res, 200, 'application/octet-stream', roadData(map));
         if (u.pathname === '/api/playarea' && map) {   // (none for BC2 yet: <map>.playarea "area <mode> n x z ...")
     const modes = {}; const txt = read(path.join(LEARN, map + '.playarea'));

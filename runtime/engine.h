@@ -140,7 +140,20 @@ uint32_t eng_team_info(void);
 uint32_t eng_spawn_manager(void);
 uint32_t eng_resources(void);
 
+int eng_next_player_slot(uint32_t manager);
 uint32_t eng_allocate_player(uint32_t manager);
+typedef struct PhxKillFeed {
+    struct PhxKillFeed *previous;
+    uint32_t killer,victim,recipients[64];
+    unsigned count,added,failed;
+    char weapon[256];
+    uint8_t headshot;
+    int detail;
+} PhxKillFeed;
+int eng_killfeed_install(int install);
+int eng_killfeed_begin(PhxKillFeed *feed,uint32_t event,uint32_t killer,uint32_t victim);
+void eng_killfeed_finish(PhxKillFeed *feed);
+int eng_rename_bot(uint32_t player,const char *name,int scoreboard);
 void eng_register_player(uint32_t manager, uint32_t player, const PhxName *name);
 void eng_set_team(uint32_t player, uint32_t team);
 void eng_set_ai(uint32_t player, int ai);
@@ -166,6 +179,7 @@ int  eng_silence_spawn_assert(void);
 int  eng_keep_ai_players(int on);
 int  eng_interact(uint32_t interaction, uint32_t soldier);   /* 1 ok, 2 ok after skipping the human-only checks, 0 refused, -1 bad */
 int  eng_interact_why(void);   /* last refusal: 1 soldier/area check, 3 arm animation; +10 = then accepted with the checks skipped */
+int eng_primary_reserve(uint32_t soldier, uint32_t *weapon);
 int  eng_soldier_weapon(uint32_t soldier);                 /* current weapon index: [[soldier+0x2D4]+0x14C], -1 unknown */
 int  eng_soldier_set_weapon(uint32_t soldier, int index);   /* 1.5.1: what ServerPlayer::entityInteract does for humans (AI players skip ServerPlayer::update) */   /* 1.5: dead AI players are kept (like humans) instead of deleted; 0 restores the game's code */
 /* The soldier only gets kit weapons whose unlock bit is set in the player's unlock bitset
@@ -193,6 +207,15 @@ int  eng_set_online_id(uint32_t player, uint32_t idLow, uint32_t idHigh, const c
 void eng_describe_online_id(uint32_t player, char *out, unsigned size);
 int  eng_character_state(uint32_t soldier);                          /* 0 OnGround .. 6 Swimming, -1 unknown */
 int  eng_character_push(uint32_t soldier, float vx, float vy, float vz);   /* overwrite the proxy velocity */   /* physics flags + input block, for logs */
+typedef struct PhxPlayerScore {
+    uint32_t object, manager, ownerToken, record, slot, level;
+    uint32_t savedLevel, totals[31], penalty;
+} PhxPlayerScore;
+void eng_credit_bot_kill(const PhxPlayerScore *score);
+int eng_create_bot_score(uint32_t player, unsigned rank, PhxPlayerScore *score);
+int eng_mark_enemy(uint32_t spotter, uint32_t soldier);
+int eng_send_chat(uint32_t recipient, const char *speaker, const char *line, unsigned channel);
+void eng_release_bot_score(PhxPlayerScore *score);
 void eng_leave_game(uint32_t player);
 int eng_soldier_kill(uint32_t soldier);   /* 1.6.6: 1 = the soldier was given its suicide (dies the normal way) */
 void eng_delete_player(uint32_t manager, uint32_t player);

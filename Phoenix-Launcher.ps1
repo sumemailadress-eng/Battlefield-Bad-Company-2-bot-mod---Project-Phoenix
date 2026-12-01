@@ -12,7 +12,7 @@
 # map list format (a mode line, then "Levels/<map> <rounds>").
 param([string]$Portable = '', [ValidateRange(0, 4)][int]$ScoreboardServer = 0)
 $ErrorActionPreference = 'Continue'
-$Version = '2.0.0'
+$Version = '3.0'
 
 # ---------------------------------------------------------------- launcher settings
 $setPath = Join-Path $PSScriptRoot 'Phoenix-Launcher.ini'
@@ -233,6 +233,28 @@ if ($ScoreboardServer) {
     }
     if ($roster) { $report += @(Format-ScoreboardRoster $roster[0]) }
     else { $report += "RCON player list unavailable. $($s.RconErr)" }
+    $latest = Get-ChildItem -LiteralPath $reportsDir -Filter runtime.log -Recurse -File -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if ($latest) {
+        $snapshot = @()
+        $complete = @()
+        $expected = 0
+        foreach ($line in Get-Content -LiteralPath $latest.FullName -Tail 5000) {
+            if ($line -match 'scoreboard probe: server roster level \d+, (\d+) humans and (\d+) AI') {
+                $expected = [int]$Matches[1] + [int]$Matches[2]
+                $snapshot = @($line)
+            } elseif ($snapshot.Count -gt 0 -and $snapshot.Count -le $expected -and
+                      $line -match 'scoreboard probe: slot \d+ team \d+') {
+                $snapshot += $line
+                if ($snapshot.Count -eq $expected + 1) { $complete = $snapshot }
+            }
+        }
+        if ($complete.Count) {
+            $report += ''
+            $report += "Latest complete Phoenix server roster from $($latest.Directory.Name) (may be from an earlier match or another instance)"
+            $report += $complete
+        }
+    }
     $report | Write-Output
     try {
         New-Item -ItemType Directory -Path $reportsDir -Force -ErrorAction Stop | Out-Null
@@ -609,6 +631,7 @@ $xamlText = @'
                 <Button x:Name="BtnVeh" Style="{StaticResource Btn}" Content="VEHICLES"/>
                 <Button x:Name="BtnHeli" Style="{StaticResource Btn}" Content="HELICOPTERS"/>
                 <Button x:Name="BtnRoutes" Style="{StaticResource Btn}" Content="ROUTES"/>
+                <Button x:Name="BtnChat" Style="{StaticResource Btn}" Content="BOT CHAT"/>
                 <Button x:Name="BtnAutoRoutes" Style="{StaticResource Btn}" Content="AUTO ROUTES"/>
               </WrapPanel>
               <TextBlock Text="TOOLS" Style="{StaticResource Lbl}" Margin="0,6,0,4"/>
@@ -699,7 +722,7 @@ try { $win = [Windows.Markup.XamlReader]::Parse($xamlText) } catch { Write-Host 
 $ui = @{}
 foreach ($nm in 'DotMysql', 'TxtMysql', 'DotWeb', 'TxtWeb', 'WebRow', 'DotRedir', 'TxtRedir', 'DotEmu', 'TxtEmu', 'BtnBackStart', 'BtnBackStop', 'Sub',
     'SelTitle', 'SelName', 'SelPorts', 'SelStatus', 'BtnStart', 'BtnStop', 'BtnRestart', 'BtnRound', 'BtnNext', 'BtnBotsOn', 'BtnAttach', 'BtnDetach',
-    'BtnBotsDn', 'BtnBotsUp', 'TxtBots', 'BtnDiff', 'BtnVeh', 'BtnHeli', 'BtnRoutes', 'BtnAutoRoutes', 'Btn3D', 'BtnScan', 'BtnLearn', 'BtnLog', 'BtnNav', 'BtnIni', 'BtnClassic', 'BtnPaths',
+    'BtnBotsDn', 'BtnBotsUp', 'TxtBots', 'BtnDiff', 'BtnVeh', 'BtnHeli', 'BtnChat', 'BtnRoutes', 'BtnAutoRoutes', 'Btn3D', 'BtnScan', 'BtnLearn', 'BtnLog', 'BtnNav', 'BtnIni', 'BtnClassic', 'BtnPaths',
     'RotCount', 'RotTitle', 'RotMode', 'LstRot', 'BtnPlay', 'BtnUp', 'BtnDown', 'BtnRemove', 'BtnRounds', 'LstModes', 'ChkViet', 'LstMaps', 'BtnAdd', 'BtnReplace', 'BtnAllMode',
     'Log', 'BtnGame', 'MapPreview', 'PreviewNone', 'PreviewName', 'PreviewSub', 'BtnPics') { $ui[$nm] = $win.FindName($nm) }
 foreach ($n in 1..4) { foreach ($p in 'Card', 'CardState', 'CardName', 'CardMap', 'CardPlayers', 'CardBots', 'CardPic', 'CardPicBox') { $ui["$p$n"] = $win.FindName("$p$n") } }
@@ -1121,6 +1144,7 @@ function Update-BotSettings {
     $ui.TxtBots.Text = Ini-Get 'BotsPerTeam' '15'
     $d = [int](Ini-Get 'Difficulty' '2'); $ui.BtnDiff.Content = 'DIFFICULTY: ' + @('', 'EASY', 'NORMAL', 'HARD')[[Math]::Max(1, [Math]::Min(3, $d))]
     $v = [int](Ini-Get 'Vehicles' '2'); $ui.BtnVeh.Content = 'VEHICLES: ' + @('OFF', 'RIDE', 'DRIVE')[[Math]::Max(0, [Math]::Min(2, $v))]
+    $ui.BtnChat.Content = 'BOT CHAT: ' + @('OFF','TEAM','TEAM + BANTER')[[Math]::Min(2,[Math]::Max(0,[int](Ini-Get 'BotChat' '1')))]
     $ui.BtnHeli.Content = 'HELICOPTERS: ' + $(if ((Ini-Get 'Helicopters' '1') -ne '0') { 'ON' } else { 'OFF' })
     $ui.BtnRoutes.Content = 'ROUTES: ' + $(if ((Ini-Get 'Routes' '1') -ne '0') { 'ALWAYS' } else { 'OFF' })
     $ui.BtnAutoRoutes.Content = 'AUTO ROUTES: ' + $(if ((Ini-Get 'AutoRoutes' '1') -ne '0') { 'ON' } else { 'OFF' })
@@ -1182,7 +1206,12 @@ function Find-Node {
     foreach ($p in "$env:ProgramFiles\nodejs\node.exe", "${env:ProgramFiles(x86)}\nodejs\node.exe", (Join-Path $PSScriptRoot 'tools\node\node.exe')) { if ($p -and (Test-Path $p)) { return $p } }
     return $null
 }
+$script:routeTexturesStarted = $false
 function Show-3D {
+    if (!$script:routeTexturesStarted -and $gameExe -and (Load-ThumbsType) -and ![PhoenixThumbs]::Busy) {
+        [PhoenixThumbs]::Start([string[]](Game-Roots), (Join-Path $map3dDir 'textures'), 2048)
+        $script:routeTexturesStarted = $true
+    }
     $url = "http://localhost:$map3dPort/"
     if (Port-Open $map3dPort) {   # a 3D map server from an older version still running: replace it
         $v = $null; try { $v = (Invoke-RestMethod -Uri "$($url)api/maps" -TimeoutSec 3).version } catch {}
@@ -1257,6 +1286,7 @@ $ui.BtnBotsDn.Add_MouseRightButtonUp({ Safe { Ini-Set 'BotsPerTeam' '0' 'Bots'; 
 $ui.BtnBotsUp.Add_MouseRightButtonUp({ Safe { Ini-Set 'BotsPerTeam' '24' 'Bots'; Update-BotSettings } })
 $ui.BtnDiff.Add_Click({ Safe { $d = [int](Ini-Get 'Difficulty' '2') % 3 + 1; Ini-Set 'Difficulty' "$d" 'Bots'; Update-BotSettings; Say "Bot difficulty: $(@('', 'easy', 'normal', 'hard')[$d])$(Bot-Note)." } })
 $ui.BtnVeh.Add_Click({ Safe { $v = ([int](Ini-Get 'Vehicles' '2') + 1) % 3; Ini-Set 'Vehicles' "$v"; Update-BotSettings; Say "Vehicles: $(@('bots stay on foot', 'bots ride as passengers', 'bots drive and ride')[$v])$(Bot-Note)." } })
+$ui.BtnChat.Add_Click({ Safe { $v = ([int](Ini-Get 'BotChat' '1') + 1) % 3; Ini-Set 'BotChat' "$v" 'Behaviour'; Update-BotSettings; Say "Bot chat setting saved$(Bot-Note)." } })
 $ui.BtnHeli.Add_Click({ Safe { $v = $(if ((Ini-Get 'Helicopters' '1') -ne '0') { '0' } else { '1' }); Ini-Set 'Helicopters' $v; Update-BotSettings; Say "Helicopters $(if ($v -eq '1') { 'on' } else { 'off' })$(Bot-Note)." } })
 $ui.BtnRoutes.Add_Click({ Safe { $v = $(if ((Ini-Get 'Routes' '1') -ne '0') { '0' } else { '1' }); Ini-Set 'Routes' $v 'Routes'; Update-BotSettings; Say $(if ($v -eq '1') { "Bots always walk and drive the saved routes$(Bot-Note)." } else { "Saved routes off: bots plan every move on the grid$(Bot-Note)." }) } })
 $ui.BtnAutoRoutes.Add_Click({ Safe { $v = $(if ((Ini-Get 'AutoRoutes' '1') -ne '0') { '0' } else { '1' }); Ini-Set 'AutoRoutes' $v 'Routes'; Update-BotSettings; Say $(if ($v -eq '1') { "Bots plan the missing spawn-to-objective routes themselves$(Bot-Note)." } else { "Only routes you draw in the 3D map are used$(Bot-Note)." }) } })

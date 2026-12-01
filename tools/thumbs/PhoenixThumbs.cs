@@ -107,7 +107,10 @@ public static class PhoenixThumbs
                     pos += got; if (got < d.Length) return;
                     string b = BaseOf(e.Name); if (done.Contains(b)) continue;
                     byte[] png = Thumb(d, size);
-                    if (png != null) { File.WriteAllBytes(Path.Combine(outDir, b + ".png"), png); done.Add(b); Made++; }
+                    if (png != null) { string target = Path.Combine(outDir, b + ".png");
+                        string tmp = target + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                        try { File.WriteAllBytes(tmp, png); if (!File.Exists(target)) File.Move(tmp, target); }
+                        finally { if (File.Exists(tmp)) File.Delete(tmp); } done.Add(b); Made++; }
                 }
             }
         }

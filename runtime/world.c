@@ -273,13 +273,14 @@ static int vehicle_kind(const char *name, int seats)
     static const char *heli[] = {"UH60", "UH-60", "MI24", "MI-24", "MI28", "MI-28", "AH64", "AH-64", "AH60", "BLACK HAWK", "HELI", "HUEY", "UH1", "UH-1", "HIND", "APACHE", "HAVOC", "HAVOK", "BLACKHAWK", "CHOPPER", "LITTLEBIRD"};
     static const char *boat[] = {"BOAT", "PBL", "PBR", "RHIB", "RIB", "JETSKI", "WATER", "PWC"};   /* PWC: Isla Inocentes' jet skis (1.6) */
     static const char *fixed[] = {"UAV", "MORTAR", "ARTILLERY"};
-    static const char *guns[] = {"KORNET", "TOW", "KORD", "X312", "X-312", "STATIONARY", "ZU23", "ZU-23", "HMG", "EMPLACE", "TURRET", "DSHK", "M2HB", "M60_ST", "STATIC"};
+    static const char *guns[] = {"KORNET", "TOW", "KORD", "X312", "X-312", "STATIONARY", "VADS", "XM307", "XM312", "ZU23", "ZU-23", "HMG", "EMPLACE", "TURRET", "DSHK", "M2HB", "M60_ST", "STATIC"};
     static const char *bikes[] = {"QUAD", "ATV", "BIKE", "MOTO"};
     static const char *jets[] = {"UAV", "SU39", "SU-39", "SU25", "SU-25", "A10", "A-10", "F16", "F18", "F35", "MIG", "JET", "AIRSTRIKE", "PLANE"};
     /* the UAV is a small helicopter but a station; the Su-39s are scripted jets that never spawn - neither is for bots */
+    for (unsigned i = 0; i < sizeof boat / sizeof *boat; i++) if (upper_has(name, boat[i])) return VK_BOAT;
     for (unsigned i = 0; i < sizeof jets / sizeof *jets; i++) if (upper_has(name, jets[i])) return VK_FIXED;
     for (unsigned i = 0; i < sizeof heli / sizeof *heli; i++) if (upper_has(name, heli[i])) return VK_HELI;
-    for (unsigned i = 0; i < sizeof boat / sizeof *boat; i++) if (upper_has(name, boat[i])) return VK_BOAT;
+
     for (unsigned i = 0; i < sizeof fixed / sizeof *fixed; i++) if (upper_has(name, fixed[i])) return VK_FIXED;
     for (unsigned i = 0; i < sizeof bikes / sizeof *bikes; i++) if (upper_has(name, bikes[i])) return VK_GROUND;
     for (unsigned i = 0; i < sizeof guns / sizeof *guns; i++) if (upper_has(name, guns[i])) return VK_EMPLACE;
@@ -544,6 +545,12 @@ static void refresh_kits(void)
                         char item[80]; snprintf(item, sizeof item, " %u%s:%s", slot, selectable ? "*" : bundled ? "+" : "", s);
                         if (!strstr(all, item)) allUsed += snprintf(all + allUsed, sizeof all - allUsed, "%s", item);
                     }
+                    char bagPath[160] = "";
+                    eng_string(weapon + ASSET_NAME, bagPath, sizeof bagPath);
+                    const char *leaf = strrchr(bagPath, '/');
+                    leaf = leaf ? leaf + 1 : bagPath;
+                    int kind = !strcmp(leaf, "Ammobox") ? BAG_AMMO : !strcmp(leaf, "MedKit") ? BAG_MED : BAG_NONE;
+                    if (kind) eng_u32(weapon + 0x50, &kit->bagData[kind]);
                     if (!selectable) { notSel++; continue; }
                     if (kit->choiceCount + npend >= MAX_UNLOCK_CHOICES) continue;
                     /* given directly (its data object is appended to the player's selected list) */

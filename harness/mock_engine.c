@@ -158,6 +158,12 @@ int eng_character_ai_mode(uint32_t s) { (void)s; return 2; }
 
 void eng_debug_character(uint32_t s, char *o, unsigned n) { (void)s; snprintf(o, n, "mock"); }
 
+int eng_next_player_slot(uint32_t manager)
+{
+    (void)manager;
+    for (int id=0; id<64; ++id) if (!mp[id].p) return id;
+    return -1;
+}
 uint32_t eng_allocate_player(uint32_t m)
 {
     (void)m; int id = -1; for (int i = 0; i < 64; i++) if (!mp[i].p) { id = i; break; } if (id < 0) return 0;
@@ -165,6 +171,7 @@ uint32_t eng_allocate_player(uint32_t m)
     memset(&mp[id], 0, sizeof mp[id]); mp[id].p = p; W(idTable + id * 4, p);
     roster_add(p); return p;
 }
+int eng_rename_bot(uint32_t p,const char *name,int scoreboard) { (void)scoreboard; mkstr(p+0xc2c,name); return 1; }
 void eng_register_player(uint32_t m, uint32_t p, const PhxName *n) { (void)m; (void)n; WB(p + PL_INGAME, 1);
     uint32_t id = R(p + PL_ID), t = R(p + PL_TEAM); if (id < 64) { if (lastTeamOfId[id] && lastTeamOfId[id] != t) sim_team_switch++; lastTeamOfId[id] = t; } }
 void eng_set_team(uint32_t p, uint32_t t) { W(p + PL_TEAM, t); }
@@ -277,6 +284,8 @@ static void build_vehicles(void)
     /* VODNIK and MI24 have no readable name (like most live BC2 vehicles): the spawner names them */
     const char *nm[5] = {"ID_P_VNAME_HMMWV", "", "ID_P_VNAME_UH60", "", "ID_P_VNAME_HMMWV"};
     const char *bp[5] = {getenv("TANKS") ? "Vehicles/US/M1A2/M1A2" : "Vehicles/US/HMMWV/HMMWV", getenv("TANKS") ? "Vehicles/RU/T90/T90" : "Vehicles/RU/Vodnik/Vodnik", "Vehicles/US/UH60/UH60", "Vehicles/RU/Mi24/Mi24", "Vehicles/US/HMMWV/HMMWV"};
+    if (getenv("TANKS")) nm[0]="M1A2";
+    if (getenv("GUNSHIPS")) { nm[2]="AH64"; bp[2]="Vehicles/US/AH64/AH64"; bp[3]="Vehicles/RU/Mi28/Mi28"; }
     int tm[5] = {1, 2, 1, 2, 1}, nv = 4;
     if (getenv("HQBOX")) {   /* 1.7.9: something parked across the front of the Vodnik at its spawn, HQBOX m ahead of its centre */
         float ah = atof(getenv("HQBOX")), y0 = terrain(335, -15);
@@ -634,7 +643,7 @@ void mock_init(void)
     uint32_t resources = alloc(16); W(RB(VA_RESOURCES_PTR), resources);
     build_level();
     /* one human on team 1, standing near the Square */
-    human = eng_allocate_player(manager); W(human + PL_TEAM, 1); WB(human + PL_INGAME, 1); mp_of(human)->human = 1;
+    human = eng_allocate_player(manager); W(human + PL_TEAM, getenv("HUMAN_TEAM2") ? 2 : 1); WB(human + PL_INGAME, 1); mp_of(human)->human = 1;
     soldier_new(human, 10, terrain(10, 5), 5, 1.0f);
 }
 
@@ -643,7 +652,7 @@ int sim_kills[3], sim_deaths[3], sim_captures[3], sim_shots, human_deaths;
 int sim_actions[BC2_EiaUndefined]; static float prevIn[64][BC2_EiaUndefined];
 int eng_player_unlock_all(uint32_t p, int *bits) { (void)p; *bits = 1024; return 1; }
 int eng_player_unlock_bits(uint32_t p, unsigned *s, unsigned *t) { (void)p; *s = 1024; *t = 1024; return 1; }
-void eng_set_squad(uint32_t p, uint32_t s) { (void)p; (void)s; }
+void eng_set_squad(uint32_t p, uint32_t s) { W(p+PL_SQUAD,s); }
 int eng_resource_scan(const uint32_t *o, uint32_t *ids, int n) { (void)o; (void)ids; (void)n; return 0; }
 static void kill_soldier(uint32_t p, uint32_t killer)
 {
@@ -688,6 +697,25 @@ void mock_step(float dt)
         static int done; if (!done && g_mockTime > atof(getenv("ROADBLOCK"))) { done = 1;
             float y = terrain(160, -31); add_box(159.6f, y - 1, -42, 160.4f, y + 0.85f, -20);
             fprintf(stderr, "mock: barrier row across the saved road at x 160 (z -42..-20) t=%.0f\n", g_mockTime); } }
+    if (getenv("TANKDUEL") && g_mockTime>55) {
+        static int placed;
+        for (int i=0;!placed && i<2;++i) {
+            for (int j=0;!mveh[i].occ[0] && j<64;++j) {
+                uint32_t p=mp[j].p;
+                if (p && !mp[j].human && R(p+PL_TEAM)==(unsigned)i+1 &&
+                    R(p+PL_SOLDIER) && !R(p+PL_ENTRY)) eng_enter_vehicle(p,mveh[i].e,0);
+            }
+        }
+        if (!placed && mveh[0].occ[0] && mveh[1].occ[0]) {
+            for (int i=0;i<2;++i) {
+                float x=i?35:-35, z=-64;
+                float pos[3]={x,terrain(x,z),z};
+                put_matrix(R(mveh[i].e+0x28),i?-1.5708f:1.5708f,0,pos);
+                mveh[i].speed=0;
+            }
+            placed=1;
+        }
+    }
     vehicles_step(dt);
     if (getenv("HUMANDRIVE") && human && R(human + PL_SOLDIER)) {   /* 1.6: the human drives a ground vehicle round a loop */
         static int vi = -1; static int seg; static float t;
@@ -828,5 +856,19 @@ int eng_character_push(uint32_t s, float x, float y, float z) { (void)y; return 
 int eng_player_add_weapon(uint32_t p, uint32_t w) { (void)p; (void)w; return 1; }
 int eng_player_weapon_count(uint32_t p) { (void)p; return 3; }
 int eng_set_net_online_id(uint32_t p, uint32_t lo, uint32_t hi, const char *n) { (void)p; (void)lo; (void)hi; (void)n; return 1; }
+void eng_credit_bot_kill(const PhxPlayerScore *score) { (void)score; }
+int eng_create_bot_score(uint32_t p, unsigned rank, PhxPlayerScore *score)
+{
+    if (rank > 50) abort();
+    if (!p || score->object) return 0;
+    score->object = p;
+    return 1;
+}
+int eng_primary_reserve(uint32_t soldier, uint32_t *weapon)
+{ *weapon = soldier; return 30; }
+int eng_mark_enemy(uint32_t spotter, uint32_t soldier) { return spotter && soldier; }
+int eng_send_chat(uint32_t recipient, const char *speaker, const char *line, unsigned channel)
+{ return recipient && speaker[0] && line[0] && channel <= 3; }
+void eng_release_bot_score(PhxPlayerScore *score) { memset(score, 0, sizeof *score); }
 int eng_set_online_id(uint32_t p, uint32_t lo, uint32_t hi, const char *n) { (void)p; (void)lo; (void)hi; (void)n; return 1; }
 void eng_describe_online_id(uint32_t p, char *o, unsigned n) { (void)p; snprintf(o, n, "mock"); }

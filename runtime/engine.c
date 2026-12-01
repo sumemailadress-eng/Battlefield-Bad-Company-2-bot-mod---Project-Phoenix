@@ -9,6 +9,14 @@ BC2Engine g_engine;
 
 typedef struct Fingerprint { const char *name; uint32_t va; unsigned char bytes[16]; } Fingerprint;
 static const Fingerprint kPrints[] = {
+{"active_spot",0x7e5d80u,{0x81,0xec,0xac,0x00,0x00,0x00,0x56,0x57,0x8b,0xbc,0x24,0xb8,0x00,0x00,0x00,0x85}},
+{"chat_connection",0x751220u,{0x53,0x55,0x8b,0xd9,0x56,0x8b,0xb3,0x08,0x02,0x00,0x00,0x3b,0xb3,0x0c,0x02,0x00}},
+{"chat_event",0x6edf20u,{0xd9,0x44,0x24,0x08,0x8b,0x44,0x24,0x04,0x53,0x55,0x56,0x57,0x51,0xd9,0x1c,0x24}},
+{"chat_send",0x761240u,{0x81,0xec,0xac,0x00,0x00,0x00,0x80,0x3d,0x2a,0xdc,0x9c,0x01,0x00,0x56,0x57,0x8b}},
+{"score_allocate",0x4327b0u,{0x8b,0x54,0x24,0x04,0x56,0xb9,0x04,0x00,0x00,0x00,0x2b,0xca,0x8b,0xf1,0xc1,0xfe}},
+{"score_ctor",0x625cc0u,{0x56,0x8b,0xf1,0x57,0x8d,0x4e,0x48,0xe8,0x04,0x19,0xfd,0xff,0x8b,0xce,0xe8,0xbd}},
+{"score_destroy",0x61c300u,{0x56,0x8b,0xf1,0xe8,0x38,0x8f,0xff,0xff,0xf6,0x44,0x24,0x08,0x01,0x74,0x09,0x56}},
+{"score_rank",0x5f9ea0u,{0x8b,0x44,0x24,0x04,0x39,0x41,0x48,0x74,0x13,0x89,0x41,0x48,0xc7,0x44,0x24,0x04}},
 {"allocate_player",VA_ALLOCATE_PLAYER,{0x81,0xec,0xa8,0x00,0x00,0x00,0x56,0x8b,0xf1,0x8b,0x4e,0x5c,0x2b,0x4e,0x58,0x33}},
 {"register_player",VA_REGISTER_PLAYER,{0x81,0xec,0xec,0x00,0x00,0x00,0x89,0x4c,0x24,0x08,0x81,0xc1,0x90,0x00,0x00,0x00}},
 {"set_team",VA_SET_TEAM,{0x8b,0x54,0x24,0x04,0x56,0x8b,0xf1,0x3b,0x96,0xa8,0x00,0x00,0x00,0x74,0x50,0x8b}},
@@ -103,7 +111,40 @@ typedef int (TC *FnRay)(void *, const char *, int, const float *, const float *,
 #define CALL(type, va) ((type)(uintptr_t)RB(va))
 #define P(x) ((void *)(uintptr_t)(x))
 
+/* Native allocation uses the first clear bit in the manager's allocation map. */
+int eng_next_player_slot(uint32_t manager)
+{
+    uint32_t bits, words, limit;
+    if (!eng_u32(manager+0x7c,&bits) || !eng_ptr(bits) ||
+        !eng_u32(manager+0x88,&words) || !eng_u32(manager+4,&limit) ||
+        limit>64 || words<(limit+31)/32) return -1;
+    for (unsigned base=0; base<limit; base+=32) {
+        uint32_t mask;
+        if (!eng_u32(bits+base/8,&mask)) return -1;
+        for (unsigned bit=0; bit<32 && base+bit<limit; ++bit)
+            if (!(mask & (1u<<bit))) return (int)(base+bit);
+    }
+    return -1;
+}
 uint32_t eng_allocate_player(uint32_t m) { return CALL(FnAlloc, VA_ALLOCATE_PLAYER)(P(m), 0); }
+/* Same string assignment and name replication flag as registerPlayer.
+   Online-ID setters skip equal IDs, so update only their inline name fields. */
+int eng_rename_bot(uint32_t player,const char *name,int scoreboard)
+{
+    typedef void (TC *Assign)(void *,const char *,const char *);
+    typedef void (TC *Dirty)(void *,unsigned);
+    size_t len=strlen(name);
+    if (len>=32) return 0;
+    CALL(Assign,0x436170)(P(player+0xc2c),name,name+len);
+    CALL(Dirty,0x1003cd0)(P(player+0xc0c),2);
+    if (scoreboard) {
+        memcpy(P(player+0xb8),name,len+1);
+        if (scoreboard>=2) memcpy(P(player+0x20),name,len+1);
+        CALL(Dirty,0x1003cd0)(P(player+0xc0c),8);
+    }
+    char check[32];
+    return eng_string(player+0xc2c,check,sizeof check) && !strcmp(check,name);
+}
 void eng_register_player(uint32_t m, uint32_t p, const PhxName *n) { CALL(FnRegister, VA_REGISTER_PLAYER)(P(m), P(p), n); }
 void eng_set_team(uint32_t p, uint32_t t) { CALL(FnOneU, VA_SET_TEAM)(P(p), t); }
 void eng_set_ai(uint32_t p, int ai) { CALL(FnOneU, VA_SET_AI)(P(p), ai ? 1u : 0u); }
@@ -301,6 +342,19 @@ int eng_silence_spawn_assert(void)
    leaveGame + deletePlayer in onKilled (je -> jmp) keeps the dead bot's player, as the game does for humans; Phoenix
    redeploys it. Restored when bots stop. */
 typedef void (TC *FnSetWeapon)(void *, int);
+/* ServerAmmoBoxEntity::resupplySoldierWeaponIndex obtains the weapon from
+   this vector, then reads its firing object's reserve via 0x802ba0. */
+int eng_primary_reserve(uint32_t soldier, uint32_t *weapon)
+{
+    uint32_t begin, end, firing;
+    int count;
+    if (!eng_u32(soldier + 0x2d8, &begin) || !eng_ptr(begin) ||
+        !eng_u32(soldier + 0x2dc, &end) || end <= begin || end - begin > 64 ||
+        !eng_u32(begin, weapon) || !eng_ptr(*weapon) ||
+        !eng_u32(*weapon + 0x10, &firing) || !eng_ptr(firing) ||
+        !eng_read(firing + 0x80, &count, sizeof count)) return -1;
+    return count >= 0 && count <= 4096 ? count : -1;
+}
 int eng_soldier_weapon(uint32_t soldier)
 {
     uint32_t vt = 0, sw = 0; int32_t idx = -1;
@@ -323,6 +377,78 @@ static int code_write(uint32_t at, const unsigned char *b, unsigned n)
     DWORD old = 0; void *p = (void *)(uintptr_t)at;
     if (!VirtualProtect(p, n, PAGE_EXECUTE_READWRITE, &old)) return 0;
     memcpy(p, b, n); VirtualProtect(p, n, old, &old); FlushInstructionCache(GetCurrentProcess(), p, n); return 1;
+}
+/* The stock scoring listener sends the native HUD death event (0x18) here.
+   Track its recipients during one death, including nested notifications. */
+typedef void (TC *HudSend)(void *,unsigned,void *,unsigned);
+static __declspec(thread) PhxKillFeed *currentDeath;
+static int killFeedInstalled;
+static void TC observe_death_send(void *connection,unsigned type,void *event,unsigned immediate)
+{
+    PhxKillFeed *feed=currentDeath;
+    if (feed && type==0x18 && event) {
+        uint32_t address=(uint32_t)(uintptr_t)event,killer,victim;
+        if (eng_u32(address+0x68,&killer) && eng_u32(address+0x6c,&victim) && victim==feed->victim) {
+            /* The HUD discards an unowned world death if either ID is absent. */
+            if (killer==(uint32_t)-1) eng_write32(address+0x68,feed->killer);
+            if (feed->count<64) feed->recipients[feed->count++]=(uint32_t)(uintptr_t)connection;
+        }
+    }
+    CALL(HudSend,0x761240)(connection,type,event,immediate);
+}
+int eng_killfeed_install(int install)
+{
+    uint32_t at=RB(0xa3cec5),stock=RB(0x761240),observer=(uint32_t)(uintptr_t)observe_death_send;
+    unsigned char code[5]; uint32_t displacement;
+    if (!eng_read(at,code,sizeof code) || code[0]!=0xe8) return 0;
+    memcpy(&displacement,code+1,4);
+    if (at+5+displacement!=(install?stock:observer)) return 0;
+    displacement=(install?observer:stock)-(at+5);
+    memcpy(code+1,&displacement,4);
+    if (!code_write(at,code,sizeof code)) return 0;
+    killFeedInstalled=install;
+    return 1;
+}
+static int feed_player_id(uint32_t player,uint32_t *id)
+{
+    uint32_t vt;
+    return eng_u32(player,&vt) && vt==RB(VA_PLAYER_VT) && eng_u32(player+PL_ID,id) && *id<256;
+}
+int eng_killfeed_begin(PhxKillFeed *feed,uint32_t event,uint32_t killer,uint32_t victim)
+{
+    if (!killFeedInstalled || !feed_player_id(victim,&feed->victim)) return 0;
+    if (!feed_player_id(killer,&feed->killer)) feed->killer=feed->victim;
+    if (!eng_string(event+0x9c,feed->weapon,sizeof feed->weapon) || !feed->weapon[0])
+        strcpy(feed->weapon,"KILL_MSG_DEATH");
+    eng_read(event+0xb8,&feed->headshot,1);
+    eng_read(event+0xc0,&feed->detail,4);
+    feed->previous=currentDeath;
+    currentDeath=feed;
+    return 1;
+}
+void eng_killfeed_finish(PhxKillFeed *feed)
+{
+    typedef void *(__cdecl *Alloc)(unsigned);
+    typedef void *(TC *DeathEvent)(void *,const PhxName *,unsigned,unsigned,int,unsigned,unsigned,int,unsigned);
+    currentDeath=feed->previous;
+    uint32_t peer,begin,end;
+    if (!eng_u32(RB(VA_SERVER_CONTEXT)+0x38,&peer) || !eng_ptr(peer) ||
+        !eng_u32(peer+0x208,&begin) || !eng_u32(peer+0x20c,&end) ||
+        end<begin || end-begin>256*4 || (end-begin)%4) return;
+    PhxName sid={feed->weapon,feed->weapon+strlen(feed->weapon),feed->weapon+strlen(feed->weapon)+1};
+    for (uint32_t pos=begin;pos<end;pos+=4) {
+        uint32_t connection,owner,id;
+        if (!eng_u32(pos,&connection) || !eng_ptr(connection) ||
+            !eng_u32(connection+0x1610,&owner) || !feed_player_id(owner,&id)) continue;
+        unsigned seen=0;
+        while (seen<feed->count && feed->recipients[seen]!=connection) ++seen;
+        if (seen<feed->count) continue;
+        void *memory=CALL(Alloc,0x4327b0)(0x80);
+        if (!memory) {++feed->failed; continue;}
+        void *msg=CALL(DeathEvent,0x77d720)(memory,&sid,feed->killer,feed->victim,0,feed->headshot,0,feed->detail,0);
+        CALL(HudSend,0x761240)(P(connection),0x18,msg,0);
+        ++feed->added;
+    }
 }
 int eng_interact(uint32_t interaction, uint32_t soldier)
 {
@@ -348,18 +474,21 @@ int eng_interact(uint32_t interaction, uint32_t soldier)
 int eng_interact_why(void) { return g_interactWhy; }
 int eng_keep_ai_players(int on)
 {
-    static const unsigned char site[9] = {0x80,0xbf,0x84,0x0d,0x00,0x00,0x00,0x74,0x15};   /* cmp byte [edi+0xd84],0 ; je +0x15 */
-    unsigned char b[9];
-    uint32_t at = RB(VA_ONKILLED_AI_JE) - 7;
-    if (!eng_read(at, b, 9) || memcmp(b, site, 7) || (b[7] != 0x74 && b[7] != 0xeb) || b[8] != 0x15) return 0;
-    unsigned char op = on ? 0xeb : 0x74;
-    if (b[7] == op) return 1;
-    DWORD old = 0;
-    void *p = (void *)(uintptr_t)RB(VA_ONKILLED_AI_JE);
-    if (!VirtualProtect(p, 1, PAGE_EXECUTE_READWRITE, &old)) return 0;
-    *(volatile unsigned char *)p = op;
-    VirtualProtect(p, 1, old, &old);
-    FlushInstructionCache(GetCurrentProcess(), p, 1);
+    /* Both soldier death callbacks detach the controllable before deciding
+       whether to discard the AI player. Preserve its existing network row. */
+    const uint32_t sites[]={RB(VA_ONKILLED_AI_JE),RB(0x7f9549)};
+    const unsigned char modrm[]={0xbf,0xbe};
+    unsigned char previous[2], op=on?0xeb:0x74;
+    for (int i=0;i<2;++i) {
+        unsigned char bytes[9], expected[]={0x80,modrm[i],0x84,0x0d,0,0,0,0x74,0x15};
+        if (!eng_read(sites[i]-7,bytes,sizeof bytes) || memcmp(bytes,expected,7) ||
+            (bytes[7]!=0x74 && bytes[7]!=0xeb) || bytes[8]!=0x15) return 0;
+        previous[i]=bytes[7];
+    }
+    for (int i=0;i<2;++i) if (previous[i]!=op && !code_write(sites[i],&op,1)) {
+        while (i-->0) if (previous[i]!=op) code_write(sites[i],&previous[i],1);
+        return 0;
+    }
     return 1;
 }
 int eng_soldier_move_step(uint32_t soldier, uint32_t player, void *input, float dt, int physicsStep)
@@ -381,6 +510,132 @@ int eng_soldier_move_step(uint32_t soldier, uint32_t player, void *input, float 
     (void)single;
     if (physicsStep) CALL(FnStep, VA_CHARACTER_STEP)(P(phys), dt);
     return physicsStep ? 2 : 1;
+}
+/* The connected-player stats path excludes AI before PointsSystem::createPlayer.
+   Construct its SvPlayerScore with the same allocator and player argument.
+   The constructor registers this object and keeps a weak reference to its player.
+   Phoenix owns the object separately from connected players' points records. */
+static uint32_t score_network_manager(void)
+{
+    uint32_t server = 0, manager = 0;
+    if (eng_u32(RB(0x19c4cc0u) + 0x38, &server) && eng_ptr(server))
+        eng_u32(server + 0x2f0, &manager);
+    return eng_ptr(manager) ? manager : 0;
+}
+/* PointsManager keeps the authoritative per-slot records. Its kill and award
+   handlers update the replicated object at record+0x48 directly. */
+static uint32_t points_manager(void)
+{
+    uint32_t stats,points;
+    return eng_u32(eng_context()+0x4c,&stats) && eng_ptr(stats) &&
+        eng_u32(stats+0x24,&points) && eng_ptr(points) ? points : 0;
+}
+static uint32_t points_slot(uint32_t manager,unsigned id)
+{
+    uint32_t begin,end;
+    if (!manager || id>=64 || !eng_u32(manager+8,&begin) || !eng_u32(manager+12,&end) ||
+        !eng_ptr(begin) || end<begin || (end-begin)/4<=id) return 0;
+    return begin+4*id;
+}
+void eng_credit_bot_kill(const PhxPlayerScore *score)
+{
+    uint32_t record,object,data,kills,points,slot=points_slot(points_manager(),score->slot);
+    float award;
+    if (!slot || !eng_u32(slot,&record) || record!=score->record ||
+        !eng_u32(record+0x48,&object) || object!=score->object ||
+        !eng_u32(object+0x4c,&kills) || !eng_u32(object+0x54,&points) ||
+        !eng_u32(score->manager,&data) || !eng_ptr(data) || !eng_read(data+0x364,&award,4) ||
+        !isfinite(award) || award<0 || award>10000) return;
+    CALL(FnOneU,0x5f9ec0)(P(object),kills+1);
+    CALL(FnOneU,0x5f9f00)(P(object),points+(int)award);
+}
+int eng_create_bot_score(uint32_t player, unsigned rank, PhxPlayerScore *score)
+{
+    typedef void (TC *JoinPoints)(void *,uint32_t,void *);
+    uint32_t manager=points_manager(),id,record=0,object,vt;
+    uint8_t ai=0;
+    if (!manager || score->object || !eng_read(player+PL_AI,&ai,1) || !ai ||
+        !eng_u32(player+PL_ID,&id) || id>=64 || !score_network_manager()) return 0;
+    uint32_t slot=points_slot(manager,id);
+    if (slot && (!eng_u32(slot,&record) || record)) return 0;
+    CALL(JoinPoints,0xa15030)(P(manager),player,NULL);
+    slot=points_slot(manager,id);
+    if (!slot || !eng_u32(slot,&record) || !eng_ptr(record) || !eng_u32(record+0x48,&object) ||
+        !eng_ptr(object) || !eng_u32(object,&vt) || vt!=RB(0x1711988)) return 0;
+    score->object=object; score->record=record; score->manager=manager; score->slot=id;
+    score->level=eng_level_object();
+    eng_u32(object+0xc8,&score->ownerToken);
+    if (score->savedLevel && score->savedLevel==score->level) {
+        /* POD score fields after rank through the eleven point categories and
+           their companion counters (the owner's weak reference follows). */
+        memcpy(P(object+0x4c),score->totals,sizeof score->totals);
+        eng_write32(record+0x18,score->penalty);
+        CALL(FnOneU,0x1003cd0)(P(object+0x3c),0x7ff);
+    }
+    CALL(FnOneU,0x5f9ea0)(P(object),rank);
+    return 1;
+}
+/* Active spot, as used in the server's direct-player spot handler. Check
+   both the state transition and the engine's weak reference to the spotter. */
+int eng_mark_enemy(uint32_t spotter, uint32_t soldier)
+{
+    typedef void (TC *Spot)(void *, uint32_t, unsigned);
+    uint32_t vt, state, owner, team, enemyTeam, token, source;
+    float duration;
+    if (!eng_ptr(soldier) || !eng_u32(soldier, &vt) || vt != RB(VA_SOLDIER_VT) ||
+        !eng_u32(soldier + 0x240, &owner) || !eng_ptr(owner) ||
+        !eng_u32(owner + PL_TEAM, &enemyTeam) || !eng_u32(spotter + PL_TEAM, &team) ||
+        !team || !enemyTeam || team == enemyTeam ||
+        !eng_u32(soldier + 0x44, &state) || state != 0) return 0;
+    CALL(Spot, 0x7e5d80u)(P(soldier), spotter, 2);
+    return eng_u32(soldier + 0x44, &state) && state == 2 &&
+           eng_read(soldier + 0xb8, &duration, sizeof duration) && duration > 0 &&
+           eng_u32(soldier + 0xb4, &token) && eng_ptr(token) &&
+           eng_u32(token, &source) && source == spotter + 0xc18;
+}
+/* ServerPeer::broadcastChatMessage uses this event per connected recipient.
+   The event constructor copies both strings before the connection queues it. */
+int eng_send_chat(uint32_t recipient, const char *speaker, const char *line, unsigned channel)
+{
+    typedef uint32_t (TC *Connection)(void *, unsigned);
+    typedef uint32_t (__cdecl *Alloc)(unsigned);
+    typedef void (TC *ChatEvent)(void *, const PhxName *, float, const PhxName *, unsigned);
+    typedef void (TC *Send)(void *, unsigned, uint32_t, unsigned);
+    uint32_t peer = 0, owner = 0;
+    uint8_t id = 0, ai = 1;
+    if (!eng_read(recipient + 0xd84, &ai, 1) || ai ||
+        !eng_read(recipient + 0xc28, &id, 1) || !id ||
+        !eng_u32(RB(VA_SERVER_CONTEXT) + 0x38, &peer) || !eng_ptr(peer)) return 0;
+    uint32_t connection = CALL(Connection, 0x751220u)(P(peer), id);
+    if (!eng_ptr(connection) || !eng_u32(connection + 0x1610, &owner) || owner != recipient) return 0;
+    PhxName text = {line, line + strlen(line), line + strlen(line) + 1};
+    PhxName name = {speaker, speaker + strlen(speaker), speaker + strlen(speaker) + 1};
+    uint32_t event = CALL(Alloc, 0x4327b0u)(0x78);
+    if (!event) return 0;
+    CALL(ChatEvent, 0x6edf20u)(P(event), &text, 10.0f, &name, channel);
+    CALL(Send, 0x761240u)(P(connection), 0x1a, event, 1);
+    return 1;
+}
+void eng_release_bot_score(PhxPlayerScore *score)
+{
+    typedef void (__cdecl *Free)(void *);
+    uint32_t record,object,vt;
+    uint32_t slot=score->object && score->manager==points_manager() ?
+        points_slot(score->manager,score->slot) : 0;
+    if (slot && eng_u32(slot,&record) && record==score->record &&
+        eng_u32(record+0x48,&object) && object==score->object &&
+        eng_u32(object,&vt) && vt==RB(0x1711988)) {
+        score->savedLevel=score->level;
+        eng_read(object+0x4c,score->totals,sizeof score->totals);
+        eng_u32(record+0x18,&score->penalty);
+        /* Same ownership order as PointsManager removal. The player may
+           already have been deleted, so use its registered record identity. */
+        eng_write32(slot,0);
+        CALL(FnOneU,0x61c300)(P(object),1);
+        CALL(FnNoArg,0xa10fa0)(P(record));
+        CALL(Free,0x41b520)(P(record));
+    }
+    score->object=score->manager=score->record=0;
 }
 void eng_leave_game(uint32_t p) { CALL(FnNoArg, VA_LEAVE_GAME)(P(p)); }
 /* 1.6.6: what the console's suicide does (ServerConnection::onReqSuicide 0x7470D0 -> player->controllable -> 0x7D7FB0):
