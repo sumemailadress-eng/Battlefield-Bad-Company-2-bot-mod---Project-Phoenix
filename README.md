@@ -6,7 +6,7 @@ and drives them through the same input path the game's own AI uses. Bots capture
 tanks, jeeps, quads and boats, fly helicopters, man stationary guns, revive, repair and resupply. They also learn each map
 as they play it.
 
-**Version 3.0. Conquest is currently the only fully supported main game mode.** More improvements are on the way.
+**Version 3.1. Conquest is currently the only fully supported main game mode.** More improvements are on the way.
 
 The full history is in [CHANGELOG.md](CHANGELOG.md), and the engine reverse-engineering notes
 are in [docs/ENGINE-NOTES.md](docs/ENGINE-NOTES.md).

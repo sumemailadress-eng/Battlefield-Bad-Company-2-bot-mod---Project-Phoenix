@@ -1,3 +1,32 @@
+## 3.1
+
+Conquest is currently the only fully supported main game mode. More improvements are on the way.
+
+- Bots push toward neutral and enemy flags after securing a quiet objective. Nearby defenders respond to counterattacks and rejoin the push when the threat clears.
+- Ground vehicles leave more following distance at speed and spread out when parked near one another. Armoured crews can take short road diversions toward spotted enemy vehicles.
+- Supported drivers use secondary weapons suited to their targets. Vehicle crews lead moving targets, including during attack helicopter rocket runs.
+- Infantry check clearance before rounding walls and follow the ground through bends on inclines and declines.
+
+## 3.0.5
+
+Conquest attackers move on from quiet captures. Local defenders respond first to flags being taken and return to the attack after the threat clears.
+
+## 3.0.4
+
+Ground vehicles leave more following distance at speed. Parked friendly crews spread out earlier. Armoured drivers can take a short road diversion toward a spotted enemy ground vehicle.
+
+## 3.0.3
+
+Infantry check shoulder clearance and follow the ground when steering around partition walls, across slopes, and through bends in foot routes.
+
+## 3.0.2
+
+Vehicle crews account for target direction and projectile travel time. Attack helicopter pilots track moving ground targets through a rocket run.
+
+## 3.0.1
+
+- Ground crews choose supported driver-seat secondary weapons by target. Friendly ground vehicles spread out after remaining close together.
+
 ## 3.0
 
 Conquest is currently the only fully supported main game mode. More improvements are on the way.

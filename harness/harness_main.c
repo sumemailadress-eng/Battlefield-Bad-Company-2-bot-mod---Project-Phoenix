@@ -28,6 +28,10 @@ extern int sim_kills[3], sim_deaths[3], sim_captures[3];
 
 int main(int argc, char **argv)
 {
+    if (getenv("CONQUESTTEST")) { extern int conquest_rotation_test(void); return conquest_rotation_test(); }
+    if (getenv("CONVOYTEST")) { extern int vehicle_spacing_weapons_test(void); return vehicle_spacing_weapons_test(); }
+    if (getenv("CORNERTEST")) { extern int mockCornerFixture, foot_corner_regression(void); mockCornerFixture=1; return foot_corner_regression(); }
+    if (getenv("AIMTEST")) { extern int vehicle_aim_regression(void); return vehicle_aim_regression(); }
     if (getenv("RNTEST")) {   /* 1.8.4: build the vehicle road network of each map key in RNTEST (comma list) and stop */
         int rn_test_load(const char *key); char keys[512]; snprintf(keys, sizeof keys, "%s", getenv("RNTEST"));
         for (char *k = strtok(keys, ","); k; k = strtok(NULL, ",")) { printf("%s: ", k); rn_test_load(k); }
