@@ -42,6 +42,10 @@ typedef struct Bot {
     double inventoryAt, requestAt, routeBagAt;
     uint32_t inventoriedLife, launcherData, toolData, sideData, eqExpectedData;
     int eqExpectedSlot;
+    int canSense, flame;
+    double senseAt;
+    float revivePoint[3];
+    uint32_t primaryData;
     int canRepair, canRevive, hasPistol, primaryEmpty, combatSlot, routeBag;
     float routeBagPos[3];
     uint32_t seekingDrop;
@@ -352,6 +356,30 @@ static void primary_family(const char *path, char family[96])
     }
     if (strstr(family,"Garand")) strcpy(family,"M1Garand");
 }
+static int primary_limit(const char *family)
+{
+    const char *s=g_cfg.primaryLimits;
+    while (*s) {
+        while (*s==' ' || *s=='\t') ++s;
+        size_t len=strcspn(s,",");
+        const char *colon=memchr(s,':',len);
+        /* Older kit reports clipped the Vietnam name at NAM_Flamet. */
+        int legacy=colon && colon-s==10 && !_strnicmp(s,"NAM_Flamet",10) &&
+                   !strcmp(family,"NAM_Flamethower_M1");
+        if (legacy || (colon && (size_t)(colon-s)==strlen(family) && !_strnicmp(s,family,colon-s))) {
+            char *end;
+            long limit=strtol(colon+1,&end,10);
+            if (end!=colon+1 && limit>=0 && limit<=MAX_BOTS) return (int)limit;
+        }
+        s+=len;
+        if (*s) ++s;
+    }
+    return MAX_BOTS;
+}
+static int flame_primary(const char *name)
+{
+    return strstr(name,"Flame")!=NULL || strstr(name,"M2-2")!=NULL;
+}
 static float primary_weight(const Bot *b, const char *path, float weight)
 {
     char family[96]; primary_family(path,family);
@@ -360,6 +388,7 @@ static float primary_weight(const Bot *b, const char *path, float weight)
         const Bot *other=&g_bots[i];
         if (other!=b && other->used && other->team==b->team && !strcmp(family,other->primaryFamily)) ++copies;
     }
+    if (copies>=primary_limit(family)) return 0;
     if (!strcmp(family,"M1Garand")) weight *= copies ? 0.0f : 0.10f;
     if (!strcmp(family,b->primaryFamily)) weight *= 0.08f;
     return weight/(1+copies*copies*12);
@@ -381,12 +410,18 @@ static int pick_unlocks(const Bot *b, const KitInfo *kit, PhxPair *pairs, int ma
             if (strstr(nm, "Mine") || strstr(nm, "_Min") || strstr(nm, "TracerDart")) w[k] = 0.001f;
             /* assault: the explosive 40 mm, not the buckshot or smoke versions (they do nothing to a tank) */
             if (strstr(nm, "_shg_XM320") || strstr(nm, "_smk_") || strstr(nm, "_shg_F2000") || strstr(nm, "_shg_M16") || strstr(nm, "_shg_AEK")) w[k] = 0.15f;
-            if (slot==0) w[k]=primary_weight(b,nm,w[k]);
+            if (slot==0) {
+                /* Shared all-kit guns replace the underbarrel launcher with C4. */
+                int shared=kit->cls==CLS_ASSAULT && strstr(nm,"_Assault");
+                w[k]=shared ? 0 : primary_weight(b,nm,w[k]);
+            }
+            if (slot==2 && (strstr(nm,"C4") || strstr(nm,"Mine") || strstr(nm,"_Min") || strstr(nm,"_mine"))) w[k]=0;
             tot += w[k];
         }
         /* only mines for the gadget slot (the Vietnam engineer kits list just NAM_At_mine there): pick nothing, so the kit's
            own launcher (RPG-7 / M72 LAW) stays - 1.4 gave every Vietnam engineer mines and no launcher */
         if (slot == 2) { int any = 0; for (int k = 0; k < c; k++) if (w[k] > 0.01f) any = 1; if (!any) continue; }
+        if (tot<=0) continue;
         float r = rt_randf() * tot; int pickK = 0;
         for (int k = 0; k < c; k++) { if (w[k] > 0) pickK = k; if (r < w[k]) break; r -= w[k]; }
         const UnlockChoice *u = &kit->choices[cand[pickK]];
@@ -394,6 +429,34 @@ static int pick_unlocks(const Bot *b, const KitInfo *kit, PhxPair *pairs, int ma
         if (u->resourceId) { pairs[n].category = u->slot; pairs[n].resourceId = u->resourceId; n++; }
     }
     return n;
+}
+
+/* BC2 stores the underbarrel options in the kit as non-selectable assets.
+   Resolve the standard explosive variant from the current kit only. */
+static uint32_t assault_launcher(const KitInfo *kit,const char *primary)
+{
+    static const struct { const char *rifle,*launcher; } pairs[]={
+        {"F2000","F2000"},{"AN94","AN94Abakan"},{"M16A2","M203"},
+        {"XM8","XM320"},{"HK416","XM320"},{"SteyrAUG","M203"}
+    };
+    const char *wanted=NULL;
+    for (unsigned i=0;i<sizeof pairs/sizeof pairs[0];i++)
+        if (strstr(primary,pairs[i].rifle)) { wanted=pairs[i].launcher; break; }
+    if (!wanted) return 0;
+    uint32_t start,end;
+    if (!eng_u32(kit->data+SED_WEAPON_UNLOCKS+8,&start) || !eng_ptr(start) ||
+        !eng_u32(kit->data+SED_WEAPON_UNLOCKS+12,&end) || end<start || end-start>160*12) return 0;
+    for (uint32_t e=start;e+12<=end;e+=12) {
+        uint32_t slot,asset,data;
+        char path[160];
+        if (!eng_u32(e,&slot) || slot!=2 || !eng_u32(e+4,&asset) || !eng_ptr(asset) ||
+            !eng_string(asset+ASSET_NAME,path,sizeof path)) continue;
+        const char *leaf=strrchr(path,'/');
+        const char *suffix=strstr(leaf?leaf+1:path,"_rgl_");
+        if (suffix && !strcmp(suffix+5,wanted) && eng_u32(asset+0x50,&data) && eng_ptr(data))
+            return data;
+    }
+    return 0;
 }
 
 static int apply_kit(Bot *b)
@@ -448,6 +511,10 @@ static int apply_kit(Bot *b)
     }
     b->primaryFamily[0]=0;
     for (int i=0;i<npicked;++i) if (picked[i]->slot==0) primary_family(picked[i]->name,b->primaryFamily);
+    if (kit->cls==CLS_ASSAULT && !strstr(kit->name,"NAM_")) {
+        uint32_t gl=assault_launcher(kit,b->primaryFamily);
+        if (gl && eng_player_add_weapon(b->player,gl)) direct++;
+    }
     static int loadoutLogs;
     if (g_cfg.verbose || loadoutLogs < 12) {
         loadoutLogs++;
@@ -1773,28 +1840,37 @@ static int slot_rounds(uint32_t soldier,int slot,int *loaded,int *reserve)
 static void inspect_inventory(Bot *b,double now)
 {
     uint32_t launcher=slot_data(b->soldier,2),tool=slot_data(b->soldier,5),side=slot_data(b->soldier,1);
-    if (b->inventoriedLife!=b->soldier || b->launcherData!=launcher || b->toolData!=tool || b->sideData!=side) {
+    uint32_t primary=slot_data(b->soldier,0);
+    if (b->primaryData!=primary || b->inventoriedLife!=b->soldier || b->launcherData!=launcher || b->toolData!=tool || b->sideData!=side) {
         uint32_t kit=0,begin=0,end=0;
+        b->canSense=0;
+        b->flame=flame_primary(b->primaryFamily);
         b->hasAT=b->hasGL=b->canRepair=b->canRevive=b->hasPistol=0;
         if (eng_u32(b->player+PL_SOLDIER_DAT,&kit) && eng_ptr(kit) &&
             eng_u32(kit+SED_WEAPON_UNLOCKS+8,&begin) && eng_u32(kit+SED_WEAPON_UNLOCKS+12,&end) &&
             eng_ptr(begin) && end>=begin && end-begin<=160*12 && (end-begin)%12==0) {
             for (uint32_t e=begin;e<end;e+=12) {
                 uint32_t asset,data,slot;
-                if (!eng_u32(e,&slot) || (slot!=2 && slot!=5 && slot!=1) || !eng_u32(e+4,&asset) ||
+                if (!eng_u32(e,&slot) || (slot!=0 && slot!=2 && slot!=5 && slot!=1) || !eng_u32(e+4,&asset) ||
                     !eng_ptr(asset) || !eng_u32(asset+0x50,&data) || !data ||
-                    data!=(slot==2?launcher:slot==5?tool:side)) continue;
+                    data!=(slot==0?primary:slot==2?launcher:slot==5?tool:side)) continue;
                 char path[160]; if (!eng_string(asset+ASSET_NAME,path,sizeof path)) continue;
                 const char *name=strrchr(path,'/'); name=name?name+1:path;
+                if (slot==0) b->flame=flame_primary(name);
+                if (slot==5) b->canSense=strstr(name,"MotionSensor")!=NULL;
                 if (slot==1) b->hasPistol=!strstr(name,"Tracer");
                 if (slot==5) b->canRepair=strstr(name,"PowerTool")!=NULL || strstr(name,"Repair")!=NULL;
                 if (slot==2) {
+                    if (g_cfg.verbose) rt_log("inventory: %s slot 2 %s",b->name,name);
                     b->hasAT=strstr(name,"RPG") || strstr(name,"Gustaf") || strstr(name,"M136") || strstr(name,"LAW") || strstr(name,"M72");
                     b->hasGL=(strstr(name,"_rgl_") || strstr(name,"M79")) && !strstr(name,"smk") && !strstr(name,"shg");
                     b->canRevive=strstr(name,"Defib")!=NULL;
                 }
             }
-            b->inventoriedLife=b->soldier; b->launcherData=launcher; b->toolData=tool; b->sideData=side;
+            if (g_cfg.verbose)
+                rt_log("inventory: %s team %d flame=%d GL=%d AT=%d sensor=%d defib=%d",
+                       b->name,b->team,b->flame,b->hasGL,b->hasAT,b->canSense,b->canRevive);
+            b->primaryData=primary; b->inventoriedLife=b->soldier; b->launcherData=launcher; b->toolData=tool; b->sideData=side;
         }
     }
     int loaded,reserve;
@@ -1846,7 +1922,7 @@ static int needs_supply(const Bot *b, const BC2ObservedPlayer *p, int kind)
 {
     if (!p->inGame || !p->soldierValid || !p->transformValid || p->entry || p->pointer == b->player ||
         (int)p->team != b->team || p->health <= 0) return 0;
-    if (kind == BAG_MED) return p->health < 90;
+    if (kind == BAG_MED) return p->health < (g_cfg.hardcore ? 54 : 90);
     uint32_t weapon;
     int ammo = eng_primary_reserve(p->controllable, &weapon);
     return kind == BAG_AMMO && ammo >= 0 && ammo <= 10;
@@ -1963,8 +2039,8 @@ static const BC2ObservedPlayer *downed_teammate(Bot *b, float maxd)
     const BC2ObservedPlayer *best = NULL; float bd = maxd;
     for (int i = 0; i < g_world.obs.count; i++) {
         const BC2ObservedPlayer *p = &g_world.obs.players[i];
-        if (p->isAI || (int)p->team != b->team || !p->soldierValid || !p->transformValid || p->health > 0) continue;
-        float d = dist2d(b->pos, p->position); if (d < bd) { bd = d; best = p; }
+        if (p->pointer==b->player || (int)p->team != b->team || !p->soldierValid || !p->transformValid || p->health > 0) continue;
+        float d = dist3(b->pos, p->position) + (p->isAI ? 12 : 0); if (d < bd) { bd = d; best = p; }
     }
     return best;
 }
@@ -2419,7 +2495,8 @@ static int vehicle_target(Bot *b, const float *pos, float range, float *out, int
         float d = dist3(now.pos, pos) * 0.7f; if (d > range || d < 3) continue;
         /* Give pilots clear vehicle targets and tank drivers enemy armour
            priority when sorting otherwise eligible targets for visibility. */
-        if ((groundOnly && !airGunner) || (tank && veh_armoured(v->name))) d*=0.35f;
+        if (tank && b->seat==0 && veh_armoured(v->name)) d-=range;
+        else if ((groundOnly && !airGunner) || (tank && veh_armoured(v->name))) d*=0.35f;
         cand[cn].d = d; cand[cn].c[0] = now.pos[0]; cand[cn].c[1] = now.pos[1] + 1.5f; cand[cn].c[2] = now.pos[2];
         cand[cn].r = 4.5f; cand[cn].ref = v->entity; cand[cn].veh = 1; cn++;
     }
@@ -2512,7 +2589,7 @@ static TurretCal *turret_think(Bot *b, double now, const VehicleInfo *vi, int se
         if (tt < 0.2) { b->tBase = 0; return NULL; }
         if (!b->tBase) { b->tBase = 1; tur_baseline(vi->entity, vi); return NULL; }
         if (tt < 0.6) return NULL;
-        tur_mark_noisy(vi->entity, vi, 0.04f);
+        tur_mark_noisy(vi->entity, vi, 0.04f, 0);
         b->tBaseYaw = b->yaw; b->tBasePitch = b->pitch;
         while (yl[b->tAct] >= 0 && yl[b->tAct] == steerAct) b->tAct++;
         if (yl[b->tAct] < 0) {
@@ -2561,6 +2638,7 @@ static TurretCal *turret_think(Bot *b, double now, const VehicleInfo *vi, int se
               else { t->yawOff = same ? t->trustedOff : q; rt_log("vehicles: '%s' seat %d - turret was turned %.0f degrees when tested - %s", vi->name, seat, r0 * 57.2958f, same ? "using the offset found before" : "offset guessed"); }
               if (fabsf(t->yawOff) > 0.01f) rt_log("vehicles: '%s' seat %d - turret part is turned %.0f degrees from the gun - corrected", vi->name, seat, t->yawOff * 57.2958f); }
             rt_log("vehicles: '%s' seat %d - turret turns with %s (%+.0f), transform depth %d at +0x%x", vi->name, seat, t->yawAct == TUR_VIEW_YAW ? "the aim (view)" : t->yawAct == BC2_EiaCameraYaw ? "CameraYaw" : t->yawAct == BC2_EiaYaw ? "Yaw" : "Roll", t->yawSign, pp->depth, pp->off[pp->depth]);
+            tur_reset_noise();
             b->tStage = 5; b->tAct = 0; b->tAt = now; tur_baseline(vi->entity, vi); return NULL;
         }
         if (tt > 2.0) { tur_apply(b, yl[b->tAct], 0); b->tAct++; b->tStage = 2; b->tAt = now; tur_baseline(vi->entity, vi); }
@@ -2569,7 +2647,7 @@ static TurretCal *turret_think(Bot *b, double now, const VehicleInfo *vi, int se
         if (tt < 0.2) { b->tBase = 0; return NULL; }
         if (!b->tBase) { b->tBase = 1; tur_baseline(vi->entity, vi); return NULL; }
         if (tt < 0.6) return NULL;
-        tur_mark_noisy(vi->entity, vi, 0.03f);
+        tur_mark_noisy(vi->entity, vi, 0.03f, 1);
         b->tBaseYaw = b->yaw; b->tBasePitch = b->pitch;
         b->tStage = pitchList[b->tAct] >= 0 && pitchList[b->tAct] != steerAct ? 6 : 8; b->tAt = now; return NULL;
     case 6: {   /* up, then down: a gun resting at its lowest (or highest) elevation does not move one way (1.4 tried one way only:
@@ -2592,6 +2670,12 @@ static TurretCal *turret_think(Bot *b, double now, const VehicleInfo *vi, int se
         if (tt > 2.4) { tur_apply(b, pitchList[b->tAct], 0); b->tAct++; b->tStage = 5; b->tAt = now; tur_baseline(vi->entity, vi); }
         return NULL; }
     default:
+        if (!t->havePitch && seat==0 && veh_armoured(vi->name)) {
+            t->retryAt=now+15;
+            turret_release(b);
+            rt_log("vehicles: %s elevation unresolved, retrying after 15 seconds",vi->name);
+            return NULL;
+        }
         t->state = 1; t->calVeh = vi->entity; turret_release(b);
         { int k = 0; while (k < t->entN && t->ents[k] != vi->entity) k++;
           if (k == t->entN) { if (t->entN < 8) t->entN++; else k = (int)(rt_rand() % 8); }
@@ -2880,8 +2964,14 @@ static int vehicle_shoot_inner(Bot *b, double now, const VehicleInfo *vi, int se
     float distance = fmaxf(1, dist3(gun, tp));
     float tolerance = fminf(0.08f, (b->tTgtVeh ? 1.6f : 0.65f) / distance + 0.003f);
     if (pitchRead && hypotf(ey * cosf(wantPit), ep) < tolerance &&
-        los_clear(gun, b->tTarget, b->tTgtVeh ? 2.0f : 0.65f)) {
-        if (mainGun) b->levels[action] = 1;
+        (mainGun && b->tTgtVeh ? veh_los(gun,b->tTarget,4.5f) :
+         los_clear(gun,b->tTarget,b->tTgtVeh ? 2.0f : 0.65f))) {
+        if (mainGun) {
+            if (g_cfg.verbose && now-b->vFireAt>0.5)
+                rt_log("driver fire: %s at %s %.1f m",vi->name,
+                       b->tTgtVeh && veh_info(b->tTgtRef) ? veh_info(b->tTgtRef)->name : "contact",distance);
+            b->levels[action] = 1;
+        }
         else { if (now > b->burstUntil + 0.25) b->burstUntil = now + randr(0.4f, 1.1f); if (now < b->burstUntil) b->levels[action] = 1; }
     }
     return 1;
@@ -3697,7 +3787,7 @@ static void veh_traffic(Bot *b, const VehicleInfo *vi, float vehHeading, float f
             const float *p1 = &b->path[k * 3]; float sx = p1[0] - cur[0], sz = p1[2] - cur[2], L2 = sx * sx + sz * sz;
             float t = L2 > 1e-4f ? ((live.pos[0] - cur[0]) * sx + (live.pos[2] - cur[2]) * sz) / L2 : 0; t = fmaxf(0, fminf(1, t));
             float q[3] = {cur[0] + sx * t, cur[1], cur[2] + sz * t}, lat = dist2d(q, live.pos), g = walked + sqrtf(L2) * t - ownHL - ohl;
-            if (fabsf(live.pos[1] - (cur[1] + t * (p1[1] - cur[1]))) < 5 && lat < ownHW + ohw + 0.6f && g > -2 && g < bestGap && (t > 0 || k > 1)) { bestGap = fmaxf(g, 0); best = i; bestLat = lat; memcpy(&bl, &live, sizeof bl); memcpy(bl.name, o->name, 48); break; }
+            if (fabsf(live.pos[1] - (cur[1] + t * (p1[1] - cur[1]))) < 5 && lat < ownHW + ohw + 0.6f && g > -ownHL-ohl && g < bestGap && (t > 0 || k > 1)) { bestGap = fmaxf(g, 0); best = i; bestLat = lat; memcpy(&bl, &live, sizeof bl); memcpy(bl.name, o->name, 48); break; }
             walked += sqrtf(L2); memcpy(cur, p1, 12);
         }
     }
@@ -3711,7 +3801,17 @@ static void veh_traffic(Bot *b, const VehicleInfo *vi, float vehHeading, float f
     b->trafEnt = bl.entity; memcpy(b->trafPrev, bl.pos, 12); memcpy(b->trafPos, bl.pos, 12);
     float sp = hypotf(vx, vz), along = sp > 0.5f ? (vx * sinf(vehHeading) + vz * cosf(vehHeading)) / sp : 0;
     b->trafSpeed = sp; b->trafGap = bestGap;
-    if (sp > 1.5f && along < -0.5f) { b->laneUntil = now + 3.0; b->laneSide = 1; return; }   /* coming at us: keep right */
+    if (sp > 1.5f && along < -0.5f) {
+        b->laneUntil=now+3.0; b->laneSide=1;
+        if (bestGap<convoy_gap(fwdSpeed,0)) b->trafThr=fwdSpeed>3 ? -0.6f : 0;
+        return;
+    }   /* coming at us: keep right */
+    if (sp>1.5f && along<=0.5f && bestGap<convoy_gap(fwdSpeed,0)) {
+        /* Yield to a crossing vehicle until its hull clears the route. */
+        b->trafThr=fwdSpeed>2 ? -0.6f : 0;
+        b->vehProgressAt=now;
+        return;
+    }
     if (sp > 1.5f) {   /* the same way: follow at a gap */
         b->trafStillSince = 0;
         /* (1.8.1: only when catching it up - a leader going as fast as us is no reason to crawl behind it) */
@@ -4899,6 +4999,11 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
     if (engaging) { if (!b->engageSince || now - b->engageLast > 4) b->engageSince = now; b->engageLast = now; }
     const float *contact = b->visible && tgt ? tgt->position : b->lastContact;
     float tdist = tgt ? dist3(contact,self->position) : 0;
+    if (b->flame && !b->primaryEmpty) {
+        int loaded,reserve;
+        b->combatSlot=engaging && tdist>12 && b->hasPistol &&
+            slot_rounds(b->soldier,1,&loaded,&reserve) && loaded+reserve>0;
+    }
     if (g_cfg.botChat && g_world.humans[b->team] && now >= b->nextAmmoCheck) {
         uint32_t weapon = 0;
         int reserve = eng_primary_reserve(b->soldier, &weapon);
@@ -5010,15 +5115,25 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
             } else { memcpy(destBuf, rv.pos, 12); dest = destBuf; }
         }
     }
-    if (b->canRevive && g_cfg.revive && g_cfg.equipment) {
+    if (b->canSense && b->cls==CLS_RECON && engaging && b->visible && tdist>=8 && tdist<=28 &&
+        !arming && !b->vehRole && now>=b->senseAt && b->eqState==EQ_IDLE) {
+        int loaded,reserve;
+        if (slot_rounds(b->soldier,5,&loaded,&reserve) && loaded+reserve>0 &&
+            eq_start(b,now,BC2_EiaDynamicGadget1,0.6,1,0.18f,BC2_EiaSwitchPrimaryWeapon)) {
+            b->senseAt=now+20;
+            rt_log("equipment: %s selected motion sensor",b->name);
+        }
+    }
+    if (b->canRevive && g_cfg.revive && g_cfg.equipment && b->eqState==EQ_IDLE) {
         if (b->reviveP) {
             const BC2ObservedPlayer *p = NULL;
             int pi = world_find_player(b->reviveP, b->reviveId); if (pi >= 0) p = &g_world.obs.players[pi];
-            if (!p || !p->soldierValid || p->health > 0 || now > b->reviveUntil) b->reviveP = 0;
-            else if (dist2d(b->pos, p->position) < 1.8f) {
+            if (!p || !p->soldierValid || !p->transformValid || (int)p->team!=b->team || p->health > 0 || now > b->reviveUntil) b->reviveP = 0;
+            else if (dist3(b->pos, p->position) < 1.8f) {
                 /* kit slot 2 (the selectable gadget: defibrillator / rocket / 40 mm / mortar) is the GrenadeLauncher action;
                    DynamicGadget1 is the fixed slot-5 gadget (medkit, ammo, repair drill, C4) - live 0.8.0 */
                 if (eq_start(b, now, BC2_EiaGrenadeLauncher, 0.7, 1, -1.05f, BC2_EiaSwitchPrimaryWeapon)) {
+                    memcpy(b->revivePoint,p->position,sizeof b->revivePoint);
                     rt_log("bot %s: reviving a downed teammate", b->name);
                     b->reviveP = 0; b->reviveCheckAt = now + 6;
                 }
@@ -5279,7 +5394,7 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
            in a firefight let the tank roll through) */
         int want = g_cfg.equipment && (launcher ? (!engaging || b->hasAT || tdist > 12) : !engaging);
         uint32_t prevVeh = b->atVeh;
-        b->atOn = want && at_target(b, now, eyeA, ap) && ((b->hasAT && b->rockets > 0) || b->atGL || b->atHeli || b->atLight);
+        b->atOn = want && (!b->flame || (b->hasAT && b->rockets>0)) && at_target(b, now, eyeA, ap) && ((b->hasAT && b->rockets > 0) || b->atGL || b->atHeli || b->atLight);
         if (b->atOn) {
             memcpy(b->atPt, ap, 12);
             if (b->atVeh != prevVeh || !b->atSince) b->atSince = now;
@@ -5302,6 +5417,13 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
             b->knifeAt = now; b->knifeLeft--; press(b, BC2_EiaMeleeAttack);
             if (b->knifeLeft == 0) { b->recoverUntil = now + 0.8; b->recoverStrafe = 0; b->recoverBack = 0; }
         }
+    }
+    int reviving=b->canRevive && !b->supplyKind && b->eqExpectedSlot==2 &&
+        (b->eqState==EQ_SELECTING || b->eqState==EQ_USING);
+    if (reviving) {
+        wantYaw=yaw_from_heading(heading_to(b->pos,b->revivePoint));
+        b->eqPitch=-atan2f(1.4f,fmaxf(.1f,dist2d(b->pos,b->revivePoint)));
+        moving=0;
     }
     if (b->eqState != EQ_IDLE && b->eqPitchMode == 1) wantPitch = b->eqPitch * (float)g_cfg.pitchSign;
     if (b->eqState != EQ_IDLE && b->eqPitchMode == 2) wantPitch += b->eqPitch * (float)g_cfg.pitchSign;
@@ -5455,6 +5577,15 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
     } else {
         b->strafe = 0;
         if (!eqBusy && b->combatSlot == 0 && b->fireTime > 0.8f && now > b->reloadUntil) { press(b, BC2_EiaReload); b->fireTime = 0; b->reloadUntil = now + 2.8; }
+    }
+    if (reviving) {
+        b->levels[BC2_EiaThrottle]=b->levels[BC2_EiaStrafe]=b->levels[BC2_EiaSprint]=0;
+    }
+    /* Never let ordinary burst input activate a stale gadget during a swap. */
+    if (b->levels[BC2_EiaFire]>0 && b->eqState!=EQ_USING) {
+        int held=eng_soldier_weapon(b->soldier);
+        if (held!=b->combatSlot || (held==0 && b->flame && (!engaging || tdist>12 || b->atOn || (tgt && tgt->entry))))
+            b->levels[BC2_EiaFire]=0;
     }
 }
 
@@ -5697,6 +5828,95 @@ static void read_order_buttons(double now)
         else if (flag>=0) issue_objective(p,flag,now);
     }
 }
+static void enforce_health_limit(void)
+{
+    if (g_cfg.hardcore) {
+        for (int i=0;i<g_world.obs.count;i++) {
+            BC2ObservedPlayer *p=&g_world.obs.players[i];
+            if (!p->soldierValid || p->health<=60) continue;
+            float hp=60; uint32_t bits;
+            memcpy(&bits,&hp,sizeof bits);
+            if (eng_write32(p->controllable+0x34,bits)) {
+                static unsigned samples;
+                if (g_cfg.verbose && samples<8) {
+                    float actual;
+                    if (eng_read(p->controllable+0x34,&actual,sizeof actual)) {
+                        rt_log("Hardcore readback: soldier %u %.1f -> %.1f",p->id,p->health,actual);
+                        samples++;
+                    }
+                }
+                p->health=hp;
+            }
+        }
+    }
+}
+
+#ifdef PHX_HARNESS
+int issue_regression(void)
+{
+    extern void mock_issue_roster(void);
+    mock_issue_roster();
+    enforce_health_limit();
+    if (g_world.obs.players[0].health!=100) return 1;
+    g_cfg.hardcore=1;
+    enforce_health_limit();
+    for (int i=0;i<4;i++) {
+        const BC2ObservedPlayer *p=&g_world.obs.players[i];
+        float hp;
+        if (!eng_read(p->controllable+0x34,&hp,4) || hp!=p->health ||
+            hp!=(i==2?31:i==3?0:60)) return 2;
+    }
+    Bot *b=&g_bots[0], *mate=&g_bots[1];
+    b->team=mate->team=1;
+    b->player=100;
+    if (downed_teammate(b,35)!=&g_world.obs.players[3]) return 3;
+    strcpy(g_cfg.primaryLimits,"NAM_Flamet:1, BU_rif_F2000:0");
+    if (!flame_primary("NAM_Flamethower_M1") || primary_weight(b,"NAM_Flamethower_M1",1)<=0) return 4;
+    mate->used=1;
+    strcpy(mate->primaryFamily,"NAM_Flamethower_M1");
+    if (primary_weight(b,"NAM_Flamethower_M1",1)!=0) return 5;
+    mate->team=2;
+    if (primary_weight(b,"NAM_Flamethower_M1",1)<=0) return 6;
+    KitInfo kit={0};
+    kit.cls=CLS_ASSAULT;
+    kit.choiceCount=4;
+    strcpy(kit.choices[0].name,"BU_rif_G3_Assault");
+    strcpy(kit.choices[1].name,"BU_rif_F2000");
+    strcpy(kit.choices[2].name,"US_rgl_XM8");
+    strcpy(kit.choices[3].name,"C4");
+    kit.choices[3].slot=2;
+    PhxPair pairs[17];
+    const UnlockChoice *picked[17];
+    for (int i=0;i<100;i++) {
+        int count;
+        pick_unlocks(b,&kit,pairs,17,picked,&count);
+        if (count!=1 || picked[0]!=&kit.choices[2]) return 7;
+    }
+    extern uint32_t mock_issue_kit(uint32_t *,const char *,const char *,const char *);
+    strcpy(kit.choices[3].name,"NAM_At_mine");
+    int selected;
+    pick_unlocks(b,&kit,pairs,17,picked,&selected);
+    if (selected!=1 || picked[0]!=&kit.choices[2]) return 14;
+    b->soldier=mock_issue_kit(&b->player,"NAM_Flamethower_M1","C4","MotionSensor");
+    inspect_inventory(b,1);
+    if (!b->canSense || !b->flame || b->hasGL || b->hasAT || !b->hasPistol) return 8;
+    if (!eq_start(b,1,BC2_EiaDynamicGadget1,.6,1,.18f,BC2_EiaSwitchPrimaryWeapon)) return 9;
+    eq_update(b,1.81);
+    eq_update(b,1.9);
+    if (!b->levels[BC2_EiaFire] || eng_soldier_weapon(b->soldier)!=5) return 10;
+    eng_soldier_set_weapon(b->soldier,2);
+    eq_update(b,2);
+    if (b->levels[BC2_EiaFire]) return 11;
+    b->soldier=mock_issue_kit(&b->player,"US_rgl_XM8","US_rgl_XM320","Ammobox");
+    inspect_inventory(b,3);
+    if (!b->hasGL || b->rockets!=1 || b->canSense || b->flame) return 12;
+    b->soldier=mock_issue_kit(&b->player,"M60","Defibrillator","MedKit");
+    inspect_inventory(b,4);
+    if (!b->canRevive || b->hasGL) return 13;
+    puts("HP, downed teammate, caps, bans, Assault kit, live slots, sensor trigger and swap cancellation passed.");
+    return 0;
+}
+#endif
 void bots_tick(double now, float dt)
 {
     if (g_stopping || !g_world.obsReady || !g_world.manager) return;
@@ -5722,6 +5942,7 @@ void bots_tick(double now, float dt)
     learn_tick(now);
     indoor_tick();
     { static double lhAt; if (now > lhAt) { lhAt = now + 0.5; learn_humans(now); human_interactions(now); } }
+    enforce_health_limit();
     damage_boost(now);
     { static double vhAt; if (now > vhAt) { vhAt = now + 1.0;   /* full health of each vehicle (for repairs) */
         for (int i = 0; i < g_world.vehCount; i++) { VehicleInfo nv; if (world_vehicle_read(g_world.veh[i].entity, &nv)) veh_max_health(&nv); } } }
@@ -5790,7 +6011,7 @@ void bots_tick(double now, float dt)
                        self->position[0], self->position[1], self->position[2], b->retainedLife ? " (same player)" : "");
                 if (b->retainedLife && g_keepOn && !g_keepWins++) rt_log("players: a kept bot player redeployed - bots stay the same players all round");
                 b->ammoWeapon = 0;
-                b->rockets=0; b->inventoryAt=0; b->inventoriedLife=0; b->routeBag=0;
+                b->rockets=0; b->inventoryAt=0; b->inventoriedLife=0; b->senseAt=0; b->atOn=0; b->routeBag=0;
                 if (!self->entry) deploy_to_gunner_seat(b);
                 break;
             }

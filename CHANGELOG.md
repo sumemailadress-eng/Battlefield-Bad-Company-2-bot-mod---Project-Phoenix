@@ -1,3 +1,12 @@
+## 3.1.1
+
+Conquest is currently the only fully supported main game mode. More improvements are on the way.
+
+- **Hardcore (#11)** now caps soldiers at 60 HP on both teams. Restart the server after changing Hardcore in the classic launcher.
+- **Vietnam and weapon limits (#10)** keep infantry flamethrowers within 12 metres and prevent their use against vehicles. The default is one per team. Set `BotPrimaryLimits=NAM_Flamethower_M1:0` in `phoenix.ini` to ban them. You can also set limits for other selectable primary weapons.
+- **Vehicle AI (#7, #10)** prioritizes enemy armour for tank drivers, corrects a sight check that could block cannon fire, and retries turret elevation calibration. Drivers brake for approaching and crossing traffic.
+- **Class gadgets (#4)** pair Assault rifles with compatible 40 mm launchers, improve how medics approach and face downed teammates, and let Recon bots deploy motion sensors near visible enemies. Bots check the held gadget before using it.
+
 ## 3.1
 
 Conquest is currently the only fully supported main game mode. More improvements are on the way.

@@ -28,6 +28,7 @@ extern int sim_kills[3], sim_deaths[3], sim_captures[3];
 
 int main(int argc, char **argv)
 {
+    if (getenv("ISSUETEST")) { extern int issue_regression(void); mock_init(); return issue_regression(); }
     if (getenv("CONQUESTTEST")) { extern int conquest_rotation_test(void); return conquest_rotation_test(); }
     if (getenv("CONVOYTEST")) { extern int vehicle_spacing_weapons_test(void); return vehicle_spacing_weapons_test(); }
     if (getenv("CORNERTEST")) { extern int mockCornerFixture, foot_corner_regression(void); mockCornerFixture=1; return foot_corner_regression(); }

@@ -510,7 +510,7 @@ static void open_maps(void)
     for (int i = 0; i < MODE_N; i++) SendMessageW(cb, CB_ADDSTRING, 0, (LPARAM)kModeName[i]);
     madd(L"STATIC", L"Rounds per map", 0, x + 320, y + 3, 90, 20, -1); madd(L"EDIT", L"1", ES_NUMBER | WS_TABSTOP, x + 410, y, 30, 23, IDM_ROUNDS); y += 32;
     madd(L"BUTTON", L"Vietnam (its own maps; the server runs the VIETNAM mod)", BS_AUTOCHECKBOX | WS_TABSTOP, x, y, 430, 22, IDM_VIET); y += 26;
-    madd(L"BUTTON", L"Hardcore (no HUD / minimap help, more damage)", BS_AUTOCHECKBOX | WS_TABSTOP, x, y, 430, 22, IDM_HC); y += 30;
+    madd(L"BUTTON", L"Hardcore (reduced HUD, 60 HP with Phoenix)", BS_AUTOCHECKBOX | WS_TABSTOP, x, y, 430, 22, IDM_HC); y += 30;
     madd(L"LISTBOX", L"", LBS_MULTIPLESEL | LBS_NOTIFY | WS_VSCROLL | WS_TABSTOP, x, y, 430, 270, IDM_LIST); y += 274;
     madd(L"BUTTON", L"All", BS_PUSHBUTTON | WS_TABSTOP, x, y, 60, 26, IDM_ALL);
     madd(L"BUTTON", L"None", BS_PUSHBUTTON | WS_TABSTOP, x + 66, y, 60, 26, IDM_NONE);

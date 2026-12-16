@@ -139,14 +139,19 @@ void tur_baseline(uint32_t veh, const VehicleInfo *vi)
 {
     for (int i = 0; i < S.nc; i++) { float r = 0, p = 0; if (S.cand[i].noisy || !tur_read(veh, &S.cand[i].path, vi, &r, &p)) { r = 99; p = 99; } S.cand[i].rel0 = r; S.cand[i].pit0 = p; }
 }
-/* candidates that moved since the baseline with no test input (rotors, wheels, suspension) are left out for good */
-int tur_mark_noisy(uint32_t veh, const VehicleInfo *vi, float thresh)
+/* The turret can still be settling horizontally during the elevation check.
+   Re-evaluate stability on the axis being measured. */
+void tur_reset_noise(void)
+{
+    for (int i=0;i<S.nc;i++) S.cand[i].noisy=0;
+}
+int tur_mark_noisy(uint32_t veh, const VehicleInfo *vi, float thresh, int pitchOnly)
 {
     int n = 0;
     for (int i = 0; i < S.nc; i++) {
         if (S.cand[i].noisy) continue;
         if (S.cand[i].rel0 > 90) { S.cand[i].noisy = 1; n++; continue; }
-        if (fabsf(tur_change(veh, vi, i, 0)) > thresh || fabsf(tur_change(veh, vi, i, 1)) > thresh) { S.cand[i].noisy = 1; n++; }
+        if ((!pitchOnly && fabsf(tur_change(veh, vi, i, 0)) > thresh) || fabsf(tur_change(veh, vi, i, 1)) > thresh) { S.cand[i].noisy = 1; n++; }
     }
     tur_baseline(veh, vi);
     return n;

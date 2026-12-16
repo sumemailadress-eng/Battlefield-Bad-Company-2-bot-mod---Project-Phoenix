@@ -4,7 +4,7 @@
 #include "engine.h"
 #include "bc2_observe.h"
 
-#define PHX_VERSION "3.1"
+#define PHX_VERSION "3.1.1"
 #define MAX_BOTS 48
 #define MAX_CPS 16
 #define MAX_SPAWNS 64
@@ -29,7 +29,7 @@ typedef struct PhxConfig {
     int moveStep;           /* drive the soldier movement step ourselves (AI has no network input) */
     int unlockAll;          /* bots get every weapon/gadget unlock */
     int equipment;          /* gadgets, grenade launcher */
-    int revive;             /* medics revive downed human teammates */
+    int revive;             /* medics prioritize downed human teammates */
     int fireteams;          /* bots move in groups of four */
     int followHuman;        /* a fireteam sometimes follows a human teammate */
     int realSquads;         /* also put bots into engine squads (experimental) */
@@ -55,6 +55,8 @@ typedef struct PhxConfig {
     int scoreboardProbe;    /* log a server-side roster for comparison with Tab and RCON */
     int verifyFootRoutes;   /* verify the approach to a saved infantry route before following it */
     int randomRanks, botChat;
+    int hardcore;
+    char primaryLimits[256];
 } PhxConfig;
 extern PhxConfig g_cfg;
 
@@ -186,7 +188,8 @@ int  tur_read(uint32_t veh, const TurPath *p, const VehicleInfo *vi, float *rel,
 int  tur_count(void);
 const TurPath *tur_path(int i);
 void tur_baseline(uint32_t veh, const VehicleInfo *vi);
-int  tur_mark_noisy(uint32_t veh, const VehicleInfo *vi, float thresh);
+void tur_reset_noise(void);
+int  tur_mark_noisy(uint32_t veh, const VehicleInfo *vi, float thresh, int pitchOnly);
 int  tur_moved(uint32_t veh, const VehicleInfo *vi, int pitch, float *amount);
 float tur_change(uint32_t veh, const VehicleInfo *vi, int i, int pitch);
 void tur_done(void);

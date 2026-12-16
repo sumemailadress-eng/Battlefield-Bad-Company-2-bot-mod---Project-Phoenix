@@ -6,7 +6,11 @@ and drives them through the same input path the game's own AI uses. Bots capture
 tanks, jeeps, quads and boats, fly helicopters, man stationary guns, revive, repair and resupply. They also learn each map
 as they play it.
 
-**Version 3.1. Conquest is currently the only fully supported main game mode.** More improvements are on the way.
+**Version 3.1.1. Conquest is currently the only fully supported main game mode.** More improvements are on the way.
+
+The classic launcher's Hardcore option applies a 60 HP ceiling to soldiers while Phoenix runs. Restart the server after changing it. Check the Hardcore line in runtime.log to confirm which setting Phoenix read from the server instance.
+
+Use `BotPrimaryLimits` in phoenix.ini to restrict selectable primaries per team. The default allows one Vietnam flamethrower per team. Set `BotPrimaryLimits=NAM_Flamethower_M1:0` to ban that selection, or add comma-separated entries using the kit names in runtime.log. Leave at least one eligible primary per class because BC2 supplies the default when no unlock is selected.
 
 The full history is in [CHANGELOG.md](CHANGELOG.md), and the engine reverse-engineering notes
 are in [docs/ENGINE-NOTES.md](docs/ENGINE-NOTES.md).

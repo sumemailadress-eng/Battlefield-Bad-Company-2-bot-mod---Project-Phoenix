@@ -5,6 +5,7 @@
 #include "rt.h"
 #include "bc2_tick_hook.h"
 #include <tlhelp32.h>
+#include <shellapi.h>
 #include <stdio.h>
 #include <stdarg.h>
 #include <string.h>
@@ -113,6 +114,29 @@ void rt_nav_cache_path(const char *key, char *out, unsigned size)
 }
 
 /* ---------------- config ---------------- */
+/* Use the same instance as the dedicated server, including custom paths. */
+static int instance_hardcore(void)
+{
+    int count=0, enabled=0;
+    WCHAR **argv=CommandLineToArgvW(GetCommandLineW(),&count);
+    const WCHAR *instance=L"Instance";
+    for (int i=1; i+1<count; ++i)
+        if (!_wcsicmp(argv[i],L"-serverInstancePath")) instance=argv[i+1];
+    WCHAR file[2048];
+    int len=swprintf(file,2048,L"%ls\\AdminScripts\\Startup.txt",instance);
+    FILE *f=len>0 && len<2048 ? _wfopen(file,L"rb") : NULL;
+    if (f) {
+        char line[512],key[64],value[32];
+        while (fgets(line,sizeof line,f)) {
+            char *start=!strncmp(line,"\xef\xbb\xbf",3)?line+3:line;
+            if (sscanf(start,"%63s %31s",key,value)==2 && !_stricmp(key,"vars.hardCore"))
+                enabled=!_stricmp(value,"true") || !strcmp(value,"1");
+        }
+        fclose(f);
+    } else rt_log("Hardcore: could not read instance Startup.txt");
+    LocalFree(argv);
+    return enabled;
+}
 static void load_config(void)
 {
     WCHAR path[1100]; _snwprintf(path, 1100, L"%ls\\phoenix.ini", g_rootDir); path[1099] = 0;
@@ -159,6 +183,10 @@ static void load_config(void)
         else if (!_stricmp(k, "AutoRoutes")) g_cfg.autoRoutes = x != 0;
         else if (!_stricmp(k, "ScanMode")) g_cfg.scanMode = x != 0;
         else if (!_stricmp(k, "RushObjectives")) g_cfg.objectives = x != 0;
+        else if (!_stricmp(k,"BotPrimaryLimits")) {
+            v[strcspn(v,"\r\n;")]=0;
+            snprintf(g_cfg.primaryLimits,sizeof g_cfg.primaryLimits,"%s",v);
+        }
         else if (!_stricmp(k, "BotDamage")) g_cfg.botDamage = fmaxf(0.5f, fminf(3.0f, x));
         else if (!_stricmp(k, "ScoreboardNames")) g_cfg.scoreboard = (int)fmaxf(0, fminf(2, x));
         else if (!_stricmp(k, "RandomRanks")) g_cfg.randomRanks = x != 0;
@@ -472,6 +500,8 @@ __declspec(dllexport) DWORD WINAPI PhoenixStart(void *parameter)
     rt_log("engine: %u native fingerprints verified, module base 0x%08lx", 22u, (unsigned long)g_engine.base);
     navcache_default(serverPath);
     load_config();
+    g_cfg.hardcore=instance_hardcore();
+    rt_log("Hardcore: %s",g_cfg.hardcore?"60 HP ceiling for all soldiers":"normal soldier health");
     navcache_import();
     AddVectoredExceptionHandler(0, on_exception);
     BC2TickHookConfig hook; memset(&hook, 0, sizeof hook);

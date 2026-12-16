@@ -652,6 +652,46 @@ void mock_level_change(void)
     if (human) soldier_new(human, 10, terrain(10, 5), 5, 1.0f);
     printf("MOCK: level changed (generation %u)\n", levelGen);
 }
+uint32_t mock_issue_kit(uint32_t *player, const char *primary, const char *launcher, const char *tool)
+{
+    uint32_t soldier=alloc(0x300), kit=alloc(SED_WEAPON_UNLOCKS+16);
+    uint32_t slots=alloc(24), entries=alloc(48);
+    *player=mp[0].p=alloc(PL_SOLDIER_DAT+4);
+    W(soldier+0x240,*player);
+    W(*player+PL_SOLDIER_DAT,kit);
+    W(kit+SED_WEAPON_UNLOCKS+8,entries);
+    W(kit+SED_WEAPON_UNLOCKS+12,entries+48);
+    W(soldier+0x2d8,slots);
+    W(soldier+0x2dc,slots+24);
+    const char *names[]={primary,"M1911A1",launcher,tool};
+    for (int i=0;i<4;i++) {
+        int index=i==3?5:i;
+        uint32_t asset=alloc(0x80), data=alloc(16), w=alloc(32), firing=alloc(0x90);
+        W(entries+i*12,index);
+        W(entries+i*12+4,asset);
+        mkstr(asset+ASSET_NAME,names[i]);
+        W(asset+0x50,data);
+        W(slots+index*4,w);
+        W(w+4,data);
+        W(w+0x10,firing);
+        W(firing+0x7c,1);
+    }
+    return soldier;
+}
+void mock_issue_roster(void)
+{
+    g_world.obs.count=4;
+    for (int i=0;i<4;i++) {
+        BC2ObservedPlayer *p=&g_world.obs.players[i];
+        p->pointer=100+i;
+        p->team=1;
+        p->isAI=i==1;
+        p->controllable=alloc(0x40);
+        p->soldierValid=p->transformValid=1;
+        p->health=i==2?31:i==3?0:100;
+        WF(p->controllable+0x34,p->health);
+    }
+}
 void mock_init(void)
 {
     A = calloc(1, ARENA); heapTop = FA0 + 0x2000000; g_engine.base = FA0; g_engine.ready = 1;
