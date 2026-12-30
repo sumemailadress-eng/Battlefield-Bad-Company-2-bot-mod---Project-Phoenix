@@ -481,16 +481,16 @@
       "title": "Arica Harbor",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1044,
+      "records": 1051,
       "counts": {
         "stuck": 512,
-        "kill": 185,
-        "death": 147,
+        "kill": 190,
+        "death": 149,
         "walk": 196,
         "water": 1,
         "spot": 3
       },
-      "cells": 311
+      "cells": 304
     },
     {
       "key": "bc2v2_cq5_2a6a5d50",
@@ -740,15 +740,15 @@
       "title": "Laguna Alta",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 569,
+      "records": 658,
       "counts": {
-        "stuck": 437,
-        "death": 56,
-        "kill": 71,
+        "stuck": 512,
+        "death": 67,
+        "kill": 74,
         "vstuck": 3,
         "water": 2
       },
-      "cells": 235
+      "cells": 258
     },
     {
       "key": "bc2v2_cq5_ab6beddd",
@@ -872,18 +872,18 @@
       "title": "Panama Canal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 6483,
+      "records": 6493,
       "counts": {
         "stuck": 512,
-        "death": 187,
-        "kill": 142,
+        "death": 191,
+        "kill": 148,
         "walk": 2439,
         "drive": 3091,
         "vstuck": 89,
         "water": 14,
         "spot": 9
       },
-      "cells": 362
+      "cells": 363
     },
     {
       "key": "bc2v2_cq6_4cd5fc50",
