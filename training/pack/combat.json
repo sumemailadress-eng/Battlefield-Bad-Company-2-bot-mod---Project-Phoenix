@@ -20,40 +20,40 @@
   "method": "Only completed rounds. Within each role compare matched infantry kills per firing window to the other ranges. Require 2 rounds and 40 windows per band and 80 comparison windows, shrink toward role average with 30 prior windows. Cost multiplier bounded to 0.94\u20131.06. Neutral when evidence is insufficient.",
   "rows": {
     "0-0": {
-      "windows": 11,
-      "matched": 1,
-      "rounds": 1,
-      "cost": 1.0
+      "windows": 52,
+      "matched": 9,
+      "rounds": 2,
+      "cost": 0.9539
     },
     "0-1": {
-      "windows": 53,
-      "matched": 0,
-      "rounds": 1,
-      "cost": 1.0
+      "windows": 90,
+      "matched": 1,
+      "rounds": 2,
+      "cost": 1.0186
     },
     "0-2": {
-      "windows": 44,
+      "windows": 74,
       "matched": 0,
-      "rounds": 1,
-      "cost": 1.0
+      "rounds": 2,
+      "cost": 1.021
     },
     "1-0": {
-      "windows": 24,
-      "matched": 4,
-      "rounds": 1,
-      "cost": 1.0
+      "windows": 65,
+      "matched": 12,
+      "rounds": 2,
+      "cost": 0.9506
     },
     "1-1": {
-      "windows": 21,
-      "matched": 0,
-      "rounds": 1,
-      "cost": 1.0
+      "windows": 112,
+      "matched": 3,
+      "rounds": 2,
+      "cost": 1.0193
     },
     "1-2": {
-      "windows": 16,
+      "windows": 73,
       "matched": 0,
-      "rounds": 1,
-      "cost": 1.0
+      "rounds": 2,
+      "cost": 1.0253
     },
     "10-1": {
       "windows": 18,
@@ -68,33 +68,33 @@
       "cost": 1.0
     },
     "2-0": {
-      "windows": 32,
-      "matched": 6,
-      "rounds": 1,
-      "cost": 1.0
+      "windows": 76,
+      "matched": 11,
+      "rounds": 2,
+      "cost": 0.9626
     },
     "2-1": {
-      "windows": 76,
-      "matched": 1,
-      "rounds": 1,
-      "cost": 1.0
+      "windows": 125,
+      "matched": 4,
+      "rounds": 2,
+      "cost": 1.0166
     },
     "2-2": {
-      "windows": 31,
+      "windows": 56,
       "matched": 0,
-      "rounds": 1,
-      "cost": 1.0
+      "rounds": 2,
+      "cost": 1.0206
     },
     "3-0": {
-      "windows": 19,
+      "windows": 22,
       "matched": 1,
-      "rounds": 1,
+      "rounds": 2,
       "cost": 1.0
     },
     "3-1": {
-      "windows": 25,
+      "windows": 27,
       "matched": 0,
-      "rounds": 1,
+      "rounds": 2,
       "cost": 1.0
     },
     "3-2": {

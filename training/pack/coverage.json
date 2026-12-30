@@ -6,13 +6,13 @@
       "title": "Harvest Day",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 44,
+      "records": 81,
       "counts": {
-        "stuck": 30,
-        "kill": 8,
-        "death": 6
+        "stuck": 55,
+        "death": 11,
+        "kill": 15
       },
-      "cells": 23
+      "cells": 31
     },
     {
       "key": "bc2v2_cq1_15257504",
@@ -184,13 +184,13 @@
       "title": "Hill 137",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 90,
+      "records": 110,
       "counts": {
-        "stuck": 64,
+        "stuck": 81,
         "kill": 12,
-        "death": 14
+        "death": 17
       },
-      "cells": 48
+      "cells": 56
     },
     {
       "key": "bc2v2_cq2_199c823f",
@@ -319,15 +319,15 @@
       "title": "Operation Hastings",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 212,
+      "records": 390,
       "counts": {
-        "stuck": 146,
-        "death": 26,
-        "kill": 38,
-        "water": 1,
-        "spot": 1
+        "stuck": 281,
+        "death": 49,
+        "kill": 54,
+        "water": 3,
+        "spot": 3
       },
-      "cells": 76
+      "cells": 146
     },
     {
       "key": "bc2v2_cq2_88fbf9c6",
@@ -743,15 +743,15 @@
       "title": "Laguna Alta",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 761,
+      "records": 779,
       "counts": {
         "stuck": 512,
-        "death": 120,
-        "kill": 124,
+        "death": 133,
+        "kill": 129,
         "vstuck": 3,
         "water": 2
       },
-      "cells": 297
+      "cells": 298
     },
     {
       "key": "bc2v2_cq5_ab6beddd",
@@ -909,13 +909,13 @@
       "records": 1354,
       "counts": {
         "stuck": 512,
-        "death": 272,
-        "kill": 258,
+        "death": 274,
+        "kill": 256,
         "walk": 290,
         "water": 15,
         "spot": 7
       },
-      "cells": 255
+      "cells": 300
     }
   ],
   "missing": []
