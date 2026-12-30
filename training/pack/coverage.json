@@ -271,17 +271,18 @@
       "title": "Valparaiso",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 573,
+      "records": 615,
       "counts": {
-        "stuck": 179,
-        "death": 47,
-        "kill": 34,
+        "stuck": 213,
+        "death": 51,
+        "kill": 37,
         "walk": 190,
         "drive": 119,
+        "vstuck": 1,
         "water": 3,
         "spot": 1
       },
-      "cells": 95
+      "cells": 110
     },
     {
       "key": "bc2v2_cq2_5f311338",
@@ -518,13 +519,14 @@
       "title": "Heavy Metal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 149,
+      "records": 208,
       "counts": {
-        "stuck": 102,
-        "death": 18,
-        "kill": 29
+        "stuck": 141,
+        "death": 30,
+        "kill": 36,
+        "spot": 1
       },
-      "cells": 89
+      "cells": 126
     },
     {
       "key": "bc2v2_cq5_2e8ad899",
@@ -611,11 +613,11 @@
       "title": "Port Valdez",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 4711,
+      "records": 4722,
       "counts": {
         "stuck": 512,
-        "death": 195,
-        "kill": 136,
+        "death": 204,
+        "kill": 138,
         "walk": 1617,
         "drive": 2200,
         "vstuck": 38,
@@ -898,14 +900,14 @@
       "title": "Harvest Day",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 294,
+      "records": 374,
       "counts": {
-        "stuck": 205,
-        "death": 46,
-        "kill": 41,
+        "stuck": 251,
+        "death": 68,
+        "kill": 53,
         "vstuck": 2
       },
-      "cells": 158
+      "cells": 191
     },
     {
       "key": "bc2v2_cq6_81529a79",
