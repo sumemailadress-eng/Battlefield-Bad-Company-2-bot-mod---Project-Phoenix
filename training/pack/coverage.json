@@ -87,13 +87,14 @@
       "title": "Laguna Alta",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 43,
+      "records": 75,
       "counts": {
-        "stuck": 33,
-        "death": 6,
-        "kill": 4
+        "stuck": 53,
+        "kill": 10,
+        "death": 11,
+        "spot": 1
       },
-      "cells": 27
+      "cells": 44
     },
     {
       "key": "bc2v2_cq1_aac0c959",
@@ -183,13 +184,13 @@
       "title": "Hill 137",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 48,
+      "records": 77,
       "counts": {
-        "stuck": 32,
-        "kill": 8,
-        "death": 8
+        "stuck": 52,
+        "kill": 11,
+        "death": 14
       },
-      "cells": 27
+      "cells": 44
     },
     {
       "key": "bc2v2_cq2_199c823f",
@@ -318,14 +319,14 @@
       "title": "Operation Hastings",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 72,
+      "records": 149,
       "counts": {
-        "stuck": 40,
-        "death": 13,
-        "kill": 18,
+        "stuck": 98,
+        "death": 20,
+        "kill": 30,
         "water": 1
       },
-      "cells": 27
+      "cells": 57
     },
     {
       "key": "bc2v2_cq2_88fbf9c6",
@@ -333,14 +334,14 @@
       "title": "Vantage Point",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 348,
+      "records": 374,
       "counts": {
-        "stuck": 257,
+        "stuck": 283,
         "kill": 55,
         "death": 34,
         "water": 2
       },
-      "cells": 112
+      "cells": 118
     },
     {
       "key": "bc2v2_cq2_bb46ac1b",
@@ -741,15 +742,15 @@
       "title": "Laguna Alta",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 711,
+      "records": 736,
       "counts": {
         "stuck": 512,
-        "death": 94,
-        "kill": 100,
+        "death": 105,
+        "kill": 114,
         "vstuck": 3,
         "water": 2
       },
-      "cells": 299
+      "cells": 300
     },
     {
       "key": "bc2v2_cq5_ab6beddd",
@@ -873,10 +874,10 @@
       "title": "Panama Canal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 6525,
+      "records": 6526,
       "counts": {
         "stuck": 512,
-        "death": 207,
+        "death": 208,
         "kill": 163,
         "walk": 2439,
         "drive": 3091,
@@ -884,7 +885,7 @@
         "water": 14,
         "spot": 9
       },
-      "cells": 364
+      "cells": 363
     },
     {
       "key": "bc2v2_cq6_4cd5fc50",
