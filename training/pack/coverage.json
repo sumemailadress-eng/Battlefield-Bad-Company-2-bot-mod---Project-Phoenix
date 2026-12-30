@@ -241,14 +241,14 @@
       "title": "Nelson Bay",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 344,
+      "records": 398,
       "counts": {
-        "stuck": 262,
-        "kill": 41,
-        "death": 37,
+        "stuck": 299,
+        "kill": 53,
+        "death": 42,
         "water": 4
       },
-      "cells": 123
+      "cells": 144
     },
     {
       "key": "bc2v2_cq2_5a5f2bc3",
@@ -541,18 +541,18 @@
       "title": "Atacama Desert",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 5266,
+      "records": 5269,
       "counts": {
         "stuck": 512,
-        "death": 188,
+        "death": 190,
         "kill": 191,
         "walk": 2298,
         "drive": 2033,
-        "vstuck": 27,
+        "vstuck": 28,
         "water": 5,
         "spot": 12
       },
-      "cells": 314
+      "cells": 315
     },
     {
       "key": "bc2v2_cq5_41b67b7a",

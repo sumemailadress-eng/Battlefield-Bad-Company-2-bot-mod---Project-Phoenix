@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-12-30 17:19",
+  "asOf": "2026-12-30 17:21",
   "target": 122,
-  "completed": 1,
+  "completed": 2,
   "sessions": [
     {
       "code": "MP_001SDM",
@@ -64,37 +64,38 @@
       "mode": "CONQUEST",
       "state": "Live",
       "end": "",
-      "seconds": 824,
+      "seconds": 951,
       "events": {
         "peak12": 30,
-        "driver": 29,
-        "active": 162,
-        "feed": 75,
-        "kills": 66,
+        "driver": 32,
+        "active": 187,
+        "feed": 90,
+        "kills": 79,
         "mounted": 13,
-        "taken": 9,
-        "other": 9,
+        "taken": 11,
+        "other": 11,
         "passenger": 5,
-        "aim": 489,
-        "reroute": 17,
+        "aim": 563,
+        "reroute": 22,
         "timeout": 1,
-        "trigger": 478,
-        "aligned": 201,
-        "noPath": 5,
-        "neutral": 1
+        "trigger": 565,
+        "aligned": 246,
+        "noPath": 8,
+        "neutral": 1,
+        "blocked": 1
       },
       "teamKills": {
-        "1": 39,
-        "2": 27
+        "1": 47,
+        "2": 32
       },
       "guns": [
         [
-          98,
+          142,
           1
         ],
         [
-          394,
-          3
+          496,
+          4
         ],
         [
           0,
@@ -105,38 +106,38 @@
           0
         ],
         [
-          38,
+          46,
           1
         ]
       ],
       "vehicleRevision": 0,
       "score": [
-        187,
-        161
+        181,
+        137
       ]
     },
     {
       "code": "MP_008",
       "attempt": "a",
       "mode": "RUSH",
-      "state": "Live",
-      "end": "",
-      "seconds": 824,
+      "state": "Full",
+      "end": "tickets exhausted",
+      "seconds": 909,
       "events": {
         "peak12": 30,
-        "active": 163,
-        "feed": 117,
-        "other": 17,
-        "kills": 100,
-        "driver": 11,
-        "short": 13,
+        "active": 180,
+        "feed": 133,
+        "other": 18,
+        "kills": 115,
+        "driver": 13,
+        "short": 15,
         "noPath": 4,
-        "timeout": 7,
+        "timeout": 8,
         "passenger": 1
       },
       "teamKills": {
-        "1": 80,
-        "2": 20
+        "1": 85,
+        "2": 30
       },
       "guns": [
         [
@@ -152,8 +153,8 @@
           0
         ],
         [
-          2,
-          0
+          12,
+          1
         ],
         [
           0,
@@ -162,8 +163,8 @@
       ],
       "vehicleRevision": 0,
       "score": [
-        1477,
-        6
+        1469,
+        0
       ]
     }
   ]
