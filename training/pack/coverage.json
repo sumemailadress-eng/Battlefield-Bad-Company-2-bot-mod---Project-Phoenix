@@ -471,11 +471,11 @@
       "title": "Laguna Presa",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 867,
+      "records": 876,
       "counts": {
         "stuck": 512,
-        "death": 187,
-        "kill": 166,
+        "death": 190,
+        "kill": 172,
         "water": 2
       },
       "cells": 270
@@ -611,18 +611,18 @@
       "title": "Port Valdez",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 4665,
+      "records": 4667,
       "counts": {
         "stuck": 512,
-        "death": 177,
-        "kill": 109,
+        "death": 178,
+        "kill": 110,
         "walk": 1617,
         "drive": 2200,
         "vstuck": 37,
         "water": 7,
         "spot": 6
       },
-      "cells": 347
+      "cells": 348
     },
     {
       "key": "bc2v2_cq5_55fe5b11",
@@ -817,15 +817,15 @@
       "title": "Oasis",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 674,
+      "records": 688,
       "counts": {
         "stuck": 512,
-        "death": 109,
-        "kill": 45,
-        "water": 4,
+        "death": 114,
+        "kill": 52,
+        "water": 6,
         "spot": 4
       },
-      "cells": 296
+      "cells": 304
     },
     {
       "key": "bc2v2_cq5_e7b2f8a7",
@@ -897,11 +897,12 @@
       "title": "Harvest Day",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 36,
+      "records": 60,
       "counts": {
-        "stuck": 36
+        "stuck": 59,
+        "death": 1
       },
-      "cells": 34
+      "cells": 49
     },
     {
       "key": "bc2v2_cq6_81529a79",
