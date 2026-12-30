@@ -87,14 +87,14 @@
       "title": "Laguna Alta",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 75,
+      "records": 85,
       "counts": {
-        "stuck": 53,
-        "kill": 10,
-        "death": 11,
+        "stuck": 60,
+        "kill": 11,
+        "death": 13,
         "spot": 1
       },
-      "cells": 44
+      "cells": 48
     },
     {
       "key": "bc2v2_cq1_aac0c959",
@@ -184,13 +184,13 @@
       "title": "Hill 137",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 77,
+      "records": 83,
       "counts": {
-        "stuck": 52,
-        "kill": 11,
+        "stuck": 57,
+        "kill": 12,
         "death": 14
       },
-      "cells": 44
+      "cells": 47
     },
     {
       "key": "bc2v2_cq2_199c823f",
@@ -319,14 +319,15 @@
       "title": "Operation Hastings",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 149,
+      "records": 186,
       "counts": {
-        "stuck": 98,
-        "death": 20,
-        "kill": 30,
-        "water": 1
+        "stuck": 123,
+        "death": 25,
+        "kill": 36,
+        "water": 1,
+        "spot": 1
       },
-      "cells": 57
+      "cells": 67
     },
     {
       "key": "bc2v2_cq2_88fbf9c6",
@@ -334,14 +335,14 @@
       "title": "Vantage Point",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 374,
+      "records": 386,
       "counts": {
-        "stuck": 283,
-        "kill": 55,
-        "death": 34,
+        "stuck": 293,
+        "kill": 56,
+        "death": 35,
         "water": 2
       },
-      "cells": 118
+      "cells": 123
     },
     {
       "key": "bc2v2_cq2_bb46ac1b",
@@ -742,15 +743,15 @@
       "title": "Laguna Alta",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 736,
+      "records": 751,
       "counts": {
         "stuck": 512,
-        "death": 105,
-        "kill": 114,
+        "death": 113,
+        "kill": 121,
         "vstuck": 3,
         "water": 2
       },
-      "cells": 300
+      "cells": 299
     },
     {
       "key": "bc2v2_cq5_ab6beddd",
