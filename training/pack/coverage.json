@@ -169,13 +169,13 @@
       "title": "Valparaiso",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 105,
+      "records": 129,
       "counts": {
-        "stuck": 78,
-        "kill": 17,
-        "death": 10
+        "stuck": 94,
+        "kill": 20,
+        "death": 15
       },
-      "cells": 45
+      "cells": 52
     },
     {
       "key": "bc2v2_cq1_ef556c23",
@@ -333,14 +333,14 @@
       "title": "Vantage Point",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 198,
+      "records": 308,
       "counts": {
-        "stuck": 141,
-        "kill": 35,
-        "death": 20,
+        "stuck": 223,
+        "kill": 52,
+        "death": 31,
         "water": 2
       },
-      "cells": 76
+      "cells": 103
     },
     {
       "key": "bc2v2_cq2_bb46ac1b",
@@ -482,16 +482,16 @@
       "title": "Arica Harbor",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1083,
+      "records": 1093,
       "counts": {
         "stuck": 512,
-        "kill": 204,
-        "death": 167,
+        "kill": 211,
+        "death": 169,
         "walk": 196,
         "water": 1,
-        "spot": 3
+        "spot": 4
       },
-      "cells": 297
+      "cells": 296
     },
     {
       "key": "bc2v2_cq5_2a6a5d50",
@@ -626,14 +626,14 @@
       "title": "White Pass",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 729,
+      "records": 756,
       "counts": {
         "stuck": 512,
-        "kill": 120,
-        "death": 96,
+        "kill": 137,
+        "death": 106,
         "spot": 1
       },
-      "cells": 294
+      "cells": 315
     },
     {
       "key": "bc2v2_cq5_583aee62",
@@ -741,15 +741,15 @@
       "title": "Laguna Alta",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 658,
+      "records": 688,
       "counts": {
         "stuck": 512,
-        "death": 67,
-        "kill": 74,
+        "death": 81,
+        "kill": 90,
         "vstuck": 3,
         "water": 2
       },
-      "cells": 264
+      "cells": 281
     },
     {
       "key": "bc2v2_cq5_ab6beddd",
@@ -873,18 +873,18 @@
       "title": "Panama Canal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 6513,
+      "records": 6522,
       "counts": {
         "stuck": 512,
-        "death": 200,
-        "kill": 158,
+        "death": 205,
+        "kill": 162,
         "walk": 2439,
         "drive": 3091,
         "vstuck": 90,
         "water": 14,
         "spot": 9
       },
-      "cells": 363
+      "cells": 364
     },
     {
       "key": "bc2v2_cq6_4cd5fc50",
