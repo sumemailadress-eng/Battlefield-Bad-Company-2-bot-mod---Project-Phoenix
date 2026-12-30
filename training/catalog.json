@@ -1,0 +1,368 @@
+[
+  {
+    "code": "MP_001",
+    "title": "Panama Canal",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_003",
+    "title": "Laguna Alta",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_005",
+    "title": "Atacama Desert",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_006CQ",
+    "title": "Arica Harbor",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_007",
+    "title": "White Pass",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_008CQ",
+    "title": "Nelson Bay",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_009CQ",
+    "title": "Laguna Presa",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_012CQ",
+    "title": "Port Valdez",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "BC1_Oasis_CQ",
+    "title": "Oasis",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "BC1_Harvest_Day_CQ",
+    "title": "Harvest Day",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_SP_005CQ",
+    "title": "Heavy Metal",
+    "mode": "CONQUEST",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_002",
+    "title": "Valparaiso",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_004",
+    "title": "Isla Inocentes",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_006",
+    "title": "Arica Harbor",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_008",
+    "title": "Nelson Bay",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_005GR",
+    "title": "Atacama Desert",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_007GR",
+    "title": "White Pass",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_009GR",
+    "title": "Laguna Presa",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_012GR",
+    "title": "Port Valdez",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "BC1_Harvest_Day_GR",
+    "title": "Harvest Day",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "BC1_Oasis_GR",
+    "title": "Oasis",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_SP_002GR",
+    "title": "Cold War",
+    "mode": "RUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_001SR",
+    "title": "Panama Canal",
+    "mode": "SQRUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_002SR",
+    "title": "Valparaiso",
+    "mode": "SQRUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_003SR",
+    "title": "Laguna Alta",
+    "mode": "SQRUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_005SR",
+    "title": "Atacama Desert",
+    "mode": "SQRUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_009SR",
+    "title": "Laguna Presa",
+    "mode": "SQRUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_012SR",
+    "title": "Port Valdez",
+    "mode": "SQRUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "BC1_Harvest_Day_SR",
+    "title": "Harvest Day",
+    "mode": "SQRUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "BC1_Oasis_SR",
+    "title": "Oasis",
+    "mode": "SQRUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_SP_002SR",
+    "title": "Cold War",
+    "mode": "SQRUSH",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_001SDM",
+    "title": "Panama Canal",
+    "mode": "SQDM",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_004SDM",
+    "title": "Isla Inocentes",
+    "mode": "SQDM",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_006SDM",
+    "title": "Arica Harbor",
+    "mode": "SQDM",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_007SDM",
+    "title": "White Pass",
+    "mode": "SQDM",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_008SDM",
+    "title": "Nelson Bay",
+    "mode": "SQDM",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_009SDM",
+    "title": "Laguna Presa",
+    "mode": "SQDM",
+    "expansion": "BC2"
+  },
+  {
+    "code": "BC1_Harvest_Day_SDM",
+    "title": "Harvest Day",
+    "mode": "SQDM",
+    "expansion": "BC2"
+  },
+  {
+    "code": "BC1_Oasis_SDM",
+    "title": "Oasis",
+    "mode": "SQDM",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_SP_002SDM",
+    "title": "Cold War",
+    "mode": "SQDM",
+    "expansion": "BC2"
+  },
+  {
+    "code": "MP_SP_005SDM",
+    "title": "Heavy Metal",
+    "mode": "SQDM",
+    "expansion": "BC2"
+  },
+  {
+    "code": "NAM_MP_002CQ",
+    "title": "Vantage Point",
+    "mode": "CONQUEST",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_002R",
+    "title": "Vantage Point",
+    "mode": "RUSH",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_002SR",
+    "title": "Vantage Point",
+    "mode": "SQRUSH",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_002SDM",
+    "title": "Vantage Point",
+    "mode": "SQDM",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_003CQ",
+    "title": "Hill 137",
+    "mode": "CONQUEST",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_003R",
+    "title": "Hill 137",
+    "mode": "RUSH",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_003SR",
+    "title": "Hill 137",
+    "mode": "SQRUSH",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_003SDM",
+    "title": "Hill 137",
+    "mode": "SQDM",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_005CQ",
+    "title": "Cao Son Temple",
+    "mode": "CONQUEST",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_005R",
+    "title": "Cao Son Temple",
+    "mode": "RUSH",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_005SR",
+    "title": "Cao Son Temple",
+    "mode": "SQRUSH",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_005SDM",
+    "title": "Cao Son Temple",
+    "mode": "SQDM",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_006CQ",
+    "title": "Phu Bai Valley",
+    "mode": "CONQUEST",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_006R",
+    "title": "Phu Bai Valley",
+    "mode": "RUSH",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_006SR",
+    "title": "Phu Bai Valley",
+    "mode": "SQRUSH",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_006SDM",
+    "title": "Phu Bai Valley",
+    "mode": "SQDM",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_007CQ",
+    "title": "Operation Hastings",
+    "mode": "CONQUEST",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_007R",
+    "title": "Operation Hastings",
+    "mode": "RUSH",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_007SR",
+    "title": "Operation Hastings",
+    "mode": "SQRUSH",
+    "expansion": "VIETNAM"
+  },
+  {
+    "code": "NAM_MP_007SDM",
+    "title": "Operation Hastings",
+    "mode": "SQDM",
+    "expansion": "VIETNAM"
+  }
+]
