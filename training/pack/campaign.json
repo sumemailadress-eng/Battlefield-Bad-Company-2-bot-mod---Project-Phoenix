@@ -1,0 +1,165 @@
+{
+  "asOf": "2026-12-30 17:14",
+  "target": 122,
+  "completed": 0,
+  "sessions": [
+    {
+      "code": "MP_001SDM",
+      "attempt": "a",
+      "mode": "SQDM",
+      "state": "Live",
+      "end": "",
+      "seconds": 502,
+      "events": {
+        "peak12": 7,
+        "active": 99,
+        "feed": 115,
+        "kills": 103,
+        "other": 12,
+        "driver": 2,
+        "aim": 10,
+        "trigger": 4,
+        "aligned": 1,
+        "noPath": 2
+      },
+      "teamKills": {
+        "1": 19,
+        "4": 31,
+        "2": 31,
+        "3": 22
+      },
+      "guns": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "vehicleRevision": 0,
+      "score": [
+        19,
+        30,
+        22,
+        31
+      ]
+    },
+    {
+      "code": "MP_005",
+      "attempt": "a",
+      "mode": "CONQUEST",
+      "state": "Live",
+      "end": "",
+      "seconds": 504,
+      "events": {
+        "peak12": 30,
+        "driver": 17,
+        "active": 99,
+        "feed": 37,
+        "kills": 31,
+        "mounted": 4,
+        "taken": 6,
+        "other": 6,
+        "passenger": 4,
+        "aim": 141,
+        "reroute": 11,
+        "trigger": 119,
+        "aligned": 52
+      },
+      "teamKills": {
+        "1": 15,
+        "2": 16
+      },
+      "guns": [
+        [
+          5,
+          0
+        ],
+        [
+          51,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          1
+        ]
+      ],
+      "vehicleRevision": 0,
+      "score": [
+        225,
+        204
+      ]
+    },
+    {
+      "code": "MP_008",
+      "attempt": "a",
+      "mode": "RUSH",
+      "state": "Live",
+      "end": "",
+      "seconds": 502,
+      "events": {
+        "peak12": 30,
+        "active": 99,
+        "feed": 65,
+        "other": 10,
+        "kills": 55,
+        "driver": 7,
+        "short": 8,
+        "noPath": 3
+      },
+      "teamKills": {
+        "1": 48,
+        "2": 7
+      },
+      "guns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "vehicleRevision": 0,
+      "score": [
+        1492,
+        43
+      ]
+    }
+  ]
+}

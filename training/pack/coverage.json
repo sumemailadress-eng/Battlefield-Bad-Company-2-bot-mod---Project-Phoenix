@@ -241,14 +241,14 @@
       "title": "Nelson Bay",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 58,
+      "records": 211,
       "counts": {
-        "stuck": 40,
-        "death": 7,
-        "kill": 9,
-        "water": 2
+        "stuck": 153,
+        "death": 29,
+        "kill": 25,
+        "water": 4
       },
-      "cells": 28
+      "cells": 82
     },
     {
       "key": "bc2v2_cq2_5a5f2bc3",
@@ -541,18 +541,18 @@
       "title": "Atacama Desert",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 5291,
+      "records": 5255,
       "counts": {
         "stuck": 512,
-        "death": 213,
-        "kill": 191,
+        "death": 184,
+        "kill": 184,
         "walk": 2298,
         "drive": 2033,
         "vstuck": 27,
         "water": 5,
         "spot": 12
       },
-      "cells": 323
+      "cells": 319
     },
     {
       "key": "bc2v2_cq5_41b67b7a",
@@ -575,13 +575,15 @@
       "title": "Panama Canal",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 26,
+      "records": 275,
       "counts": {
-        "stuck": 10,
-        "kill": 9,
-        "death": 7
+        "stuck": 138,
+        "death": 69,
+        "kill": 60,
+        "water": 5,
+        "spot": 3
       },
-      "cells": 10
+      "cells": 103
     },
     {
       "key": "bc2v2_cq5_4f9cc47c",

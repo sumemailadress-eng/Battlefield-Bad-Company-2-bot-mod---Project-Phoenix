@@ -1,12 +1,14 @@
-# Phoenix BC2 routing data v2
+# Project Phoenix • BC2 training v3
 
-All 61 catalog map and mode combinations now have a routing profile. Two Valparaiso Rush layouts bring the total to 62. The combined pack contains 29,353 aggregate rows and 4,475 routing cells. See [coverage](pack/coverage.json) and [new sessions](pack/live-sessions.json).
+Background campaign checkpoint with 0 of 122 full rounds recorded in the uploaded sessions. 3 of 61 map and mode combinations have supplied fresh data. Remaining layouts retain earlier histories. See [round progress](pack/campaign.json), [layout coverage](pack/coverage.json) and [prior samples](pack/live-sessions.json).
 
-The 44 new histories are short bot-only samples from parallel dedicated servers. The collector required the expected level, mode, independent learning file, obstacle observations and multiple navigation-ready samples with bots alive on both of the first two teams. Server seconds include startup and grid construction. Kill-feed counts reflect logged events. The squadFallback field identifies Squad Deathmatch runs where the training build used the existing hunt behavior for bots with no assignment despite squad spawn markers. The first Laguna Presa Squad Deathmatch attempt recorded combat but no obstacle data and was excluded. A sample does not establish whole-map coverage, completed rounds, full mode support or expert play. Regular play can expand these histories. Existing .learn files take precedence.
+Live and incomplete entries contain partial observations. Full requires a terminal team score or native rotation after scoring. No time limit counts as a win. Scores are last observations, rounded up for fractional tickets. Events marked kills exclude self and generic deaths. Team assignment follows roster and slot observations. Mounted weapon counts use compound weapon tags and can include emplacements. gun pairs list sampled firing seconds and observed target deaths for main guns, calibrated MG, fallback MG, stationary and helicopter weapons. Target deaths are proximity estimates, not kill credits. Vehicle revision 1 adds ground driver samples, an early detour and tank target retention. All data is aggregated. No connection or player identities are included.
+
+Use the installer below with -UpdateProfiles to back up and replace older predictive profiles. Existing local .learn files stay in place. The game runtime and local campaign controller are separate.
 
 ## Use the pack
 
-Phoenix 3.1.8 Training originally included v1. To add v2, stop the game server, extract the ZIP, open PowerShell in the extracted folder and supply your actual existing cache path.
+Phoenix 3.1.8 Training originally included v1. To add v3, stop the game server, extract the ZIP, open PowerShell in the extracted folder and supply your actual existing cache path.
 
 ~~~powershell
 .\Install-Training.ps1 -Cache 'D:\BF-Portable\Battlefield_bc2_Server\PhoenixNavcache'
@@ -28,7 +30,7 @@ The trainer processes independent histories concurrently offline. Play additiona
 
 ## Interpretation
 
-Each file is keyed to one Phoenix layout. The source is 18 v1 histories plus 44 live bot sessions. The compiler retains numeric records for stuck incidents and recovery outcomes, traffic, water, combat and vantage points. It strips free text and regenerates headers from the level catalog. No player names, chat logs, credentials or game assets are included.
+Each file is keyed to one Phoenix layout. The source is the earlier histories with fresh observations where available. The compiler retains numeric records for stuck incidents and recovery outcomes, traffic, water, combat and vantage points. It strips free text and regenerates headers from the level catalog. No player names, chat logs, credentials or game assets are included.
 
 Each PHX1 row contains integer X, Y and Z bin indices followed by infantry, wheeled and tracked movement penalties. The bins are 8 m wide, 4 m high and 8 m deep. Floor division also applies at negative coordinates. Smoothed counts of failures, recoveries and vehicle jams determine extra traversal costs. Foot and driving traffic reduce penalties. The vehicle weights are tuning choices because historical jams lack individual vehicle identities. Combat and water observations remain available to the existing learning system. The output is a routing heuristic. It cannot guarantee a clear route or predict every moving obstruction.
 
