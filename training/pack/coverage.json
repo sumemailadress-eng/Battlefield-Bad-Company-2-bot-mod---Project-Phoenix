@@ -271,18 +271,18 @@
       "title": "Valparaiso",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 615,
+      "records": 806,
       "counts": {
-        "stuck": 213,
-        "death": 51,
-        "kill": 37,
+        "stuck": 357,
+        "death": 75,
+        "kill": 59,
         "walk": 190,
         "drive": 119,
         "vstuck": 1,
-        "water": 3,
+        "water": 4,
         "spot": 1
       },
-      "cells": 110
+      "cells": 172
     },
     {
       "key": "bc2v2_cq2_5f311338",
@@ -299,6 +299,22 @@
         "spot": 3
       },
       "cells": 307
+    },
+    {
+      "key": "bc2v2_cq2_6bc75480",
+      "code": "MP_004",
+      "title": "Isla Inocentes",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 323,
+      "counts": {
+        "stuck": 236,
+        "death": 46,
+        "kill": 25,
+        "water": 14,
+        "spot": 2
+      },
+      "cells": 130
     },
     {
       "key": "bc2v2_cq2_76a2dbdc",
@@ -519,14 +535,14 @@
       "title": "Heavy Metal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 208,
+      "records": 423,
       "counts": {
-        "stuck": 141,
-        "death": 30,
-        "kill": 36,
+        "stuck": 287,
+        "death": 65,
+        "kill": 70,
         "spot": 1
       },
-      "cells": 126
+      "cells": 238
     },
     {
       "key": "bc2v2_cq5_2e8ad899",
@@ -900,14 +916,15 @@
       "title": "Harvest Day",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 374,
+      "records": 649,
       "counts": {
-        "stuck": 251,
-        "death": 68,
-        "kill": 53,
-        "vstuck": 2
+        "stuck": 449,
+        "death": 108,
+        "kill": 85,
+        "vstuck": 6,
+        "spot": 1
       },
-      "cells": 191
+      "cells": 327
     },
     {
       "key": "bc2v2_cq6_81529a79",
