@@ -471,11 +471,12 @@
       "title": "Laguna Presa",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 847,
+      "records": 867,
       "counts": {
         "stuck": 512,
-        "death": 177,
-        "kill": 158
+        "death": 187,
+        "kill": 166,
+        "water": 2
       },
       "cells": 270
     },
@@ -610,18 +611,18 @@
       "title": "Port Valdez",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 4651,
+      "records": 4665,
       "counts": {
         "stuck": 512,
-        "death": 169,
-        "kill": 103,
+        "death": 177,
+        "kill": 109,
         "walk": 1617,
         "drive": 2200,
         "vstuck": 37,
         "water": 7,
         "spot": 6
       },
-      "cells": 348
+      "cells": 347
     },
     {
       "key": "bc2v2_cq5_55fe5b11",
@@ -816,14 +817,15 @@
       "title": "Oasis",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 341,
+      "records": 674,
       "counts": {
-        "stuck": 255,
-        "death": 57,
-        "kill": 25,
+        "stuck": 512,
+        "death": 109,
+        "kill": 45,
+        "water": 4,
         "spot": 4
       },
-      "cells": 163
+      "cells": 296
     },
     {
       "key": "bc2v2_cq5_e7b2f8a7",
@@ -907,16 +909,16 @@
       "title": "Nelson Bay",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1417,
+      "records": 1422,
       "counts": {
         "stuck": 512,
-        "death": 316,
-        "kill": 276,
+        "death": 317,
+        "kill": 279,
         "walk": 290,
-        "water": 15,
+        "water": 16,
         "spot": 8
       },
-      "cells": 298
+      "cells": 297
     }
   ],
   "missing": []
