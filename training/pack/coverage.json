@@ -184,13 +184,13 @@
       "title": "Hill 137",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 149,
+      "records": 176,
       "counts": {
-        "stuck": 115,
+        "stuck": 141,
         "kill": 14,
-        "death": 20
+        "death": 21
       },
-      "cells": 70
+      "cells": 83
     },
     {
       "key": "bc2v2_cq2_199c823f",
@@ -471,13 +471,13 @@
       "title": "Laguna Presa",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 780,
+      "records": 814,
       "counts": {
         "stuck": 512,
-        "death": 125,
-        "kill": 143
+        "death": 147,
+        "kill": 155
       },
-      "cells": 270
+      "cells": 271
     },
     {
       "key": "bc2v2_cq5_17123416",
@@ -610,18 +610,18 @@
       "title": "Port Valdez",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 4608,
+      "records": 4622,
       "counts": {
         "stuck": 512,
-        "death": 126,
-        "kill": 103,
+        "death": 141,
+        "kill": 102,
         "walk": 1617,
         "drive": 2200,
         "vstuck": 37,
         "water": 7,
         "spot": 6
       },
-      "cells": 341
+      "cells": 360
     },
     {
       "key": "bc2v2_cq5_55fe5b11",
@@ -744,15 +744,15 @@
       "title": "Laguna Alta",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 831,
+      "records": 859,
       "counts": {
         "stuck": 512,
-        "death": 168,
-        "kill": 146,
+        "death": 193,
+        "kill": 149,
         "vstuck": 3,
         "water": 2
       },
-      "cells": 298
+      "cells": 300
     },
     {
       "key": "bc2v2_cq5_ab6beddd",
@@ -907,16 +907,16 @@
       "title": "Nelson Bay",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1393,
+      "records": 1403,
       "counts": {
         "stuck": 512,
-        "death": 295,
-        "kill": 273,
+        "death": 304,
+        "kill": 274,
         "walk": 290,
         "water": 15,
         "spot": 8
       },
-      "cells": 297
+      "cells": 298
     }
   ],
   "missing": []
