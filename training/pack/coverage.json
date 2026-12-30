@@ -518,13 +518,13 @@
       "title": "Heavy Metal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 40,
+      "records": 149,
       "counts": {
-        "stuck": 35,
-        "death": 4,
-        "kill": 1
+        "stuck": 102,
+        "death": 18,
+        "kill": 29
       },
-      "cells": 30
+      "cells": 89
     },
     {
       "key": "bc2v2_cq5_2e8ad899",
@@ -611,18 +611,18 @@
       "title": "Port Valdez",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 4667,
+      "records": 4711,
       "counts": {
         "stuck": 512,
-        "death": 178,
-        "kill": 110,
+        "death": 195,
+        "kill": 136,
         "walk": 1617,
         "drive": 2200,
-        "vstuck": 37,
+        "vstuck": 38,
         "water": 7,
         "spot": 6
       },
-      "cells": 348
+      "cells": 349
     },
     {
       "key": "bc2v2_cq5_55fe5b11",
@@ -817,15 +817,16 @@
       "title": "Oasis",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 688,
+      "records": 744,
       "counts": {
         "stuck": 512,
-        "death": 114,
-        "kill": 52,
-        "water": 6,
-        "spot": 4
+        "death": 134,
+        "kill": 81,
+        "vstuck": 1,
+        "water": 11,
+        "spot": 5
       },
-      "cells": 304
+      "cells": 299
     },
     {
       "key": "bc2v2_cq5_e7b2f8a7",
@@ -897,12 +898,14 @@
       "title": "Harvest Day",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 60,
+      "records": 294,
       "counts": {
-        "stuck": 59,
-        "death": 1
+        "stuck": 205,
+        "death": 46,
+        "kill": 41,
+        "vstuck": 2
       },
-      "cells": 49
+      "cells": 158
     },
     {
       "key": "bc2v2_cq6_81529a79",
