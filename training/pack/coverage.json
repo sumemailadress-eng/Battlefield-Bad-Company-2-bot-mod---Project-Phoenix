@@ -184,13 +184,13 @@
       "title": "Hill 137",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 110,
+      "records": 149,
       "counts": {
-        "stuck": 81,
-        "kill": 12,
-        "death": 17
+        "stuck": 115,
+        "kill": 14,
+        "death": 20
       },
-      "cells": 56
+      "cells": 70
     },
     {
       "key": "bc2v2_cq2_199c823f",
@@ -319,15 +319,16 @@
       "title": "Operation Hastings",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 390,
+      "records": 721,
       "counts": {
-        "stuck": 281,
-        "death": 49,
-        "kill": 54,
-        "water": 3,
+        "stuck": 512,
+        "death": 97,
+        "kill": 103,
+        "vstuck": 1,
+        "water": 5,
         "spot": 3
       },
-      "cells": 146
+      "cells": 258
     },
     {
       "key": "bc2v2_cq2_88fbf9c6",
@@ -470,13 +471,13 @@
       "title": "Laguna Presa",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 464,
+      "records": 780,
       "counts": {
-        "stuck": 257,
-        "kill": 124,
-        "death": 83
+        "stuck": 512,
+        "death": 125,
+        "kill": 143
       },
-      "cells": 169
+      "cells": 270
     },
     {
       "key": "bc2v2_cq5_17123416",
@@ -743,11 +744,11 @@
       "title": "Laguna Alta",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 779,
+      "records": 831,
       "counts": {
         "stuck": 512,
-        "death": 133,
-        "kill": 129,
+        "death": 168,
+        "kill": 146,
         "vstuck": 3,
         "water": 2
       },
@@ -906,16 +907,16 @@
       "title": "Nelson Bay",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1354,
+      "records": 1393,
       "counts": {
         "stuck": 512,
-        "death": 274,
-        "kill": 256,
+        "death": 295,
+        "kill": 273,
         "walk": 290,
         "water": 15,
-        "spot": 7
+        "spot": 8
       },
-      "cells": 300
+      "cells": 297
     }
   ],
   "missing": []
