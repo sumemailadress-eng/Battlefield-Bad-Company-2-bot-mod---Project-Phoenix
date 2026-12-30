@@ -1,0 +1,48 @@
+# Phoenix Levels/MP_009SDM (bc2v2_cq5_583aee62)
+stuck 156.8 69.7 147.8 121 1 0 0 0 1 0 0 0
+stuck 105.5 75 211.1 -96 1 0 0 0 1 0 0 0
+stuck 43.2 66 145 -92 1 0 0 0 0 0 1 0
+stuck 127.1 65.1 73.3 107 1 0 0 0 0 0 0 0
+stuck 86.9 70.3 68.7 165 1 0 0 0 0 0 1 0
+stuck 5.4 66.1 123.3 -137 2 1 0 0 0 0 1 0
+stuck 154.2 66.5 107.5 88 1 0 1 0 0 0 0 0
+stuck 87.2 70.5 69.1 -129 1 1 0 0 0 0 0 0
+stuck 169.8 64.6 148.5 -177 1 0 0 0 1 0 0 0
+stuck 154.3 67.5 151.1 94 1 0 0 0 0 0 0 0
+kill 82 70 1
+death 122 70 1
+death 132 80 1
+kill 132 80 1
+kill 122 90 1
+death 32 100 1
+kill 182 100 1
+death 22 110 1
+kill 22 110 1
+kill 32 110 1
+death 42 120 1
+kill 52 120 1
+death 32 130 1
+kill 42 130 1
+death 142 130 1
+kill 42 140 1
+death 162 140 1
+kill 162 140 1
+death 42 150 1
+kill 132 150 1
+death 152 150 1
+kill 152 150 2
+death 162 150 1
+death 172 150 1
+kill 172 150 1
+kill 52 170 1
+death 62 180 1
+kill 52 190 1
+death 82 200 1
+death 112 200 1
+death 92 210 2
+kill 102 210 1
+death 112 210 2
+death 122 210 1
+kill 112 220 1
+death 112 230 1
+kill 112 230 1

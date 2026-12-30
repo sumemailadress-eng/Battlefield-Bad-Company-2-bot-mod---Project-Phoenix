@@ -1,10 +1,12 @@
-# Phoenix BC2 routing data v1
+# Phoenix BC2 routing data v2
 
-This pack covers 12 Conquest and 5 Rush map/mode pairs. Valparaiso Rush has two layouts with independent cache keys. The 18 histories include 27,736 numeric aggregate records. The compiler derives 3,690 cells. See [coverage.json](pack/coverage.json) for counts per layout and the 44 missing combinations. Rush observations do not imply full Rush gameplay support.
+All 61 catalog map and mode combinations now have a routing profile. Two Valparaiso Rush layouts bring the total to 62. The combined pack contains 29,353 aggregate rows and 4,475 routing cells. See [coverage](pack/coverage.json) and [new sessions](pack/live-sessions.json).
+
+The 44 new histories are short bot-only samples from parallel dedicated servers. The collector required the expected level, mode, independent learning file, obstacle observations and multiple navigation-ready samples with bots alive on both of the first two teams. Server seconds include startup and grid construction. Kill-feed counts reflect logged events. The squadFallback field identifies Squad Deathmatch runs where the training build used the existing hunt behavior for bots with no assignment despite squad spawn markers. The first Laguna Presa Squad Deathmatch attempt recorded combat but no obstacle data and was excluded. A sample does not establish whole-map coverage, completed rounds, full mode support or expert play. Regular play can expand these histories. Existing .learn files take precedence.
 
 ## Use the pack
 
-Phoenix 3.1.8 Training includes this data. For a separate install, stop the game server, extract the ZIP, open PowerShell in the extracted folder and supply your actual existing cache path.
+Phoenix 3.1.8 Training originally included v1. To add v2, stop the game server, extract the ZIP, open PowerShell in the extracted folder and supply your actual existing cache path.
 
 ~~~powershell
 .\Install-Training.ps1 -Cache 'D:\BF-Portable\Battlefield_bc2_Server\PhoenixNavcache'
@@ -26,7 +28,7 @@ The trainer processes independent histories concurrently offline. Play additiona
 
 ## Interpretation
 
-Each file is keyed to one Phoenix layout. The source is the newest available shared history per key, plus archived Heavy Metal and Oasis histories. The compiler retains numeric records for stuck incidents and recovery outcomes, traffic, water, combat and vantage points. It strips free text and regenerates headers from the level catalog. No player names, chat logs, credentials or game assets are included.
+Each file is keyed to one Phoenix layout. The source is 18 v1 histories plus 44 live bot sessions. The compiler retains numeric records for stuck incidents and recovery outcomes, traffic, water, combat and vantage points. It strips free text and regenerates headers from the level catalog. No player names, chat logs, credentials or game assets are included.
 
 Each PHX1 row contains integer X, Y and Z bin indices followed by infantry, wheeled and tracked movement penalties. The bins are 8 m wide, 4 m high and 8 m deep. Floor division also applies at negative coordinates. Smoothed counts of failures, recoveries and vehicle jams determine extra traversal costs. Foot and driving traffic reduce penalties. The vehicle weights are tuning choices because historical jams lack individual vehicle identities. Combat and water observations remain available to the existing learning system. The output is a routing heuristic. It cannot guarantee a clear route or predict every moving obstruction.
 

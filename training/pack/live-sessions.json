@@ -1,0 +1,442 @@
+[
+  {
+    "code": "MP_003",
+    "mode": "CONQUEST",
+    "key": "bc2v2_cq5_9c98e7da",
+    "serverSeconds": 100,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 3,
+    "obstacleRecords": 45
+  },
+  {
+    "code": "BC1_Harvest_Day_CQ",
+    "mode": "CONQUEST",
+    "key": "bc2v2_cq6_4cd5fc50",
+    "serverSeconds": 109,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 1,
+    "obstacleRecords": 36
+  },
+  {
+    "code": "MP_008",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_47310355",
+    "serverSeconds": 103,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 9,
+    "obstacleRecords": 40
+  },
+  {
+    "code": "MP_009GR",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_fe02ca17",
+    "serverSeconds": 122,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 7,
+    "obstacleRecords": 50
+  },
+  {
+    "code": "MP_012GR",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_d683c633",
+    "serverSeconds": 135,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 19,
+    "obstacleRecords": 44
+  },
+  {
+    "code": "BC1_Harvest_Day_GR",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_cdc319ac",
+    "serverSeconds": 106,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 1,
+    "obstacleRecords": 33
+  },
+  {
+    "code": "BC1_Oasis_GR",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_e556e7b1",
+    "serverSeconds": 137,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 5,
+    "obstacleRecords": 39
+  },
+  {
+    "code": "MP_SP_002GR",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_76a2dbdc",
+    "serverSeconds": 94,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 42,
+    "obstacleRecords": 30
+  },
+  {
+    "code": "MP_001SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_c643e623",
+    "serverSeconds": 100,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 8,
+    "obstacleRecords": 9
+  },
+  {
+    "code": "MP_002SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_e279f88d",
+    "serverSeconds": 94,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 6,
+    "obstacleRecords": 10
+  },
+  {
+    "code": "MP_003SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_a75be402",
+    "serverSeconds": 87,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 2,
+    "obstacleRecords": 16
+  },
+  {
+    "code": "MP_005SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_e0cebfab",
+    "serverSeconds": 94,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 1,
+    "obstacleRecords": 9
+  },
+  {
+    "code": "MP_009SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_286e27eb",
+    "serverSeconds": 91,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 3,
+    "obstacleRecords": 7
+  },
+  {
+    "code": "MP_012SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_db204d35",
+    "serverSeconds": 94,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 1,
+    "obstacleRecords": 9
+  },
+  {
+    "code": "BC1_Harvest_Day_SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_1208978c",
+    "serverSeconds": 88,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 1,
+    "obstacleRecords": 9
+  },
+  {
+    "code": "BC1_Oasis_SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_53e56e64",
+    "serverSeconds": 97,
+    "squadFallback": false,
+    "activeSamples": 14,
+    "killfeedEvents": 1,
+    "obstacleRecords": 11
+  },
+  {
+    "code": "MP_SP_002SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_15257504",
+    "serverSeconds": 94,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 1,
+    "obstacleRecords": 10
+  },
+  {
+    "code": "MP_001SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_4625512f",
+    "serverSeconds": 100,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 9,
+    "obstacleRecords": 10
+  },
+  {
+    "code": "MP_004SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_b568965e",
+    "serverSeconds": 85,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 5,
+    "obstacleRecords": 13
+  },
+  {
+    "code": "MP_006SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_74a740be",
+    "serverSeconds": 85,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 8,
+    "obstacleRecords": 7
+  },
+  {
+    "code": "MP_007SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_7ed96ed2",
+    "serverSeconds": 85,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 9,
+    "obstacleRecords": 10
+  },
+  {
+    "code": "MP_008SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_609cc19b",
+    "serverSeconds": 88,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 9,
+    "obstacleRecords": 11
+  },
+  {
+    "code": "MP_009SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_583aee62",
+    "serverSeconds": 93,
+    "squadFallback": true,
+    "activeSamples": 12,
+    "killfeedEvents": 24,
+    "obstacleRecords": 10
+  },
+  {
+    "code": "BC1_Harvest_Day_SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_ab6beddd",
+    "serverSeconds": 85,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 3,
+    "obstacleRecords": 13
+  },
+  {
+    "code": "BC1_Oasis_SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_6b87110a",
+    "serverSeconds": 88,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 6,
+    "obstacleRecords": 10
+  },
+  {
+    "code": "MP_SP_002SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_04b429f5",
+    "serverSeconds": 88,
+    "squadFallback": false,
+    "activeSamples": 11,
+    "killfeedEvents": 12,
+    "obstacleRecords": 11
+  },
+  {
+    "code": "MP_SP_005SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_87a6e20e",
+    "serverSeconds": 85,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 8,
+    "obstacleRecords": 11
+  },
+  {
+    "code": "NAM_MP_002CQ",
+    "mode": "CONQUEST",
+    "key": "bc2v2_cq5_2e8ad899",
+    "serverSeconds": 104,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 1,
+    "obstacleRecords": 56
+  },
+  {
+    "code": "NAM_MP_002R",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_88fbf9c6",
+    "serverSeconds": 109,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 14,
+    "obstacleRecords": 42
+  },
+  {
+    "code": "NAM_MP_002SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_3d5173e7",
+    "serverSeconds": 117,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 1,
+    "obstacleRecords": 12
+  },
+  {
+    "code": "NAM_MP_002SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_d3a44c1e",
+    "serverSeconds": 97,
+    "squadFallback": true,
+    "activeSamples": 12,
+    "killfeedEvents": 38,
+    "obstacleRecords": 12
+  },
+  {
+    "code": "NAM_MP_003R",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_27d70029",
+    "serverSeconds": 181,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 18,
+    "obstacleRecords": 45
+  },
+  {
+    "code": "NAM_MP_003SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_ef556c23",
+    "serverSeconds": 118,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 5,
+    "obstacleRecords": 13
+  },
+  {
+    "code": "NAM_MP_003SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_f97cc283",
+    "serverSeconds": 97,
+    "squadFallback": true,
+    "activeSamples": 13,
+    "killfeedEvents": 27,
+    "obstacleRecords": 19
+  },
+  {
+    "code": "NAM_MP_005CQ",
+    "mode": "CONQUEST",
+    "key": "bc2v2_cq5_e7b2f8a7",
+    "serverSeconds": 152,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 10,
+    "obstacleRecords": 61
+  },
+  {
+    "code": "NAM_MP_005R",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_cf86426a",
+    "serverSeconds": 156,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 20,
+    "obstacleRecords": 44
+  },
+  {
+    "code": "NAM_MP_005SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_36a6250f",
+    "serverSeconds": 111,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 7,
+    "obstacleRecords": 13
+  },
+  {
+    "code": "NAM_MP_005SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_41b67b7a",
+    "serverSeconds": 97,
+    "squadFallback": true,
+    "activeSamples": 13,
+    "killfeedEvents": 29,
+    "obstacleRecords": 13
+  },
+  {
+    "code": "NAM_MP_006R",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_5a5f2bc3",
+    "serverSeconds": 146,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 21,
+    "obstacleRecords": 37
+  },
+  {
+    "code": "NAM_MP_006SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_aac0c959",
+    "serverSeconds": 107,
+    "squadFallback": false,
+    "activeSamples": 13,
+    "killfeedEvents": 9,
+    "obstacleRecords": 9
+  },
+  {
+    "code": "NAM_MP_006SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_bb67935a",
+    "serverSeconds": 101,
+    "squadFallback": true,
+    "activeSamples": 12,
+    "killfeedEvents": 18,
+    "obstacleRecords": 19
+  },
+  {
+    "code": "NAM_MP_007R",
+    "mode": "RUSH",
+    "key": "bc2v2_cq2_809c773f",
+    "serverSeconds": 125,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 27,
+    "obstacleRecords": 40
+  },
+  {
+    "code": "NAM_MP_007SR",
+    "mode": "SQRUSH",
+    "key": "bc2v2_cq1_cbdb6a8f",
+    "serverSeconds": 124,
+    "squadFallback": false,
+    "activeSamples": 12,
+    "killfeedEvents": 2,
+    "obstacleRecords": 10
+  },
+  {
+    "code": "NAM_MP_007SDM",
+    "mode": "SQDM",
+    "key": "bc2v2_cq5_2a6a5d50",
+    "serverSeconds": 102,
+    "squadFallback": true,
+    "activeSamples": 11,
+    "killfeedEvents": 32,
+    "obstacleRecords": 11
+  }
+]

@@ -1,6 +1,197 @@
 {
   "profiles": [
     {
+      "key": "bc2v2_cq1_1208978c",
+      "code": "BC1_Harvest_Day_SR",
+      "title": "Harvest Day",
+      "mode": "SQRUSH",
+      "expansion": "BC2",
+      "records": 12,
+      "counts": {
+        "stuck": 9,
+        "death": 1,
+        "kill": 2
+      },
+      "cells": 7
+    },
+    {
+      "key": "bc2v2_cq1_15257504",
+      "code": "MP_SP_002SR",
+      "title": "Cold War",
+      "mode": "SQRUSH",
+      "expansion": "BC2",
+      "records": 11,
+      "counts": {
+        "stuck": 10,
+        "death": 1
+      },
+      "cells": 8
+    },
+    {
+      "key": "bc2v2_cq1_286e27eb",
+      "code": "MP_009SR",
+      "title": "Laguna Presa",
+      "mode": "SQRUSH",
+      "expansion": "BC2",
+      "records": 11,
+      "counts": {
+        "stuck": 7,
+        "death": 2,
+        "kill": 2
+      },
+      "cells": 6
+    },
+    {
+      "key": "bc2v2_cq1_36a6250f",
+      "code": "NAM_MP_005SR",
+      "title": "Cao Son Temple",
+      "mode": "SQRUSH",
+      "expansion": "VIETNAM",
+      "records": 20,
+      "counts": {
+        "stuck": 13,
+        "death": 3,
+        "kill": 2,
+        "water": 2
+      },
+      "cells": 12
+    },
+    {
+      "key": "bc2v2_cq1_3d5173e7",
+      "code": "NAM_MP_002SR",
+      "title": "Vantage Point",
+      "mode": "SQRUSH",
+      "expansion": "VIETNAM",
+      "records": 13,
+      "counts": {
+        "stuck": 12,
+        "death": 1
+      },
+      "cells": 8
+    },
+    {
+      "key": "bc2v2_cq1_53e56e64",
+      "code": "BC1_Oasis_SR",
+      "title": "Oasis",
+      "mode": "SQRUSH",
+      "expansion": "BC2",
+      "records": 11,
+      "counts": {
+        "stuck": 11
+      },
+      "cells": 9
+    },
+    {
+      "key": "bc2v2_cq1_a75be402",
+      "code": "MP_003SR",
+      "title": "Laguna Alta",
+      "mode": "SQRUSH",
+      "expansion": "BC2",
+      "records": 19,
+      "counts": {
+        "stuck": 16,
+        "death": 2,
+        "kill": 1
+      },
+      "cells": 14
+    },
+    {
+      "key": "bc2v2_cq1_aac0c959",
+      "code": "NAM_MP_006SR",
+      "title": "Phu Bai Valley",
+      "mode": "SQRUSH",
+      "expansion": "VIETNAM",
+      "records": 21,
+      "counts": {
+        "stuck": 9,
+        "kill": 7,
+        "death": 5
+      },
+      "cells": 9
+    },
+    {
+      "key": "bc2v2_cq1_c643e623",
+      "code": "MP_001SR",
+      "title": "Panama Canal",
+      "mode": "SQRUSH",
+      "expansion": "BC2",
+      "records": 19,
+      "counts": {
+        "stuck": 9,
+        "death": 5,
+        "kill": 5
+      },
+      "cells": 7
+    },
+    {
+      "key": "bc2v2_cq1_cbdb6a8f",
+      "code": "NAM_MP_007SR",
+      "title": "Operation Hastings",
+      "mode": "SQRUSH",
+      "expansion": "VIETNAM",
+      "records": 15,
+      "counts": {
+        "stuck": 10,
+        "kill": 3,
+        "death": 2
+      },
+      "cells": 7
+    },
+    {
+      "key": "bc2v2_cq1_db204d35",
+      "code": "MP_012SR",
+      "title": "Port Valdez",
+      "mode": "SQRUSH",
+      "expansion": "BC2",
+      "records": 9,
+      "counts": {
+        "stuck": 9
+      },
+      "cells": 6
+    },
+    {
+      "key": "bc2v2_cq1_e0cebfab",
+      "code": "MP_005SR",
+      "title": "Atacama Desert",
+      "mode": "SQRUSH",
+      "expansion": "BC2",
+      "records": 12,
+      "counts": {
+        "stuck": 9,
+        "death": 1,
+        "kill": 2
+      },
+      "cells": 9
+    },
+    {
+      "key": "bc2v2_cq1_e279f88d",
+      "code": "MP_002SR",
+      "title": "Valparaiso",
+      "mode": "SQRUSH",
+      "expansion": "BC2",
+      "records": 18,
+      "counts": {
+        "stuck": 10,
+        "kill": 4,
+        "death": 4
+      },
+      "cells": 9
+    },
+    {
+      "key": "bc2v2_cq1_ef556c23",
+      "code": "NAM_MP_003SR",
+      "title": "Hill 137",
+      "mode": "SQRUSH",
+      "expansion": "VIETNAM",
+      "records": 19,
+      "counts": {
+        "stuck": 13,
+        "death": 4,
+        "kill": 2
+      },
+      "cells": 11
+    },
+    {
       "key": "bc2v2_cq2_199c823f",
       "code": "MP_007GR",
       "title": "White Pass",
@@ -28,6 +219,50 @@
         "kill": 2
       },
       "cells": 47
+    },
+    {
+      "key": "bc2v2_cq2_27d70029",
+      "code": "NAM_MP_003R",
+      "title": "Hill 137",
+      "mode": "RUSH",
+      "expansion": "VIETNAM",
+      "records": 67,
+      "counts": {
+        "stuck": 45,
+        "kill": 9,
+        "death": 10,
+        "water": 3
+      },
+      "cells": 33
+    },
+    {
+      "key": "bc2v2_cq2_47310355",
+      "code": "MP_008",
+      "title": "Nelson Bay",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 58,
+      "counts": {
+        "stuck": 40,
+        "death": 7,
+        "kill": 9,
+        "water": 2
+      },
+      "cells": 28
+    },
+    {
+      "key": "bc2v2_cq2_5a5f2bc3",
+      "code": "NAM_MP_006R",
+      "title": "Phu Bai Valley",
+      "mode": "RUSH",
+      "expansion": "VIETNAM",
+      "records": 64,
+      "counts": {
+        "stuck": 37,
+        "kill": 17,
+        "death": 10
+      },
+      "cells": 27
     },
     {
       "key": "bc2v2_cq2_5c474464",
@@ -64,6 +299,49 @@
       "cells": 307
     },
     {
+      "key": "bc2v2_cq2_76a2dbdc",
+      "code": "MP_SP_002GR",
+      "title": "Cold War",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 53,
+      "counts": {
+        "stuck": 30,
+        "death": 20,
+        "kill": 3
+      },
+      "cells": 24
+    },
+    {
+      "key": "bc2v2_cq2_809c773f",
+      "code": "NAM_MP_007R",
+      "title": "Operation Hastings",
+      "mode": "RUSH",
+      "expansion": "VIETNAM",
+      "records": 72,
+      "counts": {
+        "stuck": 40,
+        "death": 13,
+        "kill": 18,
+        "water": 1
+      },
+      "cells": 27
+    },
+    {
+      "key": "bc2v2_cq2_88fbf9c6",
+      "code": "NAM_MP_002R",
+      "title": "Vantage Point",
+      "mode": "RUSH",
+      "expansion": "VIETNAM",
+      "records": 63,
+      "counts": {
+        "stuck": 42,
+        "kill": 11,
+        "death": 10
+      },
+      "cells": 28
+    },
+    {
       "key": "bc2v2_cq2_bb46ac1b",
       "code": "MP_005GR",
       "title": "Atacama Desert",
@@ -81,6 +359,64 @@
       "cells": 166
     },
     {
+      "key": "bc2v2_cq2_cdc319ac",
+      "code": "BC1_Harvest_Day_GR",
+      "title": "Harvest Day",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 35,
+      "counts": {
+        "stuck": 33,
+        "kill": 1,
+        "death": 1
+      },
+      "cells": 22
+    },
+    {
+      "key": "bc2v2_cq2_cf86426a",
+      "code": "NAM_MP_005R",
+      "title": "Cao Son Temple",
+      "mode": "RUSH",
+      "expansion": "VIETNAM",
+      "records": 65,
+      "counts": {
+        "stuck": 44,
+        "death": 7,
+        "kill": 8,
+        "water": 5,
+        "spot": 1
+      },
+      "cells": 34
+    },
+    {
+      "key": "bc2v2_cq2_d683c633",
+      "code": "MP_012GR",
+      "title": "Port Valdez",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 65,
+      "counts": {
+        "stuck": 44,
+        "kill": 12,
+        "death": 9
+      },
+      "cells": 35
+    },
+    {
+      "key": "bc2v2_cq2_e556e7b1",
+      "code": "BC1_Oasis_GR",
+      "title": "Oasis",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 41,
+      "counts": {
+        "stuck": 39,
+        "death": 1,
+        "water": 1
+      },
+      "cells": 33
+    },
+    {
       "key": "bc2v2_cq2_fc5167d4",
       "code": "MP_006",
       "title": "Arica Harbor",
@@ -95,6 +431,35 @@
         "drive": 1812
       },
       "cells": 292
+    },
+    {
+      "key": "bc2v2_cq2_fe02ca17",
+      "code": "MP_009GR",
+      "title": "Laguna Presa",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 63,
+      "counts": {
+        "stuck": 50,
+        "death": 4,
+        "kill": 3,
+        "water": 6
+      },
+      "cells": 40
+    },
+    {
+      "key": "bc2v2_cq5_04b429f5",
+      "code": "MP_SP_002SDM",
+      "title": "Cold War",
+      "mode": "SQDM",
+      "expansion": "BC2",
+      "records": 30,
+      "counts": {
+        "stuck": 11,
+        "death": 9,
+        "kill": 10
+      },
+      "cells": 9
     },
     {
       "key": "bc2v2_cq5_0da2db91",
@@ -128,6 +493,21 @@
       "cells": 311
     },
     {
+      "key": "bc2v2_cq5_2a6a5d50",
+      "code": "NAM_MP_007SDM",
+      "title": "Operation Hastings",
+      "mode": "SQDM",
+      "expansion": "VIETNAM",
+      "records": 56,
+      "counts": {
+        "stuck": 11,
+        "kill": 20,
+        "death": 23,
+        "water": 2
+      },
+      "cells": 11
+    },
+    {
       "key": "bc2v2_cq5_2cc63e73",
       "code": "MP_SP_005CQ",
       "title": "Heavy Metal",
@@ -140,6 +520,20 @@
         "kill": 1
       },
       "cells": 30
+    },
+    {
+      "key": "bc2v2_cq5_2e8ad899",
+      "code": "NAM_MP_002CQ",
+      "title": "Vantage Point",
+      "mode": "CONQUEST",
+      "expansion": "VIETNAM",
+      "records": 58,
+      "counts": {
+        "stuck": 56,
+        "death": 1,
+        "water": 1
+      },
+      "cells": 47
     },
     {
       "key": "bc2v2_cq5_383bcdd5",
@@ -159,6 +553,35 @@
         "spot": 12
       },
       "cells": 323
+    },
+    {
+      "key": "bc2v2_cq5_41b67b7a",
+      "code": "NAM_MP_005SDM",
+      "title": "Cao Son Temple",
+      "mode": "SQDM",
+      "expansion": "VIETNAM",
+      "records": 55,
+      "counts": {
+        "stuck": 13,
+        "kill": 21,
+        "death": 17,
+        "water": 4
+      },
+      "cells": 12
+    },
+    {
+      "key": "bc2v2_cq5_4625512f",
+      "code": "MP_001SDM",
+      "title": "Panama Canal",
+      "mode": "SQDM",
+      "expansion": "BC2",
+      "records": 26,
+      "counts": {
+        "stuck": 10,
+        "kill": 9,
+        "death": 7
+      },
+      "cells": 10
     },
     {
       "key": "bc2v2_cq5_4f9cc47c",
@@ -210,6 +633,20 @@
       "cells": 156
     },
     {
+      "key": "bc2v2_cq5_583aee62",
+      "code": "MP_009SDM",
+      "title": "Laguna Presa",
+      "mode": "SQDM",
+      "expansion": "BC2",
+      "records": 47,
+      "counts": {
+        "stuck": 10,
+        "kill": 18,
+        "death": 19
+      },
+      "cells": 9
+    },
+    {
       "key": "bc2v2_cq5_5dd281ad",
       "code": "NAM_MP_006CQ",
       "title": "Phu Bai Valley",
@@ -225,6 +662,148 @@
       "cells": 295
     },
     {
+      "key": "bc2v2_cq5_609cc19b",
+      "code": "MP_008SDM",
+      "title": "Nelson Bay",
+      "mode": "SQDM",
+      "expansion": "BC2",
+      "records": 24,
+      "counts": {
+        "stuck": 11,
+        "kill": 5,
+        "death": 8
+      },
+      "cells": 9
+    },
+    {
+      "key": "bc2v2_cq5_6b87110a",
+      "code": "BC1_Oasis_SDM",
+      "title": "Oasis",
+      "mode": "SQDM",
+      "expansion": "BC2",
+      "records": 23,
+      "counts": {
+        "stuck": 10,
+        "kill": 6,
+        "death": 6,
+        "water": 1
+      },
+      "cells": 10
+    },
+    {
+      "key": "bc2v2_cq5_74a740be",
+      "code": "MP_006SDM",
+      "title": "Arica Harbor",
+      "mode": "SQDM",
+      "expansion": "BC2",
+      "records": 19,
+      "counts": {
+        "stuck": 7,
+        "death": 7,
+        "kill": 5
+      },
+      "cells": 7
+    },
+    {
+      "key": "bc2v2_cq5_7ed96ed2",
+      "code": "MP_007SDM",
+      "title": "White Pass",
+      "mode": "SQDM",
+      "expansion": "BC2",
+      "records": 25,
+      "counts": {
+        "stuck": 10,
+        "kill": 7,
+        "death": 8
+      },
+      "cells": 10
+    },
+    {
+      "key": "bc2v2_cq5_87a6e20e",
+      "code": "MP_SP_005SDM",
+      "title": "Heavy Metal",
+      "mode": "SQDM",
+      "expansion": "BC2",
+      "records": 24,
+      "counts": {
+        "stuck": 11,
+        "kill": 6,
+        "death": 7
+      },
+      "cells": 11
+    },
+    {
+      "key": "bc2v2_cq5_9c98e7da",
+      "code": "MP_003",
+      "title": "Laguna Alta",
+      "mode": "CONQUEST",
+      "expansion": "BC2",
+      "records": 55,
+      "counts": {
+        "stuck": 45,
+        "death": 3,
+        "kill": 6,
+        "water": 1
+      },
+      "cells": 39
+    },
+    {
+      "key": "bc2v2_cq5_ab6beddd",
+      "code": "BC1_Harvest_Day_SDM",
+      "title": "Harvest Day",
+      "mode": "SQDM",
+      "expansion": "BC2",
+      "records": 18,
+      "counts": {
+        "stuck": 13,
+        "death": 3,
+        "kill": 2
+      },
+      "cells": 12
+    },
+    {
+      "key": "bc2v2_cq5_b568965e",
+      "code": "MP_004SDM",
+      "title": "Isla Inocentes",
+      "mode": "SQDM",
+      "expansion": "BC2",
+      "records": 20,
+      "counts": {
+        "stuck": 13,
+        "death": 4,
+        "kill": 3
+      },
+      "cells": 7
+    },
+    {
+      "key": "bc2v2_cq5_bb67935a",
+      "code": "NAM_MP_006SDM",
+      "title": "Phu Bai Valley",
+      "mode": "SQDM",
+      "expansion": "VIETNAM",
+      "records": 49,
+      "counts": {
+        "stuck": 19,
+        "kill": 16,
+        "death": 14
+      },
+      "cells": 19
+    },
+    {
+      "key": "bc2v2_cq5_d3a44c1e",
+      "code": "NAM_MP_002SDM",
+      "title": "Vantage Point",
+      "mode": "SQDM",
+      "expansion": "VIETNAM",
+      "records": 61,
+      "counts": {
+        "stuck": 12,
+        "death": 27,
+        "kill": 22
+      },
+      "cells": 10
+    },
+    {
       "key": "bc2v2_cq5_dee3c3de",
       "code": "BC1_Oasis_CQ",
       "title": "Oasis",
@@ -238,6 +817,36 @@
         "spot": 4
       },
       "cells": 163
+    },
+    {
+      "key": "bc2v2_cq5_e7b2f8a7",
+      "code": "NAM_MP_005CQ",
+      "title": "Cao Son Temple",
+      "mode": "CONQUEST",
+      "expansion": "VIETNAM",
+      "records": 79,
+      "counts": {
+        "stuck": 61,
+        "death": 9,
+        "kill": 2,
+        "water": 7
+      },
+      "cells": 49
+    },
+    {
+      "key": "bc2v2_cq5_f97cc283",
+      "code": "NAM_MP_003SDM",
+      "title": "Hill 137",
+      "mode": "SQDM",
+      "expansion": "VIETNAM",
+      "records": 56,
+      "counts": {
+        "stuck": 19,
+        "kill": 17,
+        "death": 19,
+        "water": 1
+      },
+      "cells": 17
     },
     {
       "key": "bc2v2_cq6_1ee2105b",
@@ -274,6 +883,18 @@
       "cells": 357
     },
     {
+      "key": "bc2v2_cq6_4cd5fc50",
+      "code": "BC1_Harvest_Day_CQ",
+      "title": "Harvest Day",
+      "mode": "CONQUEST",
+      "expansion": "BC2",
+      "records": 36,
+      "counts": {
+        "stuck": 36
+      },
+      "cells": 34
+    },
+    {
       "key": "bc2v2_cq6_81529a79",
       "code": "MP_008CQ",
       "title": "Nelson Bay",
@@ -291,270 +912,5 @@
       "cells": 255
     }
   ],
-  "missing": [
-    {
-      "code": "MP_003",
-      "title": "Laguna Alta",
-      "mode": "CONQUEST",
-      "expansion": "BC2"
-    },
-    {
-      "code": "BC1_Harvest_Day_CQ",
-      "title": "Harvest Day",
-      "mode": "CONQUEST",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_008",
-      "title": "Nelson Bay",
-      "mode": "RUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_009GR",
-      "title": "Laguna Presa",
-      "mode": "RUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_012GR",
-      "title": "Port Valdez",
-      "mode": "RUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "BC1_Harvest_Day_GR",
-      "title": "Harvest Day",
-      "mode": "RUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "BC1_Oasis_GR",
-      "title": "Oasis",
-      "mode": "RUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_SP_002GR",
-      "title": "Cold War",
-      "mode": "RUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_001SR",
-      "title": "Panama Canal",
-      "mode": "SQRUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_002SR",
-      "title": "Valparaiso",
-      "mode": "SQRUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_003SR",
-      "title": "Laguna Alta",
-      "mode": "SQRUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_005SR",
-      "title": "Atacama Desert",
-      "mode": "SQRUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_009SR",
-      "title": "Laguna Presa",
-      "mode": "SQRUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_012SR",
-      "title": "Port Valdez",
-      "mode": "SQRUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "BC1_Harvest_Day_SR",
-      "title": "Harvest Day",
-      "mode": "SQRUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "BC1_Oasis_SR",
-      "title": "Oasis",
-      "mode": "SQRUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_SP_002SR",
-      "title": "Cold War",
-      "mode": "SQRUSH",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_001SDM",
-      "title": "Panama Canal",
-      "mode": "SQDM",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_004SDM",
-      "title": "Isla Inocentes",
-      "mode": "SQDM",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_006SDM",
-      "title": "Arica Harbor",
-      "mode": "SQDM",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_007SDM",
-      "title": "White Pass",
-      "mode": "SQDM",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_008SDM",
-      "title": "Nelson Bay",
-      "mode": "SQDM",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_009SDM",
-      "title": "Laguna Presa",
-      "mode": "SQDM",
-      "expansion": "BC2"
-    },
-    {
-      "code": "BC1_Harvest_Day_SDM",
-      "title": "Harvest Day",
-      "mode": "SQDM",
-      "expansion": "BC2"
-    },
-    {
-      "code": "BC1_Oasis_SDM",
-      "title": "Oasis",
-      "mode": "SQDM",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_SP_002SDM",
-      "title": "Cold War",
-      "mode": "SQDM",
-      "expansion": "BC2"
-    },
-    {
-      "code": "MP_SP_005SDM",
-      "title": "Heavy Metal",
-      "mode": "SQDM",
-      "expansion": "BC2"
-    },
-    {
-      "code": "NAM_MP_002CQ",
-      "title": "Vantage Point",
-      "mode": "CONQUEST",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_002R",
-      "title": "Vantage Point",
-      "mode": "RUSH",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_002SR",
-      "title": "Vantage Point",
-      "mode": "SQRUSH",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_002SDM",
-      "title": "Vantage Point",
-      "mode": "SQDM",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_003R",
-      "title": "Hill 137",
-      "mode": "RUSH",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_003SR",
-      "title": "Hill 137",
-      "mode": "SQRUSH",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_003SDM",
-      "title": "Hill 137",
-      "mode": "SQDM",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_005CQ",
-      "title": "Cao Son Temple",
-      "mode": "CONQUEST",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_005R",
-      "title": "Cao Son Temple",
-      "mode": "RUSH",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_005SR",
-      "title": "Cao Son Temple",
-      "mode": "SQRUSH",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_005SDM",
-      "title": "Cao Son Temple",
-      "mode": "SQDM",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_006R",
-      "title": "Phu Bai Valley",
-      "mode": "RUSH",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_006SR",
-      "title": "Phu Bai Valley",
-      "mode": "SQRUSH",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_006SDM",
-      "title": "Phu Bai Valley",
-      "mode": "SQDM",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_007R",
-      "title": "Operation Hastings",
-      "mode": "RUSH",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_007SR",
-      "title": "Operation Hastings",
-      "mode": "SQRUSH",
-      "expansion": "VIETNAM"
-    },
-    {
-      "code": "NAM_MP_007SDM",
-      "title": "Operation Hastings",
-      "mode": "SQDM",
-      "expansion": "VIETNAM"
-    }
-  ]
+  "missing": []
 }
