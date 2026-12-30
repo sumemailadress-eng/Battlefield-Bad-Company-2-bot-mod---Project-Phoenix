@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-30 17:41",
+  "asOf": "2026-12-30 17:54",
   "target": 122,
   "completed": 4,
   "sessions": [
@@ -9,43 +9,45 @@
       "mode": "CONQUEST",
       "state": "Live",
       "end": "",
-      "seconds": 1356,
+      "seconds": 2107,
       "events": {
         "peak12": 30,
-        "active": 267,
-        "taken": 21,
-        "feed": 127,
-        "other": 64,
-        "driver": 47,
-        "short": 32,
-        "samples": 609,
-        "moving": 355,
+        "active": 417,
+        "taken": 23,
+        "feed": 205,
+        "other": 105,
+        "driver": 90,
+        "short": 36,
+        "samples": 747,
+        "moving": 453,
         "reverse": 42,
-        "boost": 67,
-        "engaged": 45,
+        "boost": 104,
+        "engaged": 61,
         "neutral": 14,
-        "reroute": 14,
-        "kills": 63,
-        "aim": 432,
-        "trigger": 381,
-        "aligned": 171,
-        "noPath": 3,
-        "crewCredit": 4,
-        "mounted": 4,
-        "passenger": 4
+        "stallAttempts": 5,
+        "reroute": 18,
+        "kills": 100,
+        "aim": 684,
+        "trigger": 553,
+        "aligned": 224,
+        "noPath": 4,
+        "crewCredit": 5,
+        "mounted": 5,
+        "passenger": 5,
+        "blocked": 1
       },
       "teamKills": {
-        "1": 32,
-        "2": 31
+        "1": 52,
+        "2": 48
       },
       "guns": [
         [
-          103,
-          7
+          202,
+          12
         ],
         [
-          285,
-          13
+          424,
+          17
         ],
         [
           0,
@@ -61,9 +63,11 @@
         ]
       ],
       "vehicleRevision": 1,
+      "verifiedMcom": false,
+      "trials": {},
       "score": [
-        146,
-        86
+        111,
+        43
       ]
     },
     {
@@ -114,11 +118,68 @@
         ]
       ],
       "vehicleRevision": 0,
+      "verifiedMcom": false,
+      "trials": {},
       "score": [
         34,
         39,
         37,
         50
+      ]
+    },
+    {
+      "code": "MP_002SR",
+      "attempt": "a",
+      "mode": "SQRUSH",
+      "state": "Live",
+      "end": "",
+      "seconds": 507,
+      "events": {
+        "peak12": 7,
+        "active": 100,
+        "feed": 42,
+        "kills": 42,
+        "passenger": 6,
+        "armStarts": 3,
+        "ArmRequest": 3,
+        "Arm": 3,
+        "defStarts": 4,
+        "DefuseRequest": 2,
+        "Defuse": 2,
+        "destroyed": 1
+      },
+      "teamKills": {
+        "2": 21,
+        "1": 21
+      },
+      "guns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "vehicleRevision": 1,
+      "verifiedMcom": true,
+      "trials": {},
+      "score": [
+        17,
+        979
       ]
     },
     {
@@ -141,6 +202,7 @@
         "taken": 39,
         "reroute": 163,
         "aim": 187,
+        "stallAttempts": 133,
         "feed": 101,
         "kills": 92,
         "neutral": 27,
@@ -181,9 +243,74 @@
         ]
       ],
       "vehicleRevision": 1,
+      "verifiedMcom": false,
+      "trials": {},
       "score": [
         0,
         164
+      ]
+    },
+    {
+      "code": "MP_003",
+      "attempt": "b",
+      "mode": "CONQUEST",
+      "state": "Live",
+      "end": "",
+      "seconds": 78,
+      "events": {
+        "peak12": 30,
+        "driver": 7,
+        "active": 14,
+        "samples": 74,
+        "moving": 61,
+        "reverse": 4,
+        "boost": 13,
+        "engaged": 0,
+        "reroute": 1,
+        "taken": 2,
+        "noPath": 1,
+        "feed": 1,
+        "other": 1,
+        "aim": 2
+      },
+      "teamKills": {},
+      "guns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "vehicleRevision": 2,
+      "verifiedMcom": true,
+      "trials": {
+        "3-2": [
+          6,
+          0
+        ],
+        "0-2": [
+          2,
+          0
+        ]
+      },
+      "score": [
+        200,
+        200
       ]
     },
     {
@@ -240,6 +367,8 @@
         ]
       ],
       "vehicleRevision": 0,
+      "verifiedMcom": false,
+      "trials": {},
       "score": [
         83,
         0
@@ -251,27 +380,28 @@
       "mode": "CONQUEST",
       "state": "Live",
       "end": "",
-      "seconds": 248,
+      "seconds": 1000,
       "events": {
         "peak12": 30,
-        "active": 48,
-        "taken": 6,
-        "feed": 68,
-        "kills": 67,
-        "other": 1,
-        "driver": 2,
-        "short": 3,
-        "samples": 50,
-        "moving": 45,
-        "reverse": 4,
-        "boost": 11,
+        "active": 198,
+        "taken": 14,
+        "feed": 319,
+        "kills": 311,
+        "other": 8,
+        "driver": 3,
+        "short": 21,
+        "samples": 346,
+        "moving": 225,
+        "reverse": 52,
+        "boost": 38,
         "engaged": 0,
         "noPath": 1,
-        "reroute": 1
+        "stallAttempts": 10,
+        "reroute": 10
       },
       "teamKills": {
-        "1": 32,
-        "2": 35
+        "1": 142,
+        "2": 169
       },
       "guns": [
         [
@@ -296,9 +426,77 @@
         ]
       ],
       "vehicleRevision": 1,
+      "verifiedMcom": false,
+      "trials": {},
       "score": [
-        297,
-        311
+        66,
+        184
+      ]
+    },
+    {
+      "code": "MP_007",
+      "attempt": "a",
+      "mode": "CONQUEST",
+      "state": "Live",
+      "end": "",
+      "seconds": 743,
+      "events": {
+        "peak12": 30,
+        "active": 147,
+        "driver": 17,
+        "short": 12,
+        "samples": 113,
+        "moving": 65,
+        "reverse": 0,
+        "boost": 10,
+        "engaged": 7,
+        "taken": 8,
+        "noPath": 3,
+        "passenger": 31,
+        "neutral": 2,
+        "feed": 179,
+        "kills": 164,
+        "other": 15,
+        "aim": 23,
+        "crewCredit": 8,
+        "mounted": 8,
+        "stallAttempts": 2,
+        "reroute": 2,
+        "trigger": 14,
+        "aligned": 4
+      },
+      "teamKills": {
+        "1": 83,
+        "2": 81
+      },
+      "guns": [
+        [
+          11,
+          1
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          42,
+          8
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "vehicleRevision": 1,
+      "verifiedMcom": false,
+      "trials": {},
+      "score": [
+        57,
+        162
       ]
     },
     {
@@ -347,9 +545,66 @@
         ]
       ],
       "vehicleRevision": 0,
+      "verifiedMcom": false,
+      "trials": {},
       "score": [
         1469,
         0
+      ]
+    },
+    {
+      "code": "NAM_MP_002R",
+      "attempt": "a",
+      "mode": "RUSH",
+      "state": "Live",
+      "end": "",
+      "seconds": 206,
+      "events": {
+        "peak12": 30,
+        "active": 39,
+        "feed": 37,
+        "other": 9,
+        "armStarts": 2,
+        "ArmRequest": 2,
+        "Arm": 2,
+        "kills": 28,
+        "defStarts": 2,
+        "DefuseRequest": 1,
+        "Defuse": 1,
+        "destroyed": 1
+      },
+      "teamKills": {
+        "1": 22,
+        "2": 6
+      },
+      "guns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "vehicleRevision": 1,
+      "verifiedMcom": true,
+      "trials": {},
+      "score": [
+        1485,
+        54
       ]
     }
   ]

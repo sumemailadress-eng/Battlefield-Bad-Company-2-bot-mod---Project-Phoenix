@@ -1,8 +1,10 @@
 # Project Phoenix • BC2 training v3
 
-Background campaign checkpoint with 4 of 122 full rounds recorded in the uploaded sessions. 6 of 61 map and mode combinations have supplied fresh data. Remaining layouts retain earlier histories. See [round progress](pack/campaign.json), [layout coverage](pack/coverage.json) and [prior samples](pack/live-sessions.json).
+Background campaign checkpoint with 4 of 122 full rounds recorded in the uploaded sessions. 9 of 61 map and mode combinations have supplied fresh data. Remaining layouts retain earlier histories. See [round progress](pack/campaign.json), [layout coverage](pack/coverage.json) and [prior samples](pack/live-sessions.json).
 
 Live and incomplete entries contain partial observations. Full requires a terminal team score or native rotation after scoring. No time limit counts as a win. Scores are last observations, rounded up for fractional tickets. Events marked kills exclude self and generic deaths. Team assignment follows roster and slot observations. Mounted weapon counts use compound weapon tags and can include emplacements. gun pairs list sampled firing seconds and observed target deaths for main guns, calibrated MG, fallback MG, stationary and helicopter weapons. Target deaths are proximity estimates, not kill credits. Vehicle revision 1 adds ground driver samples, an early detour and tank target retention. All data is aggregated. No connection or player identities are included.
+
+When verifiedMcom is true, Arm and Defuse count game state confirmations after a bot interaction. Earlier sessions count accepted requests only. Starts include interrupted attempts. Revision 2 widens the connected driving network and changes destinations after repeated blockages. Combat trials compare matched infantry kills with firing windows by role and range. They do not measure bullet accuracy. See [combat data](pack/combat.json) for minimum samples and adjustments. Only the revised training runtime reads combat-prior.txt from its navcache folder.
 
 Use the installer below with -UpdateProfiles to back up and replace older predictive profiles. Existing local .learn files stay in place. The game runtime and local campaign controller are separate.
 

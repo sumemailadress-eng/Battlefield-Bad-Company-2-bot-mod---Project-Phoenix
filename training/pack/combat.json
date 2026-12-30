@@ -1,0 +1,22 @@
+{
+  "groups": [
+    "Assault primary",
+    "Engineer primary",
+    "Medic primary",
+    "Recon primary",
+    "Sidearm",
+    "Armour driver",
+    "Armour gunner",
+    "Helicopter pilot",
+    "Helicopter gunner",
+    "Other vehicle",
+    "Emplacement"
+  ],
+  "bands": [
+    "under 30 m",
+    "30 to under 70 m",
+    "70 m or more"
+  ],
+  "method": "Only completed rounds. Within each role compare matched infantry kills per firing window to the other ranges. Require 2 rounds and 40 windows per band and 80 comparison windows, shrink toward role average with 30 prior windows. Cost multiplier bounded to 0.94\u20131.06. Neutral when evidence is insufficient.",
+  "rows": {}
+}

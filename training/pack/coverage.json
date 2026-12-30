@@ -169,13 +169,13 @@
       "title": "Valparaiso",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 18,
+      "records": 105,
       "counts": {
-        "stuck": 10,
-        "kill": 4,
-        "death": 4
+        "stuck": 78,
+        "kill": 17,
+        "death": 10
       },
-      "cells": 9
+      "cells": 45
     },
     {
       "key": "bc2v2_cq1_ef556c23",
@@ -333,13 +333,14 @@
       "title": "Vantage Point",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 63,
+      "records": 198,
       "counts": {
-        "stuck": 42,
-        "kill": 11,
-        "death": 10
+        "stuck": 141,
+        "kill": 35,
+        "death": 20,
+        "water": 2
       },
-      "cells": 28
+      "cells": 76
     },
     {
       "key": "bc2v2_cq2_bb46ac1b",
@@ -481,16 +482,16 @@
       "title": "Arica Harbor",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1051,
+      "records": 1083,
       "counts": {
         "stuck": 512,
-        "kill": 190,
-        "death": 149,
+        "kill": 204,
+        "death": 167,
         "walk": 196,
         "water": 1,
         "spot": 3
       },
-      "cells": 304
+      "cells": 297
     },
     {
       "key": "bc2v2_cq5_2a6a5d50",
@@ -625,14 +626,14 @@
       "title": "White Pass",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 321,
+      "records": 729,
       "counts": {
-        "stuck": 237,
-        "kill": 48,
-        "death": 35,
+        "stuck": 512,
+        "kill": 120,
+        "death": 96,
         "spot": 1
       },
-      "cells": 156
+      "cells": 294
     },
     {
       "key": "bc2v2_cq5_583aee62",
@@ -748,7 +749,7 @@
         "vstuck": 3,
         "water": 2
       },
-      "cells": 258
+      "cells": 264
     },
     {
       "key": "bc2v2_cq5_ab6beddd",
@@ -872,14 +873,14 @@
       "title": "Panama Canal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 6493,
+      "records": 6513,
       "counts": {
         "stuck": 512,
-        "death": 191,
-        "kill": 148,
+        "death": 200,
+        "kill": 158,
         "walk": 2439,
         "drive": 3091,
-        "vstuck": 89,
+        "vstuck": 90,
         "water": 14,
         "spot": 9
       },
