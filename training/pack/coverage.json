@@ -78,11 +78,11 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 172,
+      "records": 184,
       "counts": {
-        "stuck": 172
+        "stuck": 184
       },
-      "cells": 40
+      "cells": 47
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -420,15 +420,15 @@
       "title": "Cao Son Temple",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 65,
+      "records": 117,
       "counts": {
-        "stuck": 44,
-        "death": 7,
+        "stuck": 91,
+        "death": 8,
         "kill": 8,
-        "water": 5,
-        "spot": 1
+        "water": 7,
+        "spot": 3
       },
-      "cells": 34
+      "cells": 69
     },
     {
       "key": "bc2v2_cq2_d683c633",
@@ -885,14 +885,14 @@
       "title": "Cao Son Temple",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 231,
+      "records": 290,
       "counts": {
-        "stuck": 170,
-        "death": 28,
-        "kill": 25,
+        "stuck": 211,
+        "death": 38,
+        "kill": 33,
         "water": 8
       },
-      "cells": 127
+      "cells": 154
     },
     {
       "key": "bc2v2_cq5_f97cc283",
@@ -900,14 +900,14 @@
       "title": "Hill 137",
       "mode": "SQDM",
       "expansion": "VIETNAM",
-      "records": 306,
+      "records": 328,
       "counts": {
-        "stuck": 107,
-        "death": 92,
-        "kill": 103,
+        "stuck": 117,
+        "death": 100,
+        "kill": 107,
         "water": 4
       },
-      "cells": 81
+      "cells": 89
     },
     {
       "key": "bc2v2_cq6_1ee2105b",
