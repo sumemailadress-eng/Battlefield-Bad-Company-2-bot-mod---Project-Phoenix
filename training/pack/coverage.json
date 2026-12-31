@@ -522,15 +522,15 @@
       "title": "Laguna Presa",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 902,
+      "records": 924,
       "counts": {
         "stuck": 512,
-        "death": 206,
-        "kill": 181,
-        "water": 2,
+        "death": 217,
+        "kill": 190,
+        "water": 4,
         "spot": 1
       },
-      "cells": 270
+      "cells": 275
     },
     {
       "key": "bc2v2_cq5_17123416",
@@ -668,18 +668,18 @@
       "title": "Port Valdez",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 4722,
+      "records": 4674,
       "counts": {
         "stuck": 512,
-        "death": 204,
-        "kill": 138,
+        "death": 181,
+        "kill": 113,
         "walk": 1617,
         "drive": 2200,
         "vstuck": 38,
         "water": 7,
         "spot": 6
       },
-      "cells": 349
+      "cells": 343
     },
     {
       "key": "bc2v2_cq5_55fe5b11",
@@ -687,14 +687,14 @@
       "title": "White Pass",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 797,
+      "records": 810,
       "counts": {
         "stuck": 512,
-        "kill": 158,
-        "death": 126,
+        "kill": 161,
+        "death": 136,
         "spot": 1
       },
-      "cells": 284
+      "cells": 283
     },
     {
       "key": "bc2v2_cq5_583aee62",
@@ -880,16 +880,16 @@
       "title": "Oasis",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 744,
+      "records": 748,
       "counts": {
         "stuck": 512,
-        "death": 134,
-        "kill": 81,
+        "death": 137,
+        "kill": 82,
         "vstuck": 1,
         "water": 11,
         "spot": 5
       },
-      "cells": 299
+      "cells": 304
     },
     {
       "key": "bc2v2_cq5_e7b2f8a7",
@@ -980,16 +980,16 @@
       "title": "Nelson Bay",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1360,
+      "records": 1383,
       "counts": {
         "stuck": 512,
-        "death": 282,
-        "kill": 250,
+        "death": 298,
+        "kill": 257,
         "walk": 290,
         "water": 17,
         "spot": 9
       },
-      "cells": 301
+      "cells": 300
     }
   ],
   "missing": []
