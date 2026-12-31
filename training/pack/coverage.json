@@ -180,14 +180,14 @@
       "title": "Valparaiso",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 177,
+      "records": 213,
       "counts": {
-        "stuck": 124,
-        "kill": 25,
-        "death": 24,
-        "spot": 4
+        "stuck": 141,
+        "kill": 30,
+        "death": 28,
+        "spot": 14
       },
-      "cells": 66
+      "cells": 75
     },
     {
       "key": "bc2v2_cq1_ef556c23",
@@ -382,15 +382,15 @@
       "title": "Vantage Point",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 460,
+      "records": 554,
       "counts": {
-        "stuck": 357,
-        "kill": 59,
-        "death": 37,
+        "stuck": 429,
+        "kill": 69,
+        "death": 41,
         "water": 2,
-        "spot": 5
+        "spot": 13
       },
-      "cells": 135
+      "cells": 145
     },
     {
       "key": "bc2v2_cq2_bb46ac1b",
@@ -944,16 +944,16 @@
       "title": "Panama Canal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 6526,
+      "records": 6508,
       "counts": {
         "stuck": 512,
-        "death": 208,
-        "kill": 163,
+        "kill": 154,
+        "death": 200,
         "walk": 2439,
         "drive": 3091,
         "vstuck": 90,
         "water": 14,
-        "spot": 9
+        "spot": 8
       },
       "cells": 363
     },
