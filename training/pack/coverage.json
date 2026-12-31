@@ -255,15 +255,15 @@
       "title": "Nelson Bay",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 683,
+      "records": 727,
       "counts": {
-        "stuck": 494,
-        "kill": 80,
-        "death": 58,
+        "stuck": 512,
+        "kill": 90,
+        "death": 61,
         "water": 5,
-        "spot": 46
+        "spot": 59
       },
-      "cells": 228
+      "cells": 238
     },
     {
       "key": "bc2v2_cq2_543a36b7",
@@ -271,13 +271,14 @@
       "title": "White Pass",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 245,
+      "records": 80,
       "counts": {
-        "stuck": 194,
-        "kill": 30,
-        "death": 21
+        "stuck": 56,
+        "kill": 11,
+        "death": 12,
+        "spot": 1
       },
-      "cells": 81
+      "cells": 37
     },
     {
       "key": "bc2v2_cq2_5a5f2bc3",
@@ -416,16 +417,16 @@
       "title": "Atacama Desert",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 1175,
+      "records": 1194,
       "counts": {
         "stuck": 512,
-        "kill": 97,
-        "death": 78,
+        "kill": 102,
+        "death": 79,
         "walk": 470,
         "water": 2,
-        "spot": 16
+        "spot": 29
       },
-      "cells": 245
+      "cells": 246
     },
     {
       "key": "bc2v2_cq2_cdc319ac",
@@ -493,17 +494,17 @@
       "title": "Arica Harbor",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 3325,
+      "records": 3342,
       "counts": {
         "stuck": 512,
-        "kill": 100,
-        "death": 155,
+        "kill": 106,
+        "death": 158,
         "walk": 699,
         "drive": 1812,
         "vstuck": 4,
-        "spot": 43
+        "spot": 51
       },
-      "cells": 283
+      "cells": 281
     },
     {
       "key": "bc2v2_cq2_fe02ca17",
