@@ -76,11 +76,11 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 130,
+      "records": 143,
       "counts": {
-        "stuck": 130
+        "stuck": 143
       },
-      "cells": 36
+      "cells": 37
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -495,14 +495,14 @@
       "title": "Cold War",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 135,
+      "records": 314,
       "counts": {
-        "stuck": 58,
-        "kill": 41,
-        "death": 35,
+        "stuck": 147,
+        "kill": 83,
+        "death": 83,
         "water": 1
       },
-      "cells": 48
+      "cells": 94
     },
     {
       "key": "bc2v2_cq5_0da2db91",
@@ -774,13 +774,13 @@
       "title": "Heavy Metal",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 24,
+      "records": 306,
       "counts": {
-        "stuck": 11,
-        "kill": 6,
-        "death": 7
+        "stuck": 129,
+        "death": 83,
+        "kill": 94
       },
-      "cells": 11
+      "cells": 89
     },
     {
       "key": "bc2v2_cq5_9c98e7da",
