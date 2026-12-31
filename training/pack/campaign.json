@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-12-30 19:50",
+  "asOf": "2026-12-30 19:59",
   "target": 122,
-  "completed": 32,
+  "completed": 33,
   "sessions": [
     {
       "code": "BC1_Harvest_Day_CQ",
@@ -741,10 +741,10 @@
       "mode": "SQRUSH",
       "state": "Live",
       "end": "",
-      "seconds": 312,
+      "seconds": 859,
       "events": {
         "peak12": 7,
-        "active": 61
+        "active": 170
       },
       "teamKills": {},
       "guns": [
@@ -1873,10 +1873,10 @@
       "mode": "SQRUSH",
       "state": "Live",
       "end": "",
-      "seconds": 830,
+      "seconds": 1382,
       "events": {
         "peak12": 7,
-        "active": 162,
+        "active": 271,
         "feed": 47,
         "kills": 45,
         "armStarts": 2,
@@ -1884,7 +1884,7 @@
         "Arm": 1,
         "defStarts": 2,
         "destroyed": 1,
-        "passenger": 6,
+        "passenger": 8,
         "other": 2
       },
       "teamKills": {
@@ -1933,7 +1933,7 @@
           4
         ],
         "2-2": [
-          58,
+          219,
           0
         ],
         "0-0": [
@@ -1957,7 +1957,7 @@
           12
         ],
         "3-2": [
-          41,
+          94,
           0
         ],
         "3-1": [
@@ -1969,7 +1969,7 @@
           1
         ],
         "4-2": [
-          4,
+          50,
           0
         ],
         "4-0": [
@@ -3248,22 +3248,27 @@
       "mode": "SQRUSH",
       "state": "Live",
       "end": "",
-      "seconds": 507,
+      "seconds": 1054,
       "events": {
         "peak12": 7,
-        "active": 100,
-        "passenger": 2,
-        "feed": 21,
+        "active": 209,
+        "passenger": 5,
+        "feed": 44,
         "other": 2,
-        "kills": 19,
-        "armStarts": 1,
-        "ArmRequest": 1,
-        "Arm": 1,
-        "destroyed": 1
+        "kills": 42,
+        "armStarts": 2,
+        "ArmRequest": 2,
+        "Arm": 2,
+        "destroyed": 1,
+        "crewCredit": 4,
+        "mounted": 4,
+        "defStarts": 1,
+        "DefuseRequest": 1,
+        "Defuse": 1
       },
       "teamKills": {
-        "2": 9,
-        "1": 10
+        "2": 23,
+        "1": 19
       },
       "guns": [
         [
@@ -3279,8 +3284,8 @@
           0
         ],
         [
-          0,
-          0
+          2,
+          2
         ],
         [
           0,
@@ -3291,69 +3296,77 @@
       "verifiedMcom": true,
       "trials": {
         "2-2": [
-          9,
-          0
-        ],
-        "0-2": [
           13,
           0
         ],
+        "0-2": [
+          38,
+          0
+        ],
         "0-1": [
-          39,
-          1
+          89,
+          2
         ],
         "2-1": [
-          34,
+          66,
           0
         ],
         "0-0": [
-          32,
-          3
+          58,
+          9
         ],
         "2-0": [
-          29,
-          7
+          48,
+          8
         ],
         "3-0": [
-          25,
-          3
+          39,
+          4
         ],
         "1-0": [
-          15,
-          5
+          45,
+          14
         ],
         "1-1": [
-          33,
+          95,
           0
         ],
         "3-1": [
-          22,
+          64,
           0
         ],
         "3-2": [
-          5,
+          19,
           0
         ],
         "1-2": [
-          3,
-          0
+          41,
+          1
         ],
         "4-2": [
           2,
           0
         ],
         "4-1": [
-          1,
+          3,
           0
         ],
         "10-1": [
+          6,
+          3
+        ],
+        "10-0": [
+          2,
+          1
+        ],
+        "4-0": [
           3,
           0
         ]
       },
       "score": [
-        20,
-        988
+        6,
+        979
       ]
     },
     {
@@ -3429,6 +3442,87 @@
       "score": [
         1463,
         0
+      ]
+    },
+    {
+      "code": "MP_SP_002SR",
+      "attempt": "a",
+      "mode": "SQRUSH",
+      "state": "Full",
+      "end": "tickets exhausted",
+      "seconds": 535,
+      "events": {
+        "peak12": 7,
+        "active": 105,
+        "feed": 28,
+        "kills": 27,
+        "other": 1
+      },
+      "teamKills": {
+        "2": 19,
+        "1": 8
+      },
+      "guns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "vehicleRevision": 2,
+      "verifiedMcom": true,
+      "trials": {
+        "3-0": [
+          15,
+          1
+        ],
+        "0-0": [
+          28,
+          13
+        ],
+        "2-0": [
+          11,
+          2
+        ],
+        "3-1": [
+          8,
+          0
+        ],
+        "0-1": [
+          11,
+          0
+        ],
+        "1-0": [
+          21,
+          11
+        ],
+        "2-1": [
+          2,
+          0
+        ],
+        "1-1": [
+          2,
+          0
+        ]
+      },
+      "score": [
+        0,
+        992
       ]
     },
     {
