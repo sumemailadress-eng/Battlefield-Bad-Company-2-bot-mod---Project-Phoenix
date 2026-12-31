@@ -382,15 +382,15 @@
       "title": "Vantage Point",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 554,
+      "records": 580,
       "counts": {
-        "stuck": 429,
-        "kill": 69,
-        "death": 41,
+        "stuck": 451,
+        "kill": 70,
+        "death": 42,
         "water": 2,
-        "spot": 13
+        "spot": 15
       },
-      "cells": 145
+      "cells": 149
     },
     {
       "key": "bc2v2_cq2_bb46ac1b",
@@ -601,18 +601,18 @@
       "title": "Atacama Desert",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 5311,
+      "records": 5256,
       "counts": {
         "stuck": 512,
-        "death": 207,
-        "kill": 214,
+        "kill": 180,
+        "death": 186,
         "walk": 2298,
         "drive": 2033,
         "vstuck": 29,
         "water": 5,
         "spot": 13
       },
-      "cells": 315
+      "cells": 326
     },
     {
       "key": "bc2v2_cq5_41b67b7a",
@@ -944,11 +944,11 @@
       "title": "Panama Canal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 6508,
+      "records": 6523,
       "counts": {
         "stuck": 512,
-        "kill": 154,
-        "death": 200,
+        "kill": 160,
+        "death": 209,
         "walk": 2439,
         "drive": 3091,
         "vstuck": 90,
