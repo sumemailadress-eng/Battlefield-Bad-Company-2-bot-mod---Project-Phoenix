@@ -252,6 +252,20 @@
       "cells": 144
     },
     {
+      "key": "bc2v2_cq2_543a36b7",
+      "code": "MP_007GR",
+      "title": "White Pass",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 136,
+      "counts": {
+        "stuck": 96,
+        "kill": 25,
+        "death": 15
+      },
+      "cells": 55
+    },
+    {
       "key": "bc2v2_cq2_5a5f2bc3",
       "code": "NAM_MP_006R",
       "title": "Phu Bai Valley",
@@ -368,16 +382,16 @@
       "title": "Atacama Desert",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 913,
+      "records": 1072,
       "counts": {
-        "stuck": 317,
-        "kill": 69,
-        "death": 53,
+        "stuck": 460,
+        "kill": 75,
+        "death": 63,
         "walk": 470,
         "water": 2,
         "spot": 2
       },
-      "cells": 166
+      "cells": 226
     },
     {
       "key": "bc2v2_cq2_cdc319ac",
@@ -443,16 +457,16 @@
       "title": "Arica Harbor",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 3216,
+      "records": 3232,
       "counts": {
         "stuck": 512,
-        "kill": 85,
-        "death": 106,
+        "kill": 87,
+        "death": 119,
         "walk": 699,
         "drive": 1812,
-        "vstuck": 2
+        "vstuck": 3
       },
-      "cells": 291
+      "cells": 282
     },
     {
       "key": "bc2v2_cq2_fe02ca17",
@@ -536,14 +550,15 @@
       "title": "Heavy Metal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 533,
+      "records": 632,
       "counts": {
-        "stuck": 362,
-        "death": 89,
-        "kill": 81,
+        "stuck": 430,
+        "death": 111,
+        "kill": 89,
+        "vstuck": 1,
         "spot": 1
       },
-      "cells": 294
+      "cells": 349
     },
     {
       "key": "bc2v2_cq5_2e8ad899",
