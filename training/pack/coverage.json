@@ -193,14 +193,14 @@
       "title": "Hill 137",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 250,
+      "records": 266,
       "counts": {
-        "stuck": 190,
-        "kill": 23,
-        "death": 29,
-        "spot": 8
+        "stuck": 200,
+        "kill": 24,
+        "death": 30,
+        "spot": 12
       },
-      "cells": 105
+      "cells": 109
     },
     {
       "key": "bc2v2_cq2_199c823f",
@@ -363,16 +363,16 @@
       "title": "Operation Hastings",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 721,
+      "records": 741,
       "counts": {
         "stuck": 512,
-        "death": 97,
-        "kill": 103,
+        "death": 107,
+        "kill": 110,
         "vstuck": 1,
         "water": 5,
-        "spot": 3
+        "spot": 6
       },
-      "cells": 258
+      "cells": 257
     },
     {
       "key": "bc2v2_cq2_88fbf9c6",
@@ -924,11 +924,11 @@
       "title": "Operation Hastings",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 898,
+      "records": 929,
       "counts": {
         "stuck": 512,
-        "death": 217,
-        "kill": 136,
+        "death": 234,
+        "kill": 150,
         "vstuck": 1,
         "water": 21,
         "spot": 11
