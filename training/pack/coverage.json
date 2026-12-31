@@ -137,14 +137,14 @@
       "title": "Operation Hastings",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 81,
+      "records": 132,
       "counts": {
-        "stuck": 55,
-        "kill": 13,
-        "death": 9,
-        "spot": 4
+        "stuck": 90,
+        "kill": 19,
+        "death": 18,
+        "spot": 5
       },
-      "cells": 38
+      "cells": 60
     },
     {
       "key": "bc2v2_cq1_db204d35",
@@ -522,12 +522,13 @@
       "title": "Laguna Presa",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 876,
+      "records": 902,
       "counts": {
         "stuck": 512,
-        "death": 190,
-        "kill": 172,
-        "water": 2
+        "death": 206,
+        "kill": 181,
+        "water": 2,
+        "spot": 1
       },
       "cells": 270
     },
@@ -686,14 +687,14 @@
       "title": "White Pass",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 785,
+      "records": 797,
       "counts": {
         "stuck": 512,
-        "kill": 152,
-        "death": 120,
+        "kill": 158,
+        "death": 126,
         "spot": 1
       },
-      "cells": 292
+      "cells": 284
     },
     {
       "key": "bc2v2_cq5_583aee62",
@@ -979,16 +980,16 @@
       "title": "Nelson Bay",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1350,
+      "records": 1360,
       "counts": {
         "stuck": 512,
-        "death": 276,
-        "kill": 247,
+        "death": 282,
+        "kill": 250,
         "walk": 290,
         "water": 17,
-        "spot": 8
+        "spot": 9
       },
-      "cells": 298
+      "cells": 301
     }
   ],
   "missing": []
