@@ -136,13 +136,14 @@
       "title": "Operation Hastings",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 15,
+      "records": 72,
       "counts": {
-        "stuck": 10,
-        "kill": 3,
-        "death": 2
+        "stuck": 48,
+        "kill": 12,
+        "death": 8,
+        "spot": 4
       },
-      "cells": 7
+      "cells": 32
     },
     {
       "key": "bc2v2_cq1_db204d35",
@@ -549,14 +550,14 @@
       "title": "Operation Hastings",
       "mode": "SQDM",
       "expansion": "VIETNAM",
-      "records": 56,
+      "records": 282,
       "counts": {
-        "stuck": 11,
-        "kill": 20,
-        "death": 23,
+        "stuck": 74,
+        "kill": 106,
+        "death": 100,
         "water": 2
       },
-      "cells": 11
+      "cells": 60
     },
     {
       "key": "bc2v2_cq5_2cc63e73",
@@ -710,15 +711,15 @@
       "title": "Phu Bai Valley",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 817,
+      "records": 897,
       "counts": {
         "stuck": 512,
-        "death": 146,
-        "kill": 147,
+        "death": 184,
+        "kill": 188,
         "vstuck": 2,
-        "spot": 10
+        "spot": 11
       },
-      "cells": 347
+      "cells": 343
     },
     {
       "key": "bc2v2_cq5_609cc19b",
@@ -922,15 +923,16 @@
       "title": "Operation Hastings",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 613,
+      "records": 843,
       "counts": {
-        "stuck": 403,
-        "death": 140,
-        "kill": 52,
-        "water": 13,
-        "spot": 5
+        "stuck": 512,
+        "death": 190,
+        "kill": 113,
+        "vstuck": 1,
+        "water": 19,
+        "spot": 8
       },
-      "cells": 295
+      "cells": 353
     },
     {
       "key": "bc2v2_cq6_385e9cca",
