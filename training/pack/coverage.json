@@ -35,14 +35,14 @@
       "title": "Laguna Presa",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 107,
+      "records": 119,
       "counts": {
-        "stuck": 72,
+        "stuck": 78,
         "death": 14,
         "kill": 11,
-        "spot": 10
+        "spot": 16
       },
-      "cells": 37
+      "cells": 38
     },
     {
       "key": "bc2v2_cq1_36a6250f",
@@ -81,12 +81,13 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 202,
+      "records": 213,
       "counts": {
-        "stuck": 201,
-        "death": 1
+        "stuck": 208,
+        "death": 1,
+        "spot": 4
       },
-      "cells": 51
+      "cells": 53
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -124,14 +125,14 @@
       "title": "Panama Canal",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 240,
+      "records": 251,
       "counts": {
-        "stuck": 156,
-        "kill": 38,
-        "death": 31,
-        "spot": 15
+        "stuck": 164,
+        "kill": 39,
+        "death": 32,
+        "spot": 16
       },
-      "cells": 72
+      "cells": 75
     },
     {
       "key": "bc2v2_cq1_cbdb6a8f",
@@ -154,14 +155,14 @@
       "title": "Port Valdez",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 256,
+      "records": 270,
       "counts": {
-        "stuck": 204,
+        "stuck": 213,
         "death": 25,
-        "kill": 20,
-        "spot": 7
+        "kill": 22,
+        "spot": 10
       },
-      "cells": 107
+      "cells": 109
     },
     {
       "key": "bc2v2_cq1_e0cebfab",
