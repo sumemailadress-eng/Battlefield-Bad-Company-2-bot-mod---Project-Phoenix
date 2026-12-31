@@ -78,9 +78,9 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 153,
+      "records": 156,
       "counts": {
-        "stuck": 153
+        "stuck": 156
       },
       "cells": 38
     },
@@ -161,13 +161,13 @@
       "title": "Atacama Desert",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 227,
+      "records": 241,
       "counts": {
-        "stuck": 185,
+        "stuck": 199,
         "kill": 19,
         "death": 23
       },
-      "cells": 88
+      "cells": 90
     },
     {
       "key": "bc2v2_cq1_e279f88d",
@@ -575,14 +575,15 @@
       "title": "Vantage Point",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 635,
+      "records": 738,
       "counts": {
-        "stuck": 482,
-        "death": 66,
-        "kill": 81,
-        "water": 6
+        "stuck": 512,
+        "kill": 122,
+        "death": 95,
+        "vstuck": 1,
+        "water": 8
       },
-      "cells": 315
+      "cells": 330
     },
     {
       "key": "bc2v2_cq5_383bcdd5",
@@ -850,13 +851,14 @@
       "title": "Vantage Point",
       "mode": "SQDM",
       "expansion": "VIETNAM",
-      "records": 61,
+      "records": 287,
       "counts": {
-        "stuck": 12,
-        "death": 27,
-        "kill": 22
+        "stuck": 93,
+        "kill": 90,
+        "death": 103,
+        "water": 1
       },
-      "cells": 10
+      "cells": 68
     },
     {
       "key": "bc2v2_cq5_dee3c3de",
