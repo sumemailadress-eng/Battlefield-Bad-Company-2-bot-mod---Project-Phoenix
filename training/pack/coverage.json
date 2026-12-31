@@ -76,11 +76,11 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 95,
+      "records": 104,
       "counts": {
-        "stuck": 95
+        "stuck": 104
       },
-      "cells": 32
+      "cells": 34
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -145,13 +145,13 @@
       "title": "Port Valdez",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 198,
+      "records": 208,
       "counts": {
-        "stuck": 164,
+        "stuck": 173,
         "kill": 16,
-        "death": 18
+        "death": 19
       },
-      "cells": 89
+      "cells": 90
     },
     {
       "key": "bc2v2_cq1_e0cebfab",
@@ -159,13 +159,13 @@
       "title": "Atacama Desert",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 185,
+      "records": 200,
       "counts": {
-        "stuck": 145,
+        "stuck": 159,
         "kill": 19,
-        "death": 21
+        "death": 22
       },
-      "cells": 76
+      "cells": 80
     },
     {
       "key": "bc2v2_cq1_e279f88d",
@@ -757,13 +757,13 @@
       "title": "White Pass",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 25,
+      "records": 234,
       "counts": {
-        "stuck": 10,
-        "kill": 7,
-        "death": 8
+        "stuck": 87,
+        "kill": 81,
+        "death": 66
       },
-      "cells": 10
+      "cells": 65
     },
     {
       "key": "bc2v2_cq5_87a6e20e",
