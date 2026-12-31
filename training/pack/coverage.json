@@ -116,13 +116,13 @@
       "title": "Panama Canal",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 19,
+      "records": 32,
       "counts": {
-        "stuck": 9,
-        "death": 5,
+        "stuck": 21,
+        "death": 6,
         "kill": 5
       },
-      "cells": 7
+      "cells": 15
     },
     {
       "key": "bc2v2_cq1_cbdb6a8f",
@@ -336,13 +336,13 @@
       "title": "Cold War",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 53,
+      "records": 121,
       "counts": {
-        "stuck": 30,
-        "death": 20,
+        "stuck": 89,
+        "death": 29,
         "kill": 3
       },
-      "cells": 24
+      "cells": 79
     },
     {
       "key": "bc2v2_cq2_809c773f",
@@ -444,14 +444,14 @@
       "title": "Oasis",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 494,
+      "records": 543,
       "counts": {
-        "stuck": 423,
-        "death": 48,
+        "stuck": 467,
+        "death": 53,
         "kill": 17,
         "water": 6
       },
-      "cells": 204
+      "cells": 213
     },
     {
       "key": "bc2v2_cq2_fc5167d4",

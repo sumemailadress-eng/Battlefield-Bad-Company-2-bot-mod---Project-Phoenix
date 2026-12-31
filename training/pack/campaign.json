@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-12-30 19:35",
+  "asOf": "2026-12-30 19:37",
   "target": 122,
-  "completed": 27,
+  "completed": 28,
   "sessions": [
     {
       "code": "BC1_Harvest_Day_CQ",
@@ -568,27 +568,27 @@
       "mode": "RUSH",
       "state": "Live",
       "end": "",
-      "seconds": 868,
+      "seconds": 973,
       "events": {
         "peak12": 30,
-        "active": 171,
+        "active": 191,
         "driver": 28,
-        "samples": 838,
-        "moving": 721,
+        "samples": 881,
+        "moving": 762,
         "reverse": 33,
-        "boost": 58,
-        "engaged": 97,
-        "passenger": 11,
-        "aim": 284,
-        "trigger": 303,
-        "feed": 93,
-        "other": 23,
-        "aligned": 118,
-        "crewCredit": 40,
-        "kills": 70,
-        "mounted": 43,
-        "reroute": 12,
-        "stallAttempts": 6,
+        "boost": 62,
+        "engaged": 98,
+        "passenger": 13,
+        "aim": 298,
+        "trigger": 305,
+        "feed": 101,
+        "other": 26,
+        "aligned": 119,
+        "crewCredit": 41,
+        "kills": 75,
+        "mounted": 46,
+        "reroute": 13,
+        "stallAttempts": 7,
         "armStarts": 1,
         "ArmRequest": 1,
         "Arm": 1,
@@ -597,7 +597,7 @@
         "destroyed": 1
       },
       "teamKills": {
-        "2": 40,
+        "2": 45,
         "1": 30
       },
       "guns": [
@@ -614,11 +614,11 @@
           0
         ],
         [
-          54,
-          9
+          56,
+          10
         ],
         [
-          36,
+          37,
           0
         ]
       ],
@@ -638,7 +638,7 @@
           4
         ],
         "1-2": [
-          52,
+          77,
           0
         ],
         "6-2": [
@@ -650,7 +650,7 @@
           0
         ],
         "3-2": [
-          68,
+          69,
           0
         ],
         "5-2": [
@@ -662,7 +662,7 @@
           0
         ],
         "1-1": [
-          101,
+          110,
           1
         ],
         "3-1": [
@@ -670,11 +670,11 @@
           1
         ],
         "10-1": [
-          11,
-          2
+          12,
+          3
         ],
         "2-2": [
-          70,
+          71,
           0
         ],
         "2-1": [
@@ -710,7 +710,7 @@
           3
         ],
         "0-1": [
-          48,
+          49,
           0
         ],
         "2-0": [
@@ -718,7 +718,7 @@
           2
         ],
         "4-1": [
-          9,
+          10,
           0
         ],
         "4-0": [
@@ -731,8 +731,8 @@
         ]
       },
       "score": [
-        21,
-        1462
+        13,
+        1461
       ]
     },
     {
@@ -857,6 +857,87 @@
         39,
         37,
         50
+      ]
+    },
+    {
+      "code": "MP_001SR",
+      "attempt": "a",
+      "mode": "SQRUSH",
+      "state": "Live",
+      "end": "",
+      "seconds": 92,
+      "events": {
+        "peak12": 7,
+        "active": 16,
+        "feed": 4,
+        "other": 1,
+        "kills": 3
+      },
+      "teamKills": {
+        "2": 2,
+        "1": 1
+      },
+      "guns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "vehicleRevision": 2,
+      "verifiedMcom": true,
+      "trials": {
+        "0-1": [
+          23,
+          0
+        ],
+        "2-1": [
+          10,
+          0
+        ],
+        "3-1": [
+          4,
+          0
+        ],
+        "2-0": [
+          1,
+          0
+        ],
+        "0-0": [
+          5,
+          2
+        ],
+        "3-0": [
+          3,
+          1
+        ],
+        "0-2": [
+          1,
+          0
+        ],
+        "1-1": [
+          5,
+          0
+        ]
+      },
+      "score": [
+        18,
+        998
       ]
     },
     {
@@ -2433,7 +2514,7 @@
       "code": "MP_009GR",
       "attempt": "a",
       "mode": "RUSH",
-      "state": "Live",
+      "state": "Full",
       "end": "tickets exhausted",
       "seconds": 1720,
       "events": {
@@ -2878,6 +2959,55 @@
       "score": [
         0,
         1454
+      ]
+    },
+    {
+      "code": "MP_SP_002GR",
+      "attempt": "a",
+      "mode": "RUSH",
+      "state": "Live",
+      "end": "",
+      "seconds": 101,
+      "events": {
+        "peak12": 30,
+        "active": 19,
+        "feed": 21,
+        "other": 21
+      },
+      "teamKills": {},
+      "guns": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "vehicleRevision": 2,
+      "verifiedMcom": true,
+      "trials": {
+        "3-2": [
+          93,
+          0
+        ]
+      },
+      "score": [
+        1499,
+        56
       ]
     },
     {
