@@ -522,15 +522,15 @@
       "title": "Laguna Presa",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 924,
+      "records": 942,
       "counts": {
         "stuck": 512,
-        "death": 217,
-        "kill": 190,
+        "death": 225,
+        "kill": 200,
         "water": 4,
         "spot": 1
       },
-      "cells": 275
+      "cells": 276
     },
     {
       "key": "bc2v2_cq5_17123416",
@@ -880,16 +880,16 @@
       "title": "Oasis",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 748,
+      "records": 780,
       "counts": {
         "stuck": 512,
-        "death": 137,
-        "kill": 82,
+        "death": 155,
+        "kill": 96,
         "vstuck": 1,
         "water": 11,
         "spot": 5
       },
-      "cells": 304
+      "cells": 296
     },
     {
       "key": "bc2v2_cq5_e7b2f8a7",
@@ -964,15 +964,15 @@
       "title": "Harvest Day",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 730,
+      "records": 744,
       "counts": {
         "stuck": 512,
-        "death": 115,
-        "kill": 96,
+        "death": 123,
+        "kill": 101,
         "vstuck": 6,
-        "spot": 1
+        "spot": 2
       },
-      "cells": 360
+      "cells": 367
     },
     {
       "key": "bc2v2_cq6_81529a79",
@@ -980,11 +980,11 @@
       "title": "Nelson Bay",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1383,
+      "records": 1385,
       "counts": {
         "stuck": 512,
-        "death": 298,
-        "kill": 257,
+        "death": 299,
+        "kill": 258,
         "walk": 290,
         "water": 17,
         "spot": 9
