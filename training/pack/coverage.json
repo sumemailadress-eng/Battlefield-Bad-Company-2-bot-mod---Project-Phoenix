@@ -78,9 +78,9 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 167,
+      "records": 169,
       "counts": {
-        "stuck": 167
+        "stuck": 169
       },
       "cells": 39
     },
@@ -232,15 +232,15 @@
       "title": "Hill 137",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 453,
+      "records": 545,
       "counts": {
-        "stuck": 340,
-        "death": 38,
-        "kill": 31,
+        "stuck": 414,
+        "death": 41,
+        "kill": 36,
         "water": 9,
-        "spot": 35
+        "spot": 45
       },
-      "cells": 176
+      "cells": 192
     },
     {
       "key": "bc2v2_cq2_47310355",
@@ -642,15 +642,15 @@
       "title": "Hill 137",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 779,
+      "records": 798,
       "counts": {
         "stuck": 512,
-        "death": 118,
-        "kill": 134,
-        "water": 9,
+        "death": 126,
+        "kill": 143,
+        "water": 11,
         "spot": 6
       },
-      "cells": 305
+      "cells": 301
     },
     {
       "key": "bc2v2_cq5_55b4b1e1",
@@ -900,14 +900,14 @@
       "title": "Hill 137",
       "mode": "SQDM",
       "expansion": "VIETNAM",
-      "records": 56,
+      "records": 257,
       "counts": {
-        "stuck": 19,
-        "kill": 17,
-        "death": 19,
-        "water": 1
+        "stuck": 87,
+        "death": 78,
+        "kill": 88,
+        "water": 4
       },
-      "cells": 17
+      "cells": 65
     },
     {
       "key": "bc2v2_cq6_1ee2105b",
