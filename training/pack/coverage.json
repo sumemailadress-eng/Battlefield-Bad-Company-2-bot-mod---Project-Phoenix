@@ -76,11 +76,11 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 104,
+      "records": 115,
       "counts": {
-        "stuck": 104
+        "stuck": 115
       },
-      "cells": 34
+      "cells": 35
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -159,9 +159,9 @@
       "title": "Atacama Desert",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 200,
+      "records": 208,
       "counts": {
-        "stuck": 159,
+        "stuck": 167,
         "kill": 19,
         "death": 22
       },
@@ -685,13 +685,13 @@
       "title": "Laguna Presa",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 47,
+      "records": 291,
       "counts": {
-        "stuck": 10,
-        "kill": 18,
-        "death": 19
+        "stuck": 93,
+        "kill": 98,
+        "death": 100
       },
-      "cells": 9
+      "cells": 69
     },
     {
       "key": "bc2v2_cq5_5dd281ad",
@@ -714,13 +714,14 @@
       "title": "Nelson Bay",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 61,
+      "records": 274,
       "counts": {
-        "stuck": 24,
-        "kill": 16,
-        "death": 21
+        "stuck": 102,
+        "kill": 75,
+        "death": 95,
+        "water": 2
       },
-      "cells": 20
+      "cells": 74
     },
     {
       "key": "bc2v2_cq5_6b87110a",
