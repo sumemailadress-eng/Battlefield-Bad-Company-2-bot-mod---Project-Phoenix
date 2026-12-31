@@ -220,6 +220,22 @@
       "cells": 30
     },
     {
+      "key": "bc2v2_cq2_21e94399",
+      "code": "BC1_Oasis_GR",
+      "title": "Oasis",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 659,
+      "counts": {
+        "stuck": 512,
+        "death": 77,
+        "kill": 24,
+        "water": 9,
+        "spot": 37
+      },
+      "cells": 225
+    },
+    {
       "key": "bc2v2_cq2_26225378",
       "code": "MP_004",
       "title": "Isla Inocentes",
@@ -393,6 +409,22 @@
       "cells": 149
     },
     {
+      "key": "bc2v2_cq2_96d5819b",
+      "code": "MP_012GR",
+      "title": "Port Valdez",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 698,
+      "counts": {
+        "stuck": 512,
+        "kill": 71,
+        "death": 69,
+        "vstuck": 1,
+        "spot": 45
+      },
+      "cells": 212
+    },
+    {
       "key": "bc2v2_cq2_a72d79c8",
       "code": "MP_002",
       "title": "Valparaiso",
@@ -426,6 +458,21 @@
       "cells": 245
     },
     {
+      "key": "bc2v2_cq2_bd76097a",
+      "code": "BC1_Harvest_Day_GR",
+      "title": "Harvest Day",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 665,
+      "counts": {
+        "stuck": 512,
+        "kill": 56,
+        "death": 64,
+        "spot": 33
+      },
+      "cells": 248
+    },
+    {
       "key": "bc2v2_cq2_cdc319ac",
       "code": "BC1_Harvest_Day_GR",
       "title": "Harvest Day",
@@ -454,6 +501,22 @@
         "spot": 80
       },
       "cells": 166
+    },
+    {
+      "key": "bc2v2_cq2_d480bf5b",
+      "code": "MP_009GR",
+      "title": "Laguna Presa",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 772,
+      "counts": {
+        "stuck": 512,
+        "death": 101,
+        "kill": 43,
+        "water": 34,
+        "spot": 82
+      },
+      "cells": 220
     },
     {
       "key": "bc2v2_cq2_d683c633",

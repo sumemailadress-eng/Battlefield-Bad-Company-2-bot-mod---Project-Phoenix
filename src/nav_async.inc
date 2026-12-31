@@ -24,7 +24,7 @@ typedef struct NavRequest {
     double lastUsed;
     double startedAt;
     float source[3], target[3], prefixPos[3], fromPos[3];
-    float vehicleWidth,vehicleAvoid[4];
+    int kind; float vehicleWidth,vehicleAvoid[4];
     float points[NAV_MAX_OUT*3];
     short links[NAV_MAX_OUT];
     char error[128];
@@ -62,7 +62,7 @@ static int request_near_block(const NavRequest *q,int node)
     VehicleEdgeBlock *blocks=g_vehicleEdges[g_activeRequest];
     for(int k=0;k<32;k++)if(blocks[k].serial==q->serial && blocks[k].until>q->lastUsed){
         float b[3];node_pos(q->grid,blocks[k].to,b);
-        if(fabsf(p[1]-b[1])<4 && hypotf(p[0]-b[0],p[2]-b[2])<20)return 1;
+        if(fabsf(p[1]-b[1])<4 && hypotf(p[0]-b[0],p[2]-b[2])<6)return 1;
     }
     return 0;
 }
@@ -190,7 +190,7 @@ static int request_rescue(NavRequest *q,double deadline)
                (q->closed>0 && g_searchSize==g->w*g->h*L && g_searchStamp && g_searchStamp[node]==g_searchGeneration+1) ||
                fabsf(g->height[node]-g->height[origin])>1.5f)continue;
             float p[3];node_pos(g,node,p);
-            if(q->mask){g_pathMask=NULL;int connected=straight_walkable(g,origin,node);g_pathMask=savedMask;if(!connected)continue;}
+            if(q->mask){g_pathMask=NULL;int connected=straight_walkable(g,origin,node,0);g_pathMask=savedMask;if(!connected)continue;}
             if(q->ray && !request_segment_clear(q,q->source,p))continue;
             q->rescueAttempts++;q->prefix=1;memcpy(q->prefixPos,p,12);
             return request_begin(q);
@@ -271,14 +271,11 @@ static void request_advance(NavRequest *q,double deadline)
         for(int d=q->scanDirection;d<8;d++){
             if(now_ms()>=deadline){q->scanDirection=d;return;}
             q->scanDirection=d+1;
-            int nb=step_node(g,cur,d);
+            int nb=q->mask?nav_drive_step(g,cur,d):step_node(g,cur,d);
             if(nb<0 || (q->mask && (!q->mask[nb] || request_edge_blocked(q,cur,nb))))continue;
             if(q->mask && nav_link_bad(g,cur,nb,d))continue;   // 1.6.6: a kerb, a divider, a step (vehicle scan)
             if(q->mask && g_vehicleAvoid[3]>0){float p[3];node_pos(g,nb,p);if(vehicle_avoids_point(p[0],p[1],p[2]))continue;}
-            if(q->scanPhysics){
-                float from[3],to[3];node_pos(g,cur,from);node_pos(g,nb,to);
-                if(!request_segment_clear(q,from,to)){request_block_edge(q,cur,nb);continue;}
-            }
+            if(g_searchStamp[nb]==g_searchGeneration+1)continue;
             if((d&1) && step_node(g,cur,(d+7)&7)<0 && step_node(g,cur,(d+1)&7)<0)continue;
             float climb=g->height[nb]-g->height[cur],step=((d&1)?1.4142f:1.0f)*g->cell;
             static const float driveCost[8]={1.0f,0.5f,1.0f,1.6f,2.5f,12.0f,0.3f,0.35f};   // 6: humans drove here (1.6), 7: the level's road (1.6.6)
@@ -287,7 +284,16 @@ static void request_advance(NavRequest *q,double deadline)
             if(!q->mask && trees && trees[nb]<=TREE_NEAR_DM)mul*=6.0f;
             if(!q->mask)mul*=DANGER_MUL(danger,nb);
             if(!q->mask && g->edges[nb]!=0xff && !(g->flags[nb]&NAV_WATER))mul*=1.5f;
-            request_relax(g,cur,nb,g_searchCost[cur]+step*mul+(climb>0?climb*2.0f:0),gx,gz,hw);
+            if(predictCost)mul*=1+node_risk(g,nb);
+            // Limit expensive hull probes to improving edges near an obstruction.
+            // Every output leg still passes request_segment_clear before driving.
+            float cost=g_searchCost[cur]+step*mul+(climb>0?climb*2.0f:0);
+            if(g_searchStamp[nb]>=g_searchGeneration && cost>=g_searchCost[nb])continue;
+            if(q->scanPhysics){
+                float from[3],to[3];node_pos(g,cur,from);node_pos(g,nb,to);
+                if(!request_segment_clear(q,from,to)){request_block_edge(q,cur,nb);continue;}
+            }
+            request_relax(g,cur,nb,cost,gx,gz,hw);
         }
         q->scanNode=-1;
         for(int d=0;d<8 && !q->mask;d+=2){
@@ -321,7 +327,7 @@ static void request_advance(NavRequest *q,double deadline)
             /* 1.6.9: vehicles - the first leg too (1.6.8 checked only the ray from the vehicle, so it was pulled up to 80 m
                across open ground), and never dearer than the planned route it replaces (roads stay roads) */
             int from=q->anchor>=0?q->anchor:0;
-            if((q->anchor>=0 || (q->mask && !q->longLegs)) && !straight_walkable(g,q->nodes[from],q->nodes[j]))continue;
+            if((predictCost || q->anchor>=0 || (q->mask && !q->longLegs)) && !straight_walkable(g,q->nodes[from],q->nodes[j],1))continue;
             if(q->ncost && !q->longLegs && line_drive_cost(g,q->nodes[from],q->nodes[j])>(q->ncost[j]-q->ncost[from])*1.08f+1.0f)continue;
             float to[3];node_pos(g,q->nodes[j],to);
             if(q->ray && !request_segment_clear(q,q->fromPos,to))continue;
@@ -386,10 +392,10 @@ void nav_process_paths(double maxMs)
         NavRequest *q=&g_requests[g_activeRequest];
         if(q->mask && deadline<begin+2.0)deadline=begin+2.0;   /* and 2 ms a tick while one runs (3 ms left the server no spare time) */
         if(q->serial!=q->grid->serial){request_clear(g_activeRequest);continue;}
-        const unsigned char *saved=g_pathMask;int longSaved=g_longLegs;float widthSaved=g_vehicleWidth,avoidSaved[4];memcpy(avoidSaved,g_vehicleAvoid,sizeof avoidSaved);
-        g_pathMask=q->mask;g_longLegs=q->longLegs;g_vehicleWidth=q->vehicleWidth;memcpy(g_vehicleAvoid,q->vehicleAvoid,sizeof g_vehicleAvoid);
+        const unsigned char *saved=g_pathMask;int kindSaved=vehicleKind;int longSaved=g_longLegs;float widthSaved=g_vehicleWidth,avoidSaved[4];memcpy(avoidSaved,g_vehicleAvoid,sizeof avoidSaved);
+        vehicleKind=q->kind;g_pathMask=q->mask;g_longLegs=q->longLegs;g_vehicleWidth=q->vehicleWidth;memcpy(g_vehicleAvoid,q->vehicleAvoid,sizeof g_vehicleAvoid);
         request_advance(q,deadline);
-        g_pathMask=saved;g_longLegs=longSaved;g_vehicleWidth=widthSaved;memcpy(g_vehicleAvoid,avoidSaved,sizeof g_vehicleAvoid);
+        vehicleKind=kindSaved;g_pathMask=saved;g_longLegs=longSaved;g_vehicleWidth=widthSaved;memcpy(g_vehicleAvoid,avoidSaved,sizeof g_vehicleAvoid);
         if(q->state==3)g_activeRequest=-1;else break;
     }
 }
@@ -409,14 +415,14 @@ int nav_find_path(const NavGrid *g,NavRayFn ray,float sx,float sy,float sz,float
     }
     int owner=g_requestOwner;NavRequest *q=&g_requests[owner];
     float dx=sx-q->source[0],dz=sz-q->source[2];
-    if(q->state && (q->grid!=g || q->serial!=g->serial || q->mask!=g_pathMask || q->longLegs!=g_longLegs || q->vehicleWidth!=g_vehicleWidth || (q->mask && memcmp(q->vehicleAvoid,g_vehicleAvoid,sizeof g_vehicleAvoid)) ||
+    if(q->state && (q->grid!=g || q->serial!=g->serial || q->mask!=g_pathMask || q->longLegs!=g_longLegs || q->kind!=vehicleKind || q->vehicleWidth!=g_vehicleWidth || (q->mask && memcmp(q->vehicleAvoid,g_vehicleAvoid,sizeof g_vehicleAvoid)) ||
        q->ray!=ray || !same_coordinate(tx,q->target[0]) || !same_coordinate(ty,q->target[1]) ||
        !same_coordinate(tz,q->target[2]) || dx*dx+dz*dz>16.0f ||
        (!isnan(sy) && !isnan(q->source[1]) && fabsf(sy-q->source[1])>3.0f)))request_clear(owner);
     q->lastUsed=now_ms();
     if(!q->state){
         q->grid=g;q->serial=g->serial;q->ray=ray;q->mask=g_pathMask;q->longLegs=g_longLegs;q->state=1;
-        q->vehicleWidth=g_vehicleWidth;memcpy(q->vehicleAvoid,g_vehicleAvoid,sizeof g_vehicleAvoid);
+        q->kind=vehicleKind;q->vehicleWidth=g_vehicleWidth;memcpy(q->vehicleAvoid,g_vehicleAvoid,sizeof g_vehicleAvoid);
         q->source[0]=sx;q->source[1]=sy;q->source[2]=sz;q->target[0]=tx;q->target[1]=ty;q->target[2]=tz;
         q->maxPts=maxPts<NAV_MAX_OUT?maxPts:NAV_MAX_OUT;
     }

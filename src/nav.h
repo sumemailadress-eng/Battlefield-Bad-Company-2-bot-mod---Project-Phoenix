@@ -2,6 +2,9 @@
 // Each 2D cell holds up to NAV_LAYERS stacked surfaces (e.g. bridge deck, road under it, basement), so bots can
 // walk under overpasses and through ground floors.
 #pragma once
+typedef float (*NavPrediction)(float x,float y,float z,int kind);
+void nav_set_prediction(NavPrediction fn);
+void nav_predict_tracked(int tracked);
 
 typedef int (*NavRayFn)(const float *from, const float *to, float *hitPos, float *hitNormal);
 

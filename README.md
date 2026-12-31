@@ -6,7 +6,9 @@ and drives them through the same input path the game's own AI uses. Bots capture
 tanks, jeeps, quads and boats, fly helicopters, man stationary guns, revive, repair and resupply. They also learn each map
 as they play it.
 
-**Version 3.1.1. Conquest is currently the only fully supported main game mode.** More improvements are on the way.
+**Version 3.2.0. Conquest is currently the only fully supported main game mode.** More improvements are on the way.
+
+**Training snapshot** covers 61 map and mode combinations across 69 layouts. [Training details and installation](training/README.md).
 
 The classic launcher's Hardcore option applies a 60 HP ceiling to soldiers while Phoenix runs. Restart the server after changing it. Check the Hardcore line in runtime.log to confirm which setting Phoenix read from the server instance.
 
@@ -49,7 +51,7 @@ Infantry can sprint on clear forward runs over 12 metres. Enemy-spotted callouts
 
 Start a fresh server with Phoenix-Launcher.bat. Each bot name has a repeatable randomized rank from 1 through 50. Check the same name in Squads before and after a respawn. Set RandomRanks=0 in phoenix.ini to use rank 0.
 
-The launcher’s BOT CHAT button cycles through Off, Team, and Team + Banter. Restart the server to apply changes. Team is the default. Team callouts cover low health, low ammo, sustained enemy fire, an open vehicle seat and Rush objectives. A bot can thank a teammate when a deployed friendly ammo box increases its primary reserve or a medkit restores its health. A bot returning near its downed position before a scheduled respawn can thank its reviver. These acknowledgments are addressed to the team. Public banter sometimes calls out another named Phoenix bot after a likely kill.
+The launcherâ€™s BOT CHAT button cycles through Off, Team, and Team + Banter. Restart the server to apply changes. Team is the default. Team callouts cover low health, low ammo, sustained enemy fire, an open vehicle seat and Rush objectives. A bot can thank a teammate when a deployed friendly ammo box increases its primary reserve or a medkit restores its health. A bot returning near its downed position before a scheduled respawn can thank its reviver. These acknowledgments are addressed to the team. Public banter sometimes calls out another named Phoenix bot after a likely kill.
 
 ---
 
@@ -166,15 +168,11 @@ The launcher’s BOT CHAT button cycles through Off, Team, and Team + Banter. Re
 1. Download the latest release zip from the [Releases page](https://github.com/sumemailadress-eng/Battlefield-Bad-Company-2-bot-mod---Project-Phoenix/releases)
    (the `Project-Phoenix-BC2-...zip` under **Assets**) and extract it anywhere, for example next to your BF-Portable
    folder. That zip has `Phoenix-Classic-Launcher.exe`, `Phoenix-Launcher.bat`, `bin\PhoenixBC2.dll` and
-   `bin\PhoenixAttach.exe` ready to run. Since 1.8.3b the programs are in the repository too, so **Code â†’ Download ZIP**
+   `bin\PhoenixAttach.exe` ready to run. Since 1.8.3b the programs are in the repository too, so **Code Ã¢â€ â€™ Download ZIP**
    and the "Source code" archives also run as they are.
-   The release zip includes a `navcache` folder with the maps already surveyed and what the bots learned on them, so
-   the first round on those maps starts straight away. It is merged into your `PhoenixNavcache` when the bots attach.
-   **Updating from an older version?** Nothing to copy. Since 1.6.9 the maps already surveyed and everything the bots
-   learned are kept in one folder next to your server, `<server folder>\PhoenixNavcache` (for example
-   `D:\BF-Portable\Battlefield_bc2_Server\PhoenixNavcache`), and every install uses it. The first time a new install
-   attaches, the `navcache` folder of that install is merged in. To bring in an older install's `navcache`, copy
-   its files into `PhoenixNavcache`, or start the bots once from that install.
+   When bots attach, Phoenix fills missing files in the server's shared PhoenixNavcache. Existing learning and routes stay intact.
+   Use the [training installer](training/README.md) with -UpdateProfiles to back up and refresh older prediction and combat files.
+   Terrain grids are generated locally as needed.
 2. Open `phoenix.ini` and set the number of bots and the difficulty, or set them in the launcher.
 
 ## Play

@@ -1,26 +1,26 @@
-# Project Phoenix • BC2 training v3
+# Project Phoenix â€¢ BC2 training v3
 
-Background campaign checkpoint with 75 of 122 full rounds recorded in the uploaded sessions. 61 of 61 map and mode combinations have supplied fresh data. Remaining layouts retain earlier histories. See [round progress](pack/campaign.json), [layout coverage](pack/coverage.json) and [prior samples](pack/live-sessions.json).
+Background campaign checkpoint with 75 of 122 full rounds recorded in the uploaded sessions. 61 of 61 map and mode combinations have supplied fresh data. The pack includes 69 layout profiles, 51,784 learning records and 11,755 predictive cells. It also includes 62 infantry route files, 47 vehicle route files and 20 road memory files. See [round progress](pack/campaign.json), [layout coverage](pack/coverage.json) and [prior samples](pack/live-sessions.json).
 
 Live and incomplete entries contain partial observations. Full requires a terminal team score or native rotation after scoring. No time limit counts as a win. Scores are last observations, rounded up for fractional tickets. Events marked kills exclude self and generic deaths. Team assignment follows roster and slot observations. Mounted weapon counts use compound weapon tags and can include emplacements. gun pairs list sampled firing seconds and observed target deaths for main guns, calibrated MG, fallback MG, stationary and helicopter weapons. Target deaths are proximity estimates, not kill credits. Vehicle revision 1 adds ground driver samples, an early detour and tank target retention. All data is aggregated. No connection or player identities are included.
 
-When verifiedMcom is true, Arm and Defuse count game state confirmations after a bot interaction. Earlier sessions count accepted requests only. Starts include interrupted attempts. Revision 2 widens the connected driving network and changes destinations after repeated blockages. Combat trials compare matched infantry kills with firing windows by role and range. They do not measure bullet accuracy. See [combat data](pack/combat.json) for minimum samples and adjustments. Only the revised training runtime reads combat-prior.txt from its navcache folder.
+When verifiedMcom is true, Arm and Defuse count game state confirmations after a bot interaction. Earlier sessions count accepted requests only. Starts include interrupted attempts. Revision 2 widens the connected driving network and changes destinations after repeated blockages. Combat trials compare matched infantry kills with firing windows by role and range. They do not measure bullet accuracy. See [combat data](pack/combat.json) for minimum samples and adjustments. Phoenix 3.2.0 reads combat-prior.txt from its navcache folder.
 
 Use the installer below with -UpdateProfiles to back up and replace older predictive profiles. Existing local .learn files stay in place. The game runtime and local campaign controller are separate.
 
 ## Use the pack
 
-Phoenix 3.1.8 Training originally included v1. To add v3, stop the game server, extract the ZIP, open PowerShell in the extracted folder and supply your actual existing cache path.
+Stop the game server, extract the ZIP, open PowerShell in the training folder and supply your actual existing cache path.
 
 ~~~powershell
 .\Install-Training.ps1 -Cache 'D:\BF-Portable\Battlefield_bc2_Server\PhoenixNavcache'
 ~~~
 
-This fills missing files only. Existing .learn files stay intact. Add -UpdateProfiles to back up and replace changed .predict files. Restart the server to load new profiles. Check the Phoenix log for the map key and cell count after navigation becomes ready. Earlier builds that support .learn can use the histories. Predictive routing needs the 3.1.8 Training runtime. This download contains data and training tools only.
+This fills missing files only. Existing .learn files stay intact. Add -UpdateProfiles to back up and replace changed .predict files and combat-prior.txt without replacing routes or road memory. Restart the server to load new profiles. Check the Phoenix log for the map key and cell count after navigation becomes ready. Earlier builds that support .learn can use the histories. Use Phoenix 3.2.0 for predictive routing and combat adjustments.
 
 ## Rebuild after playing
 
-Use Python 3.10+ with the standard library. Run from this directory. Use a new output folder. The first example reproduces the pack from its sanitized histories. The second uses current local observations with the bundled histories as fallback for missing maps.
+Use Python 3.10+ with the standard library. Run from this directory. Use a new output folder. The first example rebuilds the predictive profiles from its sanitized histories. The second uses current local observations with the bundled histories as fallback for missing maps.
 
 ~~~powershell
 py -3 train.py --cache pack\navcache --workers 4 --output rebuild

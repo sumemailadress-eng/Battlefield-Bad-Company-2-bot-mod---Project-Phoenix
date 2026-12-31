@@ -49,6 +49,8 @@ static int file_path(const char *ext, char *out, unsigned size)
     snprintf(dot, size - (unsigned)(dot - out), "%s", ext);
     return 1;
 }
+#include "predict.inc"
+#include "rushguard.inc"
 static long long stamp_of(const char *ext)
 {
     char p[1200]; struct stat st;
@@ -177,6 +179,8 @@ void rn_vehicle_jam(const float *pos, float amount, double now)
     for (int i = 0; i < g_gn; i++) if (d2(g_gp[i], pos) < 12 && fabsf(g_gp[i][1] - pos[1]) < 6) { g_jam[i] = fminf(jam_now(i, now) + amount, 12.0f); g_jamAt[i] = now; n++; }
     static int jl; if (n && jl++ < 30) rt_log("routes: traffic jam at (%.0f, %.0f) - that road costs more for a while, drivers prefer another", pos[0], pos[2]);
 }
+static unsigned char legal[RN_GEDGE*2];
+static int routeTeam;
 static void build_graph(void)
 {
     g_gn = g_ge = 0; for (int i = 0; i < RN_HB; i++) g_hHead[i] = -1; for (int i = 0; i < RN_EH; i++) g_eHash[i] = -1;
@@ -240,6 +244,10 @@ static void build_graph(void)
     for (int i = 0; i < g_gn; i++) g_gStart[i + 1] += g_gStart[i];
     static int fill[RN_GMAX]; memcpy(fill, g_gStart, sizeof(int) * (size_t)g_gn);
     for (int e = 0; e < g_ge; e++) { g_gAdj[fill[g_ga[e]]] = g_gb[e]; g_gAdjW[fill[g_ga[e]]++] = g_gw[e]; g_gAdj[fill[g_gb[e]]] = g_ga[e]; g_gAdjW[fill[g_gb[e]]++] = g_gw[e]; }
+    if(restricted)for(int i=0;i<g_gn;i++)for(int e=g_gStart[i];e<g_gStart[i+1];e++){
+        int j=g_gAdj[e];legal[e]=0;
+        for(int t=1;t<=2;t++)if(rn_leg(t,g_gp[i],g_gp[j]))legal[e]|=1<<t;
+    }
     int forks = 0; for (int i = 0; i < g_gn; i++) if (g_gStart[i + 1] - g_gStart[i] >= 3) forks++;
     if (g_vn) rt_log("routes: vehicle road network - %d route(s) as %d point(s), %d fork(s) and junction(s), %d route end(s) joined to the road they meet, %d crossing link(s), %d short gap(s) to another road linked", g_vn, g_gn, forks, joined, crossed, gapLinks);
     memset(g_jam, 0, sizeof g_jam);
@@ -286,7 +294,7 @@ int rn_path_blocked(const float *pts, int n, int from)
    the drive there is off the roads); the way out is the node with the least (way so far + 2 x its distance to the flag)
    among those that bring the vehicle at least 30 m nearer */
 static float wrapf(float a) { while (a > 3.14159265f) a -= 6.2831853f; while (a < -3.14159265f) a += 6.2831853f; return a; }
-static int graph_route(const float *from, float heading, const float *goal, float *out, int max, float *joinDist)
+static int graph_route(int kind, const float *from, float heading, const float *goal, float *out, int max, float *joinDist)
 {
     if (g_gn < 2) return 0;
     g_blkNow = rt_now();
@@ -294,7 +302,7 @@ static int graph_route(const float *from, float heading, const float *goal, floa
     int hn = 0;
     #define HPUSH(v) do { if (hn < RN_GMAX * 4) { int c_ = hn++; heap[c_] = (v); while (c_ && dist[heap[(c_ - 1) / 2]] > dist[heap[c_]]) { int p_ = (c_ - 1) / 2, t_ = heap[p_]; heap[p_] = heap[c_]; heap[c_] = t_; c_ = p_; } } } while (0)
     for (int i = 0; i < g_gn; i++) { dist[i] = 1e30f; prev[i] = -1; src[i] = -1; done[i] = blocked_at(g_gp[i]) ? 1 : 0; }   /* (a closed stretch is never entered) */
-    for (int i = 0; i < g_gn; i++) { float d = d2(g_gp[i], from); if (!done[i] && d < 60 && fabsf(g_gp[i][1] - from[1]) < 10 && !(g_blkN && seg_blocked(from, g_gp[i]))) {
+    for (int i = 0; i < g_gn; i++) { float d = d2(g_gp[i], from); if (!done[i] && d < 60 && rn_leg(routeTeam,from,g_gp[i]) && fabsf(g_gp[i][1] - from[1]) < 10 && !(g_blkN && seg_blocked(from, g_gp[i]))) {
         float c = d * 2;
         /* 1.7.9: joining the roads behind the vehicle costs more - it turned round (backing up, in a crowded HQ) to reach a
            point behind it when the same road went on ahead of it */
@@ -313,7 +321,7 @@ static int graph_route(const float *from, float heading, const float *goal, floa
         float dg = d2(g_gp[u], goal);
         if (here - dg >= 30) { float F = dist[u] + dg * 2; if (F < bestF) { bestF = F; bestT = u; } }
         if (dist[u] > bestF) break;   /* (nothing cheaper is left) */
-        for (int a = g_gStart[u]; a < g_gStart[u + 1]; a++) { int v = g_gAdj[a]; float nd = dist[u] + g_gAdjW[a] + jam_now(v, g_blkNow) * 12.0f;
+        for (int a = g_gStart[u]; a < g_gStart[u + 1]; a++) { if(restricted&&!(legal[a]&(1<<routeTeam)))continue; int v = g_gAdj[a]; float nd = dist[u] + g_gAdjW[a] * (1 + segment_risk(g_gp[u],g_gp[v],g_gAdjW[a],kind)) + jam_now(v, g_blkNow) * 12.0f + avoidance(routeTeam,g_gp[v]);
             if (!done[v] && nd < dist[v]) { dist[v] = nd; prev[v] = u; src[v] = src[u]; HPUSH(v); } }
     }
     #undef HPUSH
@@ -415,8 +423,16 @@ void rn_tick(double now)
     if (g_cfg.scanMode && g_world.level) write_scan(now);
     const char *k = navg_key();
     if (!navg_ready() || !k || !k[0]) return;
+    int rush=g_world.mode==MODE_RUSH||g_world.mode==MODE_SQRUSH;
+    int st=rush?current_sector():0;
+    if(observedLevel!=g_world.levelSerial||restricted!=rush||sector!=st||strcmp(k,g_key)){
+        observedLevel=g_world.levelSerial;restricted=rush;sector=st;areaLayout=lookup_layout(g_world.levelName);
+        stageEpoch++;g_checkAt=0;g_vStamp=-1;
+        if(rush)rt_log("stage roads: %s stage %d epoch %u",g_world.levelName,sector,stageEpoch);
+    }
     if (strcmp(k, g_key)) {
         snprintf(g_key, sizeof g_key, "%s", k);
+        load_field();read_trouble();
         if (g_building) nav_cancel_path(RN_OWNER);
         g_fn = g_vn = 0; g_gn = g_ge = 0; g_blkN = 0; g_blkSerial++; g_fDirty = 0; g_building = 0; g_built = g_used = g_vUsed = 0; memset(g_pairFailed, 0, sizeof g_pairFailed);
         g_fStamp = g_vStamp = g_rStamp = -1; g_checkAt = 0; g_objAt = now + 5; g_imported = 0; g_objWritten = 0;
@@ -425,7 +441,7 @@ void rn_tick(double now)
         g_checkAt = now + 5;
         long long fs = stamp_of(".froutes"), vs = stamp_of(".vroutes"), rs = stamp_of(".routes");
         if (fs != g_fStamp && !g_fDirty) { g_fStamp = fs; load_froutes(); if (g_fn) rt_log("routes: %d foot route(s) loaded for %s", g_fn, g_key); }
-        if (vs != g_vStamp || rs != g_rStamp) { g_vStamp = vs; g_rStamp = rs; load_vroutes(); build_graph(); if (g_vn) rt_log("routes: %d vehicle route(s) loaded - drivers take the roads they make to their flag and keep to them", g_vn); }
+        if (vs != g_vStamp || rs != g_rStamp) { g_vStamp = vs; g_rStamp = rs; load_vroutes(); stage_filter(); build_graph(); if (g_vn) rt_log("routes: %d vehicle route(s) loaded - drivers take the roads they make to their flag and keep to them", g_vn); }
     }
     /* (1.7.1: Squad Deathmatch has no flags - its spawns are written once the level has settled; the scanner every 5 s) */
     if (now >= g_objAt && (g_world.cpCount || g_world.mcomAllN || now - g_world.levelSince > 45)) { g_objAt = now + (g_cfg.scanMode ? 5 : 30); write_objectives(); g_objWritten = 1; }
@@ -490,6 +506,12 @@ static int pick(RNRoute *set, int count, const float *from, const float *goal, f
             else { for (int q = k; q > 0; q--) rem += d2(r->pts[q - 1], r->pts[q]); if (k == 0) continue; }
             if (vehicle && rem < 20) continue;
             float score = kd * 2 + rem + endGap * (vehicle ? 1.0f : 0.5f) + r->fails * 30;
+            if (fieldReady) {
+                for (int q=dir ? 1 : k+1; q <= (dir ? k : r->n-1); ++q) {
+                    float len=d2(r->pts[q-1],r->pts[q]);
+                    score+=len*segment_risk(r->pts[q-1],r->pts[q],len,vehicle);
+                }
+            }
             if (score < bestScore) { bestScore = score; best = i; bestDir = dir; bestK = k; bestJoin = kd; }
         }
     }
@@ -507,10 +529,11 @@ int rn_pick_foot(const float *from, const float *goal, const float rejected[][3]
     return pick(g_f, g_fn, from, goal, 12, 45, 0, rejected, rejectCount, out, max, joinDist, id);
 }
 void rn_foot_joined(void) { g_used++; }
-int rn_pick_vehicle(const float *from, float heading, const float *goal, float *out, int max, float *joinDist, int *id)
+int rn_pick_vehicle(int team,int tracked, const float *from, float heading, const float *goal, float *out, int max, float *joinDist, int *id)
 {
+    routeTeam=team;if(restricted&&(team<1||team>2||!sector))return 0;
     if (!g_cfg.routes || !g_vn) return 0;
-    int n = graph_route(from, heading, goal, out, max, joinDist);   /* 1.7.3: along the road network, turning at its forks */
+    int n = graph_route(tracked ? 2 : 1, from, heading, goal, out, max, joinDist);   /* 1.7.3: along the road network, turning at its forks */
     if (n >= 2) {
         /* 1.7.9: route points the vehicle is already past (it stands beyond them along the road's first leg) are dropped,
            so it drives on along the road instead of turning back for them */
@@ -537,9 +560,11 @@ int rn_pick_vehicle(const float *from, float heading, const float *goal, float *
             if (fabsf(wrapf(h2 - h1)) > 2.6f && d2(p0, p2) < 15.0f) { memmove(&out[k * 3], &out[(k + 1) * 3], (size_t)(n - k - 1) * 12); n--; if (k > 1) k--; }
             else k++;
         }
+        n=rn_prefix(team,from,out,n);if(n<2)return 0;
         if (id) *id = -1; g_vUsed++; return n; }
+    if(restricted)return 0;
     if (g_gn >= 2 && blocks_active()) return 0;   /* 1.7.7: the network has no open way (a road closed): the grid planner goes round instead */
-    n = pick(g_v, g_vn, from, goal, 0, 60, 1, NULL, 0, out, max, joinDist, id);
+    n = pick(g_v, g_vn, from, goal, 0, 60, tracked ? 2 : 1, NULL, 0, out, max, joinDist, id);
     if (n) g_vUsed++;
     return n;
 }
@@ -554,7 +579,49 @@ void rn_foot_failed(int id)
 }
 #ifdef PHX_HARNESS
 /* harness: load a key's vehicle routes directly (rntest) */
-int rn_test_load(const char *key) { snprintf(g_key, sizeof g_key, "%s", key); load_vroutes(); build_graph(); return g_vn; }
+int rn_test_load(const char *key) { snprintf(g_key, sizeof g_key, "%s", key); load_vroutes(); stage_filter(); build_graph(); return g_vn; }
 int rn_test_nodes(float (**pts)[3]) { *pts = g_gp; return g_gn; }
 #endif
 void rn_status(void) { if (g_key[0]) rt_log("routes: %d foot route(s) (%u made this round, %u joined), %d vehicle route(s) (%u driven)", g_fn, g_built, g_used, g_vn, g_vUsed); }
+#ifdef PHX_HARNESS
+int prediction_test(void)
+{
+    const float a[]={0,1,1}, b[]={48,1,1};
+    RNRoute test[2]={0}; int id=-1; float out[12];
+    for(int i=0;i<2;i++){
+        test[i].n=3;
+        memcpy(test[i].pts[0],a,12); memcpy(test[i].pts[2],b,12);
+        test[i].pts[1][0]=24; test[i].pts[1][1]=1; test[i].pts[1][2]=i?11:1;
+    }
+    #define CHOOSE(k) pick(test,2,a,b,12,45,k,NULL,0,out,4,NULL,&id)
+    if(CHOOSE(2)!=3 || id!=0) return 1;
+    FILE *f=tmpfile();
+    if(!f) return 2;
+    fputs("PHX1 test 2\n2 0 0 0.0 0.15 0.9\n3 0 0 0.0 0.15 0.9\n",f); rewind(f);
+    if(read_field(f,"test")!=2 || predicted(20,6,1,2)!=0) return 3;
+    if(CHOOSE(2)!=3 || id!=1) return 4;
+    if(CHOOSE(1)!=3 || id!=0 || CHOOSE(0)!=3 || id!=0) return 5;
+    rewind(f);
+    if(read_field(f,"other") || CHOOSE(2)!=3 || id!=0) return 6;
+    fclose(f);
+    f=tmpfile(); if(!f) return 7;
+    fputs("PHX1 test 2\n0 0 0 0 1 1\n",f); rewind(f);
+    if(read_field(f,"test") || predicted(1,1,1,2)) return 8;
+    fclose(f);
+    FILE *index=fopen("training/pack/keys.txt","r");
+    if(!index) return 9;
+    char key[48],path[200]; int total=0, maps=0;
+    while(fscanf(index,"%47s",key)==1){
+        snprintf(path,sizeof path,"training/pack/navcache/%s.predict",key);
+        f=fopen(path,"r");
+        if(!read_field(f,key)) return 10;
+        total+=fieldReady; maps++; fclose(f);
+    }
+    fclose(index);
+    printf("C loader read %d maps, %d cells\n",maps,total);
+    if(!maps) return 11;
+    puts("PASS: detour, class choice, bridge, wrong key and truncated profile");
+    return 0;
+    #undef CHOOSE
+}
+#endif

@@ -1,3 +1,26 @@
+## 3.2.0
+
+**Conquest is currently the only fully supported main game mode.** Rush and other modes remain in development. More improvements are coming.
+
+### Training snapshot
+
+All 61 map and mode combinations contributed data, including Vietnam. This snapshot includes 75 completed rounds toward the 122-round campaign. Some layouts have partial observations.
+
+- 69 layout profiles with 51,784 learning records and 11,755 predictive routing cells
+- 62 infantry route files, 47 vehicle route files and 20 road memory files
+- Combat adjustments, campaign results, coverage reports and tools to rebuild predictive profiles
+
+### Bot changes
+
+Drivers use recorded trouble spots when planning routes. Light vehicles can back out of jams or abandon a blocked vehicle. Tanks reposition after prolonged stops, and engineers give enemy armor higher priority. Rush defenders spread out around objectives and react to armed M-COMs. Vehicles can still get stuck and Rush stages can stall.
+
+### Downloads
+
+- **Project-Phoenix-BC2-3.2.0.zip** includes the mod and all training data. Extract into a fresh folder and open Phoenix-Launcher.bat.
+- **Phoenix-BC2-Training-3.2.0.zip** includes the same training data and tools for an existing installation.
+
+Stop the server before upgrading. Phoenix adds missing files automatically on attachment. To refresh older profiles, follow training/README.md and use Install-Training.ps1 with -UpdateProfiles. This backs up changed prediction and combat files and preserves local learning and routes.
+
 ## 3.1.1
 
 Conquest is currently the only fully supported main game mode. More improvements are on the way.
@@ -46,7 +69,7 @@ Conquest is currently the only fully supported main game mode. More improvements
 - US and RU bots have faction-specific names and current class tags. Optional bot chat adds squad callouts and acknowledgments.
 - The 3D route editor displays BC2 minimaps over the terrain so you can follow roads and landmarks when drawing routes.
 
-# Project Phoenix BC2 — changelog (newest first)
+# Project Phoenix BC2 â€” changelog (newest first)
 
 Phoenix adds AI soldiers to your BF-Portable BC2 dedicated server without changing any game files.
 It loads into the running server, creates native AI players and drives them through the same input
@@ -242,7 +265,7 @@ From the 1.8.2 Port Valdez log and the Rush simulator.
 - **The 2.1 release had no launchers.** The programs were left out of the repository, so the release's "Source code"
   zips had neither the classic launcher nor the bot DLL.
   - `bin\PhoenixBC2.dll`, `bin\PhoenixAttach.exe` and the classic launcher are now kept in the repository. Every
-    download - the release zip, **Code → Download ZIP** or the "Source code" archives - has them ready to run.
+    download - the release zip, **Code â†’ Download ZIP** or the "Source code" archives - has them ready to run.
 - **Clear names:**
   - **Phoenix-Classic-Launcher.exe** is the classic launcher (was `PhoenixLauncher.exe`). It keeps using the same
     `launcher.ini`, so your paths and settings carry over. **Use this one to play** - the new launcher still has issues.
@@ -1239,7 +1262,7 @@ New phoenix.ini settings: `GroupSize`, `GuardEvery`, `Vehicles`, `FrozenRespawn`
   paths and line of sight no longer go through houses. The navigation cache is rebuilt once.
 - **No more "AI already spawned from the spawnPoint" assert.** A spawn point remembers the last AI soldier
   it produced; Phoenix releases that claim before reusing it and spreads bots over spawn points.
-- **Names**: Bob, Jack, Melanie, Joe, Ana, Mike, Sarah, …
+- **Names**: Bob, Jack, Melanie, Joe, Ana, Mike, Sarah, â€¦
 - Status lines now show a few bots' position, distance walked, goal flag and movement input.
 
 ## What the bots do
@@ -1268,8 +1291,8 @@ flag owners and navigation progress.
 
 ## Files
 
-- `bin\PhoenixBC2.dll` — the bot runtime (loaded into the server)
-- `bin\PhoenixAttach.exe` — loads/stops it
-- `phoenix.ini` — settings
-- `navcache\` — saved navigation grids (created on first use)
-- `source\` — full source and the offline test harness
+- `bin\PhoenixBC2.dll` â€” the bot runtime (loaded into the server)
+- `bin\PhoenixAttach.exe` â€” loads/stops it
+- `phoenix.ini` â€” settings
+- `navcache\` â€” saved navigation grids (created on first use)
+- `source\` â€” full source and the offline test harness

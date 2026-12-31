@@ -263,7 +263,7 @@ static void dlab_build(void)
         while (qh < qt) {
             int cur = queue[qh++];
             for (int d = 0; d < 8; d++) {
-                int nb = nav_step_node(g_grid, cur, d);
+                int nb = nav_drive_step(g_grid, cur, d);
                 if (nb < 0 || !g_driveMask[nb] || g_dlab[nb] >= 0 || nav_link_bad(g_grid, cur, nb, d)) continue;
                 g_dlab[nb] = lab; queue[qt++] = nb;
             }
@@ -392,7 +392,7 @@ void navg_roads_set(RoadLine *lines, int n, const float (*pts)[3])
 }
 
 /* vehicles: plan on the drivable mask (open ground, roads preferred, away from walls) */
-int navg_path_vehicle(int owner, const float *from, const float *to, float *out, int maxPts, int *deferred)
+int navg_path_vehicle(int tracked, int owner, const float *from, const float *to, float *out, int maxPts, int *deferred)
 {
     if (deferred) *deferred = 0;
     if (!navg_ready()) return 0;
@@ -416,12 +416,12 @@ int navg_path_vehicle(int owner, const float *from, const float *to, float *out,
         if (si >= 0) { memcpy(snap[si].from, from, 12); memcpy(snap[si].to, to, 12); memcpy(snap[si].a, a, 12); memcpy(snap[si].b, b, 12); snap[si].gap = g_vehGap; snap[si].valid = 1; snap[si].g = g_grid; }
     }
     nav_set_path_owner(owner + 64);
-    nav_set_path_mask(g_driveMask); nav_set_vehicle_width(1.8f);
+    nav_predict_tracked(tracked); nav_set_path_mask(g_driveMask); nav_set_vehicle_width(1.8f);
     int n = nav_find_path(g_grid, nav_ray, a[0], a[1], a[2], b[0], b[1], b[2], out, maxPts);
     if (n > 0) g_vehPartial = nav_last_partial();
     if (!n && nav_last_deferred() && deferred) *deferred = 1;
     else if (si >= 0) snap[si].valid = 0;   /* answered: the next request snaps on the map as it is then */
-    nav_set_path_mask(NULL); nav_set_vehicle_width(1.5f);
+    nav_predict_tracked(0); nav_set_path_mask(NULL); nav_set_vehicle_width(1.5f);
     nav_set_path_owner(-1);
     return n;
 }

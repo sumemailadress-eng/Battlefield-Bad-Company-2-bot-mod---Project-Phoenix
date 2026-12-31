@@ -29,6 +29,10 @@ void nav_set_probe_range(float top, float bottom) { if (top > bottom + 10) { g_p
 #define L                NAV_LAYERS
 
 static const int kDir[8][2] = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
+static NavPrediction predictCost;
+static int vehicleKind=1;
+void nav_set_prediction(NavPrediction fn) { predictCost=fn; }
+void nav_predict_tracked(int tracked) { vehicleKind=tracked ? 2 : 1; }
 static const unsigned char *g_pathMask;   // vehicles: only these nodes (NULL = soldiers)
 /* 1.6.6: links a wheel cannot cross (the vehicle scan: per node bit0 = its +x link, bit1 = its +z link). 1.6.5 only
    made the nodes beside a bad link dear or took them off, so a route could still cross a divider between two dear nodes */
@@ -545,7 +549,9 @@ static int fence_step(const NavGrid *g, int node, int d)
     return nl < 0 ? -1 : nc * L + nl;
 }
 // 1.6.5: the neighbour a vehicle would drive to: along a walking link, or across a knifeable fence
-int nav_drive_step(const NavGrid *g, int node, int d) { int r = step_node(g, node, d); return r >= 0 ? r : fence_step(g, node, d); }
+int nav_drive_step(const NavGrid *g, int node, int d) { int r = step_node(g,node,d);
+    if(r<0 && !(d&1) && g->fences && (g->fences[node]&(1<<d)))r=fence_step(g,node,d);
+    return r>=0 && fabsf(g->height[r]-g->height[node])<=(d&1?1.49f:1.05f)?r:-1; }
 
 
 // Connected walkable node near (x, y, z): nearest cell within a few cells, layer closest to y (NAN = lowest).
@@ -595,7 +601,12 @@ int nav_link_bad(const NavGrid *g, int a, int b, int d)
 }
 
 // True if walking straight from node a to cell of node b stays on connected nodes (for string pulling).
-static int straight_walkable(const NavGrid *g, int a, int b)
+static float node_risk(const NavGrid *g,int i)
+{
+    int cell=i/L;
+    return predictCost(g->x0+(cell%g->w)*g->cell,g->height[i],g->z0+(cell/g->w)*g->cell,g_pathMask ? vehicleKind : 0);
+}
+static int straight_walkable(const NavGrid *g, int a, int b, int smoothing)
 {
     int bc = b / L;
     int x = (a / L) % g->w, z = (a / L) / g->w, x1 = bc % g->w, z1 = bc / g->w, node = a;
@@ -617,6 +628,8 @@ static int straight_walkable(const NavGrid *g, int a, int b)
         node = step_node(g, node, d);
         if (node < 0 || (g_pathMask && !g_pathMask[node])) return 0;
         if (g_pathMask && nav_link_bad(g, prevNode, node, d)) return 0;   // 1.6.6: no short cut over a kerb or divider
+        if (smoothing && predictCost && node!=b && node_risk(g,node)>.22f &&
+            node_risk(g,node)>node_risk(g,a)+.05f && node_risk(g,node)>node_risk(g,b)+.05f) return 0;
         if (g_pathMask && g_pathMask[node] == 5 && node != b) return 0;   // no short cut past a tree trunk
         if (keepHuman && g_pathMask[node] != 6 && node != b) return 0;
         if (keepRoad && g_pathMask[node] != 1 && g_pathMask[node] != 6 && g_pathMask[node] != 7 && node != b) return 0;
@@ -695,7 +708,7 @@ int nav_direct_route(const NavGrid *g,NavRayFn ray,const float *from,const float
     if(!g || !from || !to || !isfinite(from[0]) || !isfinite(from[1]) || !isfinite(from[2]) ||
        !isfinite(to[0]) || !isfinite(to[1]) || !isfinite(to[2]))return 0;
     int a=nearest_node(g,from[0],from[1],from[2]),b=nearest_node(g,to[0],to[1],to[2]);
-    return a>=0 && b>=0 && straight_walkable(g,a,b) && (!ray || nav_segment_clear(ray,from,to));
+    return a>=0 && b>=0 && straight_walkable(g,a,b,0) && (!ray || nav_segment_clear(ray,from,to));
 }
 
 // Links blocked where a bot got stuck come back after NAV_BLOCK_MS: a block is a guess, and on Seine one on the only
@@ -976,7 +989,7 @@ unsigned char *nav_drive_mask(const NavGrid *g, int *count)
         // straight edge and the two diagonals beside it)
         unsigned fe = g->fences ? (g->fences[node] & 0x55u) : 0u, open = g->edges[node] | fe;
         for (int d = 1; d < 8; d += 2) if (fe & ((1u << (d - 1)) | (1u << ((d + 1) & 7)))) open |= 1u << d;
-        if (!(g->flags[node] & NAV_WALKABLE) || (g->flags[node] & NAV_WATER) || (open & 0xff) != 0xff) continue;
+        if (!(g->flags[node] & NAV_WALKABLE) || (g->flags[node] & NAV_WATER) || !open) continue;
         // under cover (a floor / roof less than 6 m above - layers run top-down): a building, not a road
         int l = node % L, covered = 0;
         for (int k = 0; k < l && !covered; k++) {
@@ -984,25 +997,30 @@ unsigned char *nav_drive_mask(const NavGrid *g, int *count)
             if ((g->flags[up] & NAV_WALKABLE) && g->height[up] - g->height[node] < 6.0f) covered = 1;
         }
         if (covered) continue;
-        int good = 1, nbs[8];
+        int good = 1, nbs[8], tight=0, side=0;
         for (int d = 0; d < 8 && good; d++) {
-            int nb = (g->edges[node] & (1u << d)) ? step_node(g, node, d) : fence_step(g, node, d);   // (V8: across a fence)
+            int nb = (g->edges[node] & (1u << d)) ? step_node(g, node, d) : (open&(1<<d))?fence_step(g, node, d):-1;   // (V8: across a fence)
             nbs[d] = nb;
-            if (nb < 0 || (g->flags[nb] & NAV_WATER) || fabsf(g->height[nb] - g->height[node]) > 0.7f * (d & 1 ? 1.41f : 1.0f)) good = 0;
+            if(nb<0 || (g->flags[nb]&NAV_WATER) || fabsf(g->height[nb]-g->height[node])>1.05f*(d&1?1.41f:1.f)){
+                if(d&1){ tight++; nbs[d]=-1; } else {side++; nbs[d]=-1;}
+            }
         }
         if (!good) continue;
         // bumpiness: how far the node sits off the straight line through its opposite neighbours (a road - flat or
         // up a hill - is ~0; rough ground is not)
         float rough = 0, h = g->height[node];
         for (int d = 0; d < 4; d++) {
+            if(nbs[d]<0||nbs[d+4]<0)continue;
             float r = fabsf(2.0f * h - g->height[nbs[d]] - g->height[nbs[d + 4]]);
             if (r > rough) rough = r;
         }
         float slope = 0;   // steepest rise to a straight neighbour (m per cell)
-        for (int d = 0; d < 8; d += 2) { float s = fabsf(g->height[nbs[d]] - h); if (s > slope) slope = s; }
+        for (int d = 0; d < 8; d += 2) { if(nbs[d]<0)continue; float s = fabsf(g->height[nbs[d]] - h); if (s > slope) slope = s; }
         int cls = rough < 0.08f ? 1 : rough < 0.2f ? 2 : rough < 0.4f ? 3 : 4;   // cost classes: x0.5, x1, x1.6, x2.5
         if (slope > 0.25f && cls < 4) cls++;   // climbing (over 12%): roads mostly run flat - a smooth hillside is not a road
         if (slope > 0.45f && cls < 4) cls++;
+        if(side && (side>1 || tight>1))continue; if(side) tight++; if(slope>.7f && rough>.55f)continue;
+        if(tight || slope>.7f)cls=5;
         m[node] = (unsigned char)cls;
         ok++;
     }
@@ -1603,7 +1621,7 @@ int nav_find_path_sync(const NavGrid *g, NavRayFn ray, float sx, float sy, float
         stamp[cur] = curStamp + 1;
         if (++closedCount > maxExpanded) break;   // unreachable goals would otherwise search the whole grid
         for (int d = 0; d < 8; d++) {
-            int nb = step_node(g, cur, d);
+            int nb = g_pathMask?nav_drive_step(g,cur,d):step_node(g,cur,d);
             if (nb < 0 || (g_pathMask && !g_pathMask[nb])) continue;
             if (g_pathMask && nav_link_bad(g, cur, nb, d)) continue;
             if(g_pathMask && g_vehicleAvoid[3]>0){float p[3];node_pos(g,nb,p);if(vehicle_avoids_point(p[0],p[1],p[2]))continue;}
@@ -1618,6 +1636,7 @@ int nav_find_path_sync(const NavGrid *g, NavRayFn ray, float sx, float sy, float
             if (!g_pathMask && g_treeDist && g_treeDist[nb] <= TREE_NEAR_DM) mul *= 6.0f;   // round a tree, not into it
             if (!g_pathMask) mul *= DANGER_MUL(g_danger, nb);
             if (!g_pathMask && g->edges[nb] != 0xff && !(g->flags[nb] & NAV_WATER)) mul *= 1.5f;   // beside a wall / edge: a cell off it where there is room
+            if (predictCost) mul *= 1 + node_risk(g,nb);
             float cost = gs[cur] + step * mul + (climb > 0 ? climb * 2.0f : 0);
             if (CLOSED(nb)) continue;
             if (!SEEN(nb) || cost < gs[nb]) {
@@ -1715,7 +1734,7 @@ int nav_find_path_sync(const NavGrid *g, NavRayFn ray, float sx, float sy, float
             if (link < 0)
                 for (int j = limit; j > next; j--) {
                     if (j - anchor > (g_pathMask && !g_longLegs ? 32 : g_longLegs ? 250 : 64)) continue;
-                    if (anchor >= 0 && !straight_walkable(g, nodes[anchor], nodes[j])) continue;
+                    if ((anchor >= 0 || predictCost) && !straight_walkable(g, anchor>=0 ? nodes[anchor] : start, nodes[j],1)) continue;
                     float to[3];
                     node_pos(g, nodes[j], to);
                     if (ray && !nav_segment_clear(ray, from, to)) continue;

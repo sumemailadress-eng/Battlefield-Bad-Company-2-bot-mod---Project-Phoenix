@@ -28,10 +28,16 @@ extern int sim_kills[3], sim_deaths[3], sim_captures[3];
 
 int main(int argc, char **argv)
 {
+    if (getenv("PREDICTTEST")) { extern int prediction_test(void); return prediction_test(); }
+    if (getenv("CREWTEST")) { extern int crew_regression(void); return crew_regression(); }
+    if (getenv("PLAYLISTTEST")) { extern int playlist_capacity_test(void); return playlist_capacity_test(); }
     if (getenv("ISSUETEST")) { extern int issue_regression(void); mock_init(); return issue_regression(); }
     if (getenv("CONQUESTTEST")) { extern int conquest_rotation_test(void); return conquest_rotation_test(); }
     if (getenv("CONVOYTEST")) { extern int vehicle_spacing_weapons_test(void); return vehicle_spacing_weapons_test(); }
     if (getenv("CORNERTEST")) { extern int mockCornerFixture, foot_corner_regression(void); mockCornerFixture=1; return foot_corner_regression(); }
+    if (getenv("TACTICSTEST")) { extern int tactics_regression(void); return tactics_regression(); }
+    if (getenv("COVERTEST")) { extern int cover_regression(void); return cover_regression(); }
+    if (getenv("SIGHTTEST")) { extern int perception_regression(void); return perception_regression(); }
     if (getenv("AIMTEST")) { extern int vehicle_aim_regression(void); return vehicle_aim_regression(); }
     if (getenv("RNTEST")) {   /* 1.8.4: build the vehicle road network of each map key in RNTEST (comma list) and stop */
         int rn_test_load(const char *key); char keys[512]; snprintf(keys, sizeof keys, "%s", getenv("RNTEST"));

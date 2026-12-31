@@ -164,7 +164,7 @@ static void collect_all_mcoms(const ObjRaw *raw, int nr)
     for (int k = 0; k < ns; k++) s[k].d = rn ? dist2d_w(s[k].pos, ref) : (float)k;
     for (int a = 1; a < ns; a++) for (int b = a; b > 0 && s[b].d < s[b - 1].d; b--) { __typeof__(s[0]) t = s[b]; s[b] = s[b - 1]; s[b - 1] = t; }
     int per = g_world.mode == MODE_SQRUSH ? 1 : 2;
-    for (int k = 0; k < ns; k++) { memcpy(g_world.mcomAll[k].pos, s[k].pos, 12); g_world.mcomAll[k].stage = k / per + 1; g_world.mcomAll[k].sub = k % per; }
+    for (int k = 0; k < ns; k++) { memcpy(g_world.mcomAll[k].pos, s[k].pos, 12); int sub=k%per,stage=rn_sector_at(s[k].pos,&sub); g_world.mcomAll[k].stage=stage?stage:k/per+1;g_world.mcomAll[k].sub=sub; }
     g_world.mcomAllN = ns; g_world.mcomDefender = 3 - att;
     rt_log("objectives: %d M-COM(s) in all, %d stage(s) - team %d attacks (for the 3D map)", ns, (ns + per - 1) / per, att);
 }
@@ -232,6 +232,7 @@ static void objectives_collect(const uint32_t *list, int n)
         /* new ones are ranked after every one seen before, nearest first; stage = rank / M-COMs per stage */
         for (int j = first; j < nSeen; j++) { int r = first; for (int q = first; q < nSeen; q++) if (q != j && (seen[q].d < seen[j].d || (seen[q].d == seen[j].d && q < j))) r++; seen[j].rank = r; }
         int perStage = g_world.mode == MODE_SQRUSH ? 1 : 2, pick[32], np = 0, cur = 1 << 20;
+        for(int j=0;j<nSeen;j++){int sub=0,stage=rn_sector_at(seen[j].pos,&sub);if(stage)seen[j].rank=(stage-1)*perStage+(perStage==1?0:sub);}
         for (int j = 0; j < nSeen; j++) if (!seen[j].gone && seen[j].rank / perStage < cur) cur = seen[j].rank / perStage;
         for (int j = 0; j < nSeen; j++) if (!seen[j].gone && seen[j].rank / perStage == cur) pick[np++] = j;
         if (kept > np && np) {
@@ -256,8 +257,15 @@ static void objectives_collect(const uint32_t *list, int n)
 }
 static int refresh_obj(CapturePoint *c)
 {
-    int alive = 0, armed = 0;
-    for (int j = 0; j < c->objN; j++) { ObjRaw o; if (read_obj(c->objEnt[j], &o) && o.active) { alive = 1; if (c->objEnt[j] == c->disarmEnt) armed = 1; } }
+    int alive = 0, armed = 0, canArm=0;
+    for (int j = 0; j < c->objN; j++) { ObjRaw o; if (read_obj(c->objEnt[j], &o) && o.active) { alive = 1; if (c->objEnt[j] == c->disarmEnt) armed = 1; if(c->objEnt[j]==c->armEnt)canArm=1; } }
+    if(c->pendingUse){
+        int ok=c->pendingUse==1 ? armed && !canArm : canArm && !armed;
+        if(ok || rt_now()>c->pendingUntil){
+            rt_log("mcom result: %s %s %s",c->name,c->pendingUse==1?"arm":"defuse",ok?"confirmed":"unconfirmed");
+            c->pendingUse=0; c->pendingUntil=0;
+        }
+    }
     if (armed != c->armed) { rt_log("objectives: %s %s", c->name, armed ? "is ARMED - defenders go to defuse it" : "is no longer armed"); c->armed = armed; if (armed) c->armedAt = rt_now(); }
     return alive;
 }

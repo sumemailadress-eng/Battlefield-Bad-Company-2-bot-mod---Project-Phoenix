@@ -4,7 +4,7 @@
 #include "engine.h"
 #include "bc2_observe.h"
 
-#define PHX_VERSION "3.1.1"
+#define PHX_VERSION "3.2.0"
 #define MAX_BOTS 48
 #define MAX_CPS 16
 #define MAX_SPAWNS 64
@@ -67,7 +67,7 @@ typedef struct CapturePoint {
     float progress;
     char name[32];
     /* 1.5 Rush / Squad Rush: an M-COM (ServerInteractionEntity) stands in for a flag - owner = the defending team */
-    int isObj; uint32_t objEnt[4]; int objTeam[4], objType[4], objN; uint32_t armEnt, disarmEnt; int armed; float holdTime, armHold, disarmHold; double armedAt, enemyNearAt;
+    int pendingUse; double pendingUntil; int isObj; uint32_t objEnt[4]; int objTeam[4], objType[4], objN; uint32_t armEnt, disarmEnt; int armed; float holdTime, armHold, disarmHold; double armedAt, enemyNearAt;
 } CapturePoint;
 
 typedef struct SpawnPoint {
@@ -193,7 +193,7 @@ int  tur_mark_noisy(uint32_t veh, const VehicleInfo *vi, float thresh, int pitch
 int  tur_moved(uint32_t veh, const VehicleInfo *vi, int pitch, float *amount);
 float tur_change(uint32_t veh, const VehicleInfo *vi, int i, int pitch);
 void tur_done(void);
-int  navg_path_vehicle(int owner, const float *from, const float *to, float *out, int maxPts, int *deferred);
+int  navg_path_vehicle(int tracked, int owner, const float *from, const float *to, float *out, int maxPts, int *deferred);
 float navg_vehicle_gap(void);       /* 1.6.6: last vehicle route: metres from its end to the flag (off-road flag) */
 int  navg_vehicle_partial(void);    /* 1.6.6: last vehicle route is a partial one (search ran out) */
 int  navg_drive_line_ok(const float *a, const float *b);   /* 1.6.6: the straight line stays on the drive map */
@@ -203,10 +203,16 @@ void rt_nav_cache_path(const char *key, char *out, unsigned size);   /* module /
 const char *navg_key(void);
 /* routenet.c (1.7.0) */
 #define RN_PTS 256
+int rn_sector_at(const float *,int *);
+int rn_restricted(void);
+unsigned rn_epoch(void);
+int rn_leg(int,const float *,const float *);
+int rn_prefix(int,const float *,const float *,int);
+void rn_stall(int,const float *);
 void rn_tick(double now);
 int  rn_pick_foot(const float *from, const float *goal, const float rejected[][3], int rejectCount, float *out, int max, float *joinDist, int *id);
 void rn_foot_joined(void);
-int  rn_pick_vehicle(const float *from, float heading, const float *goal, float *out, int max, float *joinDist, int *id);   /* heading: the vehicle's (NAN: none) */
+int  rn_pick_vehicle(int team,int tracked, const float *from, float heading, const float *goal, float *out, int max, float *joinDist, int *id);   /* heading: the vehicle's (NAN: none) */
 void rn_vehicle_jam(const float *pos, float amount, double now);   /* 1.7.9: a road that keeps jamming costs more for a while */
 void rn_foot_failed(int id);
 /* 1.7.7: a road found blocked (a barrier across it, a vehicle stuck there): its stretch of the road network is closed for

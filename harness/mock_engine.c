@@ -275,7 +275,7 @@ float sim_ground_km, sim_road_km;
 /* 1.6.9: distance to the ROADS scenario's road lines (the road object along z=-4 from x=320 to 0, the decal from (-330,10) to (-50,80)) */
 static float seg_dist(float px, float pz, float ax, float az, float bx, float bz) { float vx = bx - ax, vz = bz - az, L2 = vx * vx + vz * vz, t = L2 > 0 ? ((px - ax) * vx + (pz - az) * vz) / L2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; return hypotf(px - ax - vx * t, pz - az - vz * t); }
 static float mock_road_dist(float x, float z) { if (!getenv("ROADS")) return 1e9f; float d = seg_dist(x, z, 320, -4, 0, -4); for (int i = 0; i < 7; i++) d = fminf(d, seg_dist(x, z, -330 + i * 40.0f, 10 + i * 10.0f, -330 + (i + 1) * 40.0f, 10 + (i + 1) * 10.0f)); return d; }
-static int sim_coax_frames;
+static int sim_coax_frames,sim_main_frames,sim_roof_frames;
 int sim_rocket_soldier, sim_vf[3], sim_vh[3], sim_veh_fire, sim_veh_hits, sim_veh_kills, sim_rockets, sim_rocket_hits;
 int eng_enter_vehicle(uint32_t p, uint32_t v, int seat)
 {
@@ -441,6 +441,10 @@ static void vehicles_step(float dt)
             float o[3] = {m[12], m[13] + 2.4f, m[14]};
             int coax = getenv("TANKS") && i < 2 && in_of(v,0,BC2_EiaAltFire)>0.5f;
             if (coax) sim_coax_frames++;
+            if (getenv("TANKS") && i<2) {
+                sim_main_frames+=in_of(v,0,BC2_EiaFire)>0.5f;
+                sim_roof_frames+=in_of(v,1,BC2_EiaFire)>0.5f;
+            }
             if (!v->heli && (coax || in_of(v, 0, BC2_EiaFire) > 0.5f)) { float hw = hh + v->tYaw, dir[3] = {sinf(hw) * cosf(v->tPitch), sinf(v->tPitch), cosf(hw) * cosf(v->tPitch)}; vehicle_gun(v, 0, o, dir, dt); }
             if (v->heli && in_of(v, 0, BC2_EiaFire) > 0.5f) { float dir[3] = {m[8], m[9], m[10]}; vehicle_gun(v, 0, o, dir, dt); }
             if (in_of(v, 1, BC2_EiaFire) > 0.5f) { float gm[16]; memcpy(gm, A + (v->gunObj - FA0), 64); float dir[3] = {gm[8], gm[9], gm[10]}; vehicle_gun(v, 1, o, dir, dt); }
@@ -905,6 +909,7 @@ void mock_report(void)
     for (int c = 0; c < cpN; c++) printf(" %d", (int)R(cps[c].e + CP_OWNER));
     printf("  vehicles: enters %d exits %d, %.2f km driven, helicopter max height %.0f m\n", sim_vehicle_enters, sim_vehicle_exits, sim_vehicle_km, sim_heli_max_agl);
     if (getenv("ROADS")) printf("  ROADUSE ground vehicles drove %.2f km, %.2f km of it (%.0f%%) within 6 m of a road line\n", sim_ground_km, sim_road_km, sim_ground_km > 0 ? 100 * sim_road_km / sim_ground_km : 0);
+    if (getenv("TANKS")) printf("  tank inputs: cannon %d roof %d coax %d\n",sim_main_frames,sim_roof_frames,sim_coax_frames);
     if (sim_coax_frames) printf("  coaxial MG: %d firing frames\n",sim_coax_frames);
     printf("  vehicle guns: firing %.1f s, on target %.1f s; rockets %d (%d hit vehicles, %d killed soldiers), vehicles destroyed %d [driver %d/%d pilot %d/%d gunner %d/%d]\n", sim_veh_fire / 30.0f, sim_veh_hits / 30.0f, sim_rockets, sim_rocket_hits, sim_rocket_soldier, sim_veh_kills, sim_vh[0], sim_vf[0], sim_vh[1], sim_vf[1], sim_vh[2], sim_vf[2]);
     printf("  GHOSTS %d living soldier(s) without a player, %d suicide(s)\n", mock_ghosts(), sim_suicides);

@@ -23,7 +23,7 @@
 #define IN_MAXN     9000
 #define IN_LAYERS   6
 #define IN_ROUTES   8
-#define IN_MAXPTS   48
+#define IN_MAXPTS   512
 
 typedef struct INode { short ix, iz; float y; int parent; unsigned char door, depth, edge; } INode;
 typedef struct IRoute {
@@ -80,10 +80,18 @@ static int wall_between(const float *p, const float *q)
         blocked = 1;
         if (t < 0 || t > 0.2f) thin = 0; else if (t > tc) tc = t;
     }
+    /* Test both shoulders on every potential passage. A centre ray alone
+       often walks exactly along a door jamb. */
+    for(int side=-1;side<=1;side+=2){
+        float sx=(p[2]-q[2])*side*.34f/IN_STEP,sz=(q[0]-p[0])*side*.34f/IN_STEP;
+        float a[]={p[0]+sx,p[1]+1.0f,p[2]+sz},b[]={q[0]+sx,q[1]+1.0f,q[2]+sz};
+        float width=thickness(a,b);
+        if(width<0 || width>.20f || (!blocked && width>0))return 1;
+    }
     if (!blocked) return 0;
     if (!thin) return 1;
     float dx = q[0] - p[0], dz = q[2] - p[2], len = sqrtf(dx * dx + dz * dz); if (len < 1e-3f) return 1;
-    float sx = -dz / len * 0.7f, sz = dx / len * 0.7f;
+    float sx = -dz / len * 1.12f, sz = dx / len * 1.12f;
     int differ = 0;
     for (int side = -1; side <= 1; side += 2) {
         float a[3] = {p[0] + sx * side, p[1] + 0.9f, p[2] + sz * side}, b[3] = {q[0] + sx * side, q[1] + 0.9f, q[2] + sz * side};
@@ -130,7 +138,7 @@ static int is_exit(const float *p)
 static void finish(IRoute *r, int exitNode)
 {
     const float *t = r->target;
-    if (exitNode < 0) { r->state = 3; rt_log("indoor: no way found from the open to (%.0f, %.0f, %.0f) - %d point(s) surveyed, %u ray(s)", t[0], t[1], t[2], g_nn, g_rays); survey_free(); return; }
+    if (exitNode < 0) { r->at=rt_now();r->state = 3; rt_log("indoor: no way found from the open to (%.0f, %.0f, %.0f) - %d point(s) surveyed, %u ray(s)", t[0], t[1], t[2], g_nn, g_rays); survey_free(); return; }
     /* exit -> target, keeping the points where the way turns, climbs or passes a door */
     int chain[512], cn = 0;
     for (int id = exitNode; id >= 0 && cn < 512; id = g_n[id].parent) chain[cn++] = id;
@@ -147,12 +155,8 @@ static void finish(IRoute *r, int exitNode)
         }
         memcpy(pts[pn], p, 12); dr[pn] = (unsigned char)door; pn++;
     }
-    /* thin out stair steps if there are too many points (keep doors, ends) */
-    while (pn > IN_MAXPTS) {
-        int w = 0; for (int k = 0; k < pn; k++) { if (k > 0 && k < pn - 1 && (k & 1) && !dr[k]) continue; memcpy(pts[w], pts[k], 12); dr[w] = dr[k]; w++; }
-        if (w == pn) break; pn = w;
-    }
-    if (pn > IN_MAXPTS) pn = IN_MAXPTS;
+    /* Never discard a landing or corner from a long chain. */
+    if(cn==512 && g_n[chain[cn-1]].parent>=0){r->state=3;r->at=rt_now();survey_free();return;}
     r->n = pn; for (int k = 0; k < pn; k++) { memcpy(&r->pts[k * 3], pts[k], 12); r->door[k] = dr[k]; }
     r->doors = doors; memcpy(r->exitPos, pts[0], 12); r->state = 2;
     float rise = pts[pn - 1][1] - pts[0][1];
@@ -232,7 +236,11 @@ static IRoute *route_for(const float *target)
 /* ask for a way in to target (a no-op when one is known or being surveyed) */
 void indoor_request(const float *target, const char *why)
 {
-    if (route_for(target)) return;   /* (waits for the level grid in indoor_tick) */
+    IRoute *old=route_for(target);
+    if(old){
+        if(old->state!=3 || rt_now()-old->at<40)return;
+        old->state=0;
+    }   /* (waits for the level grid in indoor_tick) */
     int slot = -1; double oldest = 1e30;
     for (int i = 0; i < IN_ROUTES; i++) { if (!g_routes[i].state || g_routes[i].level != g_world.levelSerial) { slot = i; break; } if (g_routes[i].state != 1 && g_routes[i].at < oldest) { oldest = g_routes[i].at; slot = i; } }
     if (slot < 0) return;
@@ -242,6 +250,12 @@ void indoor_request(const float *target, const char *why)
 }
 void indoor_tick(void)
 {
+    if(g_active<0)for(int i=0;i<g_world.cpCount;i++){
+        CapturePoint *c=&g_world.cps[i];
+        if(!c->isObj || c->locked)continue;
+        IRoute *old=route_for(c->pos);
+        if(old && old->state==3 && rt_now()-old->at>=40)indoor_request(c->pos,"retry after geometry change");
+    }
     if (g_active < 0) {
         if (!navg_ready()) return;
         for (int i = 0; i < IN_ROUTES; i++) if (g_routes[i].state == 1) {
