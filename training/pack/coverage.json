@@ -21,13 +21,14 @@
       "title": "Cold War",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 80,
+      "records": 128,
       "counts": {
-        "stuck": 64,
-        "death": 8,
-        "kill": 8
+        "stuck": 98,
+        "kill": 14,
+        "death": 11,
+        "spot": 5
       },
-      "cells": 34
+      "cells": 51
     },
     {
       "key": "bc2v2_cq1_286e27eb",
@@ -35,14 +36,14 @@
       "title": "Laguna Presa",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 119,
+      "records": 147,
       "counts": {
-        "stuck": 78,
-        "death": 14,
-        "kill": 11,
-        "spot": 16
+        "stuck": 93,
+        "death": 19,
+        "kill": 13,
+        "spot": 22
       },
-      "cells": 38
+      "cells": 45
     },
     {
       "key": "bc2v2_cq1_36a6250f",
@@ -81,13 +82,13 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 213,
+      "records": 227,
       "counts": {
-        "stuck": 208,
-        "death": 1,
-        "spot": 4
+        "stuck": 213,
+        "death": 3,
+        "spot": 11
       },
-      "cells": 53
+      "cells": 54
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -155,14 +156,14 @@
       "title": "Port Valdez",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 270,
+      "records": 326,
       "counts": {
-        "stuck": 213,
-        "death": 25,
-        "kill": 22,
-        "spot": 10
+        "stuck": 244,
+        "death": 32,
+        "kill": 30,
+        "spot": 20
       },
-      "cells": 109
+      "cells": 127
     },
     {
       "key": "bc2v2_cq1_e0cebfab",
