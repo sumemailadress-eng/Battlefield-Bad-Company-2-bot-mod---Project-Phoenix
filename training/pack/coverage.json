@@ -6,14 +6,14 @@
       "title": "Harvest Day",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 139,
+      "records": 148,
       "counts": {
-        "stuck": 97,
-        "kill": 20,
-        "death": 13,
-        "spot": 9
+        "stuck": 102,
+        "kill": 22,
+        "death": 14,
+        "spot": 10
       },
-      "cells": 48
+      "cells": 50
     },
     {
       "key": "bc2v2_cq1_15257504",
@@ -180,13 +180,14 @@
       "title": "Valparaiso",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 142,
+      "records": 159,
       "counts": {
-        "stuck": 103,
-        "kill": 21,
-        "death": 18
+        "stuck": 115,
+        "kill": 23,
+        "death": 20,
+        "spot": 1
       },
-      "cells": 58
+      "cells": 61
     },
     {
       "key": "bc2v2_cq1_ef556c23",
@@ -364,16 +365,16 @@
       "title": "Operation Hastings",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 805,
+      "records": 810,
       "counts": {
         "stuck": 512,
-        "death": 118,
+        "death": 119,
         "kill": 128,
         "vstuck": 1,
         "water": 5,
-        "spot": 41
+        "spot": 45
       },
-      "cells": 229
+      "cells": 228
     },
     {
       "key": "bc2v2_cq2_88fbf9c6",
