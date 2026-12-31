@@ -21,14 +21,14 @@
       "title": "Cold War",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 128,
+      "records": 149,
       "counts": {
-        "stuck": 98,
+        "stuck": 116,
         "kill": 14,
-        "death": 11,
-        "spot": 5
+        "death": 12,
+        "spot": 7
       },
-      "cells": 51
+      "cells": 56
     },
     {
       "key": "bc2v2_cq1_286e27eb",
@@ -82,13 +82,14 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 227,
+      "records": 253,
       "counts": {
-        "stuck": 213,
-        "death": 3,
-        "spot": 11
+        "stuck": 226,
+        "death": 7,
+        "kill": 2,
+        "spot": 18
       },
-      "cells": 54
+      "cells": 58
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -156,14 +157,14 @@
       "title": "Port Valdez",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 326,
+      "records": 349,
       "counts": {
-        "stuck": 244,
-        "death": 32,
+        "stuck": 256,
+        "death": 34,
         "kill": 30,
-        "spot": 20
+        "spot": 29
       },
-      "cells": 127
+      "cells": 129
     },
     {
       "key": "bc2v2_cq1_e0cebfab",
@@ -682,15 +683,15 @@
       "title": "Panama Canal",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 403,
+      "records": 566,
       "counts": {
-        "stuck": 213,
-        "death": 93,
-        "kill": 88,
-        "water": 6,
-        "spot": 3
+        "stuck": 307,
+        "death": 126,
+        "kill": 122,
+        "water": 7,
+        "spot": 4
       },
-      "cells": 144
+      "cells": 190
     },
     {
       "key": "bc2v2_cq5_4f9cc47c",
