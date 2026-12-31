@@ -255,15 +255,15 @@
       "title": "Nelson Bay",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 559,
+      "records": 683,
       "counts": {
-        "stuck": 405,
-        "kill": 68,
-        "death": 52,
-        "water": 4,
-        "spot": 30
+        "stuck": 494,
+        "kill": 80,
+        "death": 58,
+        "water": 5,
+        "spot": 46
       },
-      "cells": 197
+      "cells": 228
     },
     {
       "key": "bc2v2_cq2_543a36b7",
@@ -335,15 +335,15 @@
       "title": "Isla Inocentes",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 480,
+      "records": 576,
       "counts": {
-        "stuck": 323,
-        "death": 47,
-        "kill": 31,
+        "stuck": 383,
+        "death": 66,
+        "kill": 36,
         "water": 16,
-        "spot": 63
+        "spot": 75
       },
-      "cells": 175
+      "cells": 202
     },
     {
       "key": "bc2v2_cq2_76a2dbdc",
@@ -416,14 +416,14 @@
       "title": "Atacama Desert",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 1153,
+      "records": 1175,
       "counts": {
         "stuck": 512,
-        "kill": 93,
-        "death": 74,
+        "kill": 97,
+        "death": 78,
         "walk": 470,
         "water": 2,
-        "spot": 2
+        "spot": 16
       },
       "cells": 245
     },
@@ -493,17 +493,17 @@
       "title": "Arica Harbor",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 3303,
+      "records": 3325,
       "counts": {
         "stuck": 512,
-        "kill": 95,
-        "death": 148,
+        "kill": 100,
+        "death": 155,
         "walk": 699,
         "drive": 1812,
         "vstuck": 4,
-        "spot": 33
+        "spot": 43
       },
-      "cells": 285
+      "cells": 283
     },
     {
       "key": "bc2v2_cq2_fe02ca17",
