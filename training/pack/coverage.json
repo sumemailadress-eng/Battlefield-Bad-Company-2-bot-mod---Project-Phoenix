@@ -92,14 +92,14 @@
       "title": "Laguna Alta",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 91,
+      "records": 143,
       "counts": {
-        "stuck": 64,
-        "kill": 12,
-        "death": 14,
-        "spot": 1
+        "stuck": 95,
+        "kill": 16,
+        "death": 21,
+        "spot": 11
       },
-      "cells": 52
+      "cells": 65
     },
     {
       "key": "bc2v2_cq1_aac0c959",
@@ -136,14 +136,14 @@
       "title": "Operation Hastings",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 72,
+      "records": 81,
       "counts": {
-        "stuck": 48,
-        "kill": 12,
-        "death": 8,
+        "stuck": 55,
+        "kill": 13,
+        "death": 9,
         "spot": 4
       },
-      "cells": 32
+      "cells": 38
     },
     {
       "key": "bc2v2_cq1_db204d35",
@@ -193,13 +193,14 @@
       "title": "Hill 137",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 176,
+      "records": 250,
       "counts": {
-        "stuck": 141,
-        "kill": 14,
-        "death": 21
+        "stuck": 190,
+        "kill": 23,
+        "death": 29,
+        "spot": 8
       },
-      "cells": 83
+      "cells": 105
     },
     {
       "key": "bc2v2_cq2_199c823f",
@@ -923,16 +924,16 @@
       "title": "Operation Hastings",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 843,
+      "records": 898,
       "counts": {
         "stuck": 512,
-        "death": 190,
-        "kill": 113,
+        "death": 217,
+        "kill": 136,
         "vstuck": 1,
-        "water": 19,
-        "spot": 8
+        "water": 21,
+        "spot": 11
       },
-      "cells": 353
+      "cells": 356
     },
     {
       "key": "bc2v2_cq6_385e9cca",
