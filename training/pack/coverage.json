@@ -76,11 +76,11 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 127,
+      "records": 130,
       "counts": {
-        "stuck": 127
+        "stuck": 130
       },
-      "cells": 35
+      "cells": 36
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -159,9 +159,9 @@
       "title": "Atacama Desert",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 211,
+      "records": 212,
       "counts": {
-        "stuck": 170,
+        "stuck": 171,
         "kill": 19,
         "death": 22
       },
@@ -495,13 +495,14 @@
       "title": "Cold War",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 30,
+      "records": 135,
       "counts": {
-        "stuck": 11,
-        "death": 9,
-        "kill": 10
+        "stuck": 58,
+        "kill": 41,
+        "death": 35,
+        "water": 1
       },
-      "cells": 9
+      "cells": 48
     },
     {
       "key": "bc2v2_cq5_0da2db91",
@@ -729,15 +730,15 @@
       "title": "Oasis",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 341,
+      "records": 403,
       "counts": {
-        "stuck": 149,
-        "death": 96,
-        "kill": 92,
-        "water": 2,
-        "spot": 2
+        "stuck": 190,
+        "death": 109,
+        "kill": 97,
+        "water": 3,
+        "spot": 4
       },
-      "cells": 108
+      "cells": 136
     },
     {
       "key": "bc2v2_cq5_74a740be",
