@@ -570,15 +570,15 @@
       "title": "Heavy Metal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 632,
+      "records": 743,
       "counts": {
-        "stuck": 430,
-        "death": 111,
-        "kill": 89,
+        "stuck": 512,
+        "death": 126,
+        "kill": 103,
         "vstuck": 1,
         "spot": 1
       },
-      "cells": 349
+      "cells": 420
     },
     {
       "key": "bc2v2_cq5_2e8ad899",
@@ -880,16 +880,16 @@
       "title": "Oasis",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 780,
+      "records": 815,
       "counts": {
         "stuck": 512,
-        "death": 155,
-        "kill": 96,
+        "death": 170,
+        "kill": 116,
         "vstuck": 1,
         "water": 11,
         "spot": 5
       },
-      "cells": 296
+      "cells": 299
     },
     {
       "key": "bc2v2_cq5_e7b2f8a7",
@@ -964,15 +964,15 @@
       "title": "Harvest Day",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 744,
+      "records": 881,
       "counts": {
         "stuck": 512,
-        "death": 123,
-        "kill": 101,
+        "death": 185,
+        "kill": 175,
         "vstuck": 6,
-        "spot": 2
+        "spot": 3
       },
-      "cells": 367
+      "cells": 378
     },
     {
       "key": "bc2v2_cq6_81529a79",
@@ -980,11 +980,11 @@
       "title": "Nelson Bay",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1385,
+      "records": 1415,
       "counts": {
         "stuck": 512,
-        "death": 299,
-        "kill": 258,
+        "death": 316,
+        "kill": 271,
         "walk": 290,
         "water": 17,
         "spot": 9
