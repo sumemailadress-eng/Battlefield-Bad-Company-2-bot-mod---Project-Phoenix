@@ -107,14 +107,14 @@
       "title": "Phu Bai Valley",
       "mode": "SQRUSH",
       "expansion": "VIETNAM",
-      "records": 35,
+      "records": 81,
       "counts": {
-        "stuck": 17,
-        "kill": 8,
-        "death": 8,
-        "spot": 2
+        "stuck": 42,
+        "kill": 18,
+        "death": 12,
+        "spot": 9
       },
-      "cells": 16
+      "cells": 25
     },
     {
       "key": "bc2v2_cq1_c643e623",
@@ -280,14 +280,14 @@
       "title": "Phu Bai Valley",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 276,
+      "records": 412,
       "counts": {
-        "stuck": 170,
-        "kill": 44,
-        "death": 30,
-        "spot": 32
+        "stuck": 251,
+        "kill": 65,
+        "death": 44,
+        "spot": 52
       },
-      "cells": 110
+      "cells": 144
     },
     {
       "key": "bc2v2_cq2_5c474464",
@@ -710,15 +710,15 @@
       "title": "Phu Bai Valley",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 716,
+      "records": 771,
       "counts": {
         "stuck": 512,
-        "death": 105,
-        "kill": 91,
-        "vstuck": 1,
+        "death": 130,
+        "kill": 120,
+        "vstuck": 2,
         "spot": 7
       },
-      "cells": 363
+      "cells": 355
     },
     {
       "key": "bc2v2_cq5_609cc19b",
@@ -844,13 +844,14 @@
       "title": "Phu Bai Valley",
       "mode": "SQDM",
       "expansion": "VIETNAM",
-      "records": 49,
+      "records": 246,
       "counts": {
-        "stuck": 19,
-        "kill": 16,
-        "death": 14
+        "stuck": 101,
+        "death": 77,
+        "kill": 67,
+        "spot": 1
       },
-      "cells": 19
+      "cells": 80
     },
     {
       "key": "bc2v2_cq5_d3a44c1e",
