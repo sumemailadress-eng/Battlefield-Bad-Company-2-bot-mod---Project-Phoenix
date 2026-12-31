@@ -255,14 +255,15 @@
       "title": "Nelson Bay",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 398,
+      "records": 559,
       "counts": {
-        "stuck": 299,
-        "kill": 53,
-        "death": 42,
-        "water": 4
+        "stuck": 405,
+        "kill": 68,
+        "death": 52,
+        "water": 4,
+        "spot": 30
       },
-      "cells": 144
+      "cells": 197
     },
     {
       "key": "bc2v2_cq2_543a36b7",
@@ -334,15 +335,15 @@
       "title": "Isla Inocentes",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 327,
+      "records": 480,
       "counts": {
-        "stuck": 206,
-        "death": 32,
-        "kill": 27,
-        "water": 14,
-        "spot": 48
+        "stuck": 323,
+        "death": 47,
+        "kill": 31,
+        "water": 16,
+        "spot": 63
       },
-      "cells": 119
+      "cells": 175
     },
     {
       "key": "bc2v2_cq2_76a2dbdc",
@@ -492,17 +493,17 @@
       "title": "Arica Harbor",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 3263,
+      "records": 3303,
       "counts": {
         "stuck": 512,
-        "kill": 91,
-        "death": 139,
+        "kill": 95,
+        "death": 148,
         "walk": 699,
         "drive": 1812,
         "vstuck": 4,
-        "spot": 6
+        "spot": 33
       },
-      "cells": 282
+      "cells": 285
     },
     {
       "key": "bc2v2_cq2_fe02ca17",
@@ -588,11 +589,11 @@
       "title": "Heavy Metal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 910,
+      "records": 973,
       "counts": {
         "stuck": 512,
-        "death": 202,
-        "kill": 192,
+        "death": 234,
+        "kill": 223,
         "vstuck": 3,
         "spot": 1
       },
