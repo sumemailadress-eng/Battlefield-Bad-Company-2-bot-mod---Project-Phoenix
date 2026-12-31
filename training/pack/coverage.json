@@ -466,14 +466,14 @@
       "title": "Port Valdez",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 716,
+      "records": 723,
       "counts": {
         "stuck": 512,
-        "kill": 78,
-        "death": 76,
-        "spot": 50
+        "kill": 79,
+        "death": 77,
+        "spot": 55
       },
-      "cells": 245
+      "cells": 249
     },
     {
       "key": "bc2v2_cq2_e556e7b1",
@@ -481,14 +481,14 @@
       "title": "Oasis",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 658,
+      "records": 667,
       "counts": {
         "stuck": 512,
-        "death": 74,
-        "kill": 27,
+        "death": 78,
+        "kill": 28,
         "vstuck": 1,
         "water": 10,
-        "spot": 34
+        "spot": 38
       },
       "cells": 226
     },
@@ -516,13 +516,13 @@
       "title": "Laguna Presa",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 768,
+      "records": 773,
       "counts": {
         "stuck": 512,
-        "death": 106,
-        "kill": 29,
+        "death": 107,
+        "kill": 30,
         "water": 26,
-        "spot": 95
+        "spot": 98
       },
       "cells": 227
     },
