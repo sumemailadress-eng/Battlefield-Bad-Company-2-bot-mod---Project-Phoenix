@@ -279,13 +279,14 @@
       "title": "Phu Bai Valley",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 64,
+      "records": 168,
       "counts": {
-        "stuck": 37,
-        "kill": 17,
-        "death": 10
+        "stuck": 111,
+        "kill": 24,
+        "death": 17,
+        "spot": 16
       },
-      "cells": 27
+      "cells": 77
     },
     {
       "key": "bc2v2_cq2_5c474464",
@@ -422,15 +423,15 @@
       "title": "Cao Son Temple",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 447,
+      "records": 523,
       "counts": {
-        "stuck": 302,
-        "death": 31,
-        "kill": 37,
+        "stuck": 354,
+        "death": 37,
+        "kill": 41,
         "water": 11,
-        "spot": 66
+        "spot": 80
       },
-      "cells": 144
+      "cells": 166
     },
     {
       "key": "bc2v2_cq2_d683c633",
@@ -613,14 +614,14 @@
       "title": "Cao Son Temple",
       "mode": "SQDM",
       "expansion": "VIETNAM",
-      "records": 241,
+      "records": 280,
       "counts": {
-        "stuck": 68,
-        "death": 83,
-        "kill": 83,
+        "stuck": 84,
+        "kill": 95,
+        "death": 94,
         "water": 7
       },
-      "cells": 53
+      "cells": 64
     },
     {
       "key": "bc2v2_cq5_4625512f",
@@ -708,14 +709,15 @@
       "title": "Phu Bai Valley",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 636,
+      "records": 709,
       "counts": {
-        "stuck": 460,
-        "death": 91,
-        "kill": 78,
+        "stuck": 512,
+        "death": 102,
+        "kill": 87,
+        "vstuck": 1,
         "spot": 7
       },
-      "cells": 333
+      "cells": 368
     },
     {
       "key": "bc2v2_cq5_609cc19b",
