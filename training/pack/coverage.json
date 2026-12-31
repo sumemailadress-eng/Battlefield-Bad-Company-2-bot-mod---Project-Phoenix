@@ -537,16 +537,16 @@
       "title": "Arica Harbor",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1127,
+      "records": 1135,
       "counts": {
         "stuck": 512,
-        "kill": 237,
+        "kill": 245,
         "death": 176,
         "walk": 196,
         "water": 1,
         "spot": 5
       },
-      "cells": 292
+      "cells": 293
     },
     {
       "key": "bc2v2_cq5_2a6a5d50",
@@ -686,14 +686,14 @@
       "title": "White Pass",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 756,
+      "records": 772,
       "counts": {
         "stuck": 512,
-        "kill": 137,
-        "death": 106,
+        "kill": 145,
+        "death": 114,
         "spot": 1
       },
-      "cells": 315
+      "cells": 302
     },
     {
       "key": "bc2v2_cq5_583aee62",
@@ -944,11 +944,11 @@
       "title": "Panama Canal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 6604,
+      "records": 6611,
       "counts": {
         "stuck": 512,
-        "kill": 208,
-        "death": 240,
+        "kill": 211,
+        "death": 244,
         "walk": 2439,
         "drive": 3091,
         "vstuck": 92,
