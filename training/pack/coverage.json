@@ -76,11 +76,11 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 62,
+      "records": 79,
       "counts": {
-        "stuck": 62
+        "stuck": 79
       },
-      "cells": 28
+      "cells": 31
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -145,13 +145,13 @@
       "title": "Port Valdez",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 153,
+      "records": 191,
       "counts": {
-        "stuck": 122,
+        "stuck": 157,
         "kill": 16,
-        "death": 15
+        "death": 18
       },
-      "cells": 77
+      "cells": 89
     },
     {
       "key": "bc2v2_cq1_e0cebfab",
@@ -159,13 +159,13 @@
       "title": "Atacama Desert",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 155,
+      "records": 167,
       "counts": {
-        "stuck": 119,
+        "stuck": 130,
         "death": 20,
-        "kill": 16
+        "kill": 17
       },
-      "cells": 64
+      "cells": 66
     },
     {
       "key": "bc2v2_cq1_e279f88d",
@@ -815,13 +815,13 @@
       "title": "Isla Inocentes",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 20,
+      "records": 261,
       "counts": {
-        "stuck": 13,
-        "death": 4,
-        "kill": 3
+        "stuck": 111,
+        "death": 75,
+        "kill": 75
       },
-      "cells": 7
+      "cells": 66
     },
     {
       "key": "bc2v2_cq5_bb67935a",
