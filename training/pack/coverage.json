@@ -393,6 +393,22 @@
       "cells": 149
     },
     {
+      "key": "bc2v2_cq2_a72d79c8",
+      "code": "MP_002",
+      "title": "Valparaiso",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 225,
+      "counts": {
+        "stuck": 170,
+        "death": 24,
+        "kill": 21,
+        "water": 2,
+        "spot": 8
+      },
+      "cells": 100
+    },
+    {
       "key": "bc2v2_cq2_bb46ac1b",
       "code": "MP_005GR",
       "title": "Atacama Desert",
@@ -570,15 +586,15 @@
       "title": "Heavy Metal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 743,
+      "records": 774,
       "counts": {
         "stuck": 512,
-        "death": 126,
-        "kill": 103,
-        "vstuck": 1,
+        "death": 144,
+        "kill": 115,
+        "vstuck": 2,
         "spot": 1
       },
-      "cells": 420
+      "cells": 417
     },
     {
       "key": "bc2v2_cq5_2e8ad899",
@@ -880,11 +896,11 @@
       "title": "Oasis",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 815,
+      "records": 835,
       "counts": {
         "stuck": 512,
-        "death": 170,
-        "kill": 116,
+        "death": 181,
+        "kill": 125,
         "vstuck": 1,
         "water": 11,
         "spot": 5
@@ -964,15 +980,15 @@
       "title": "Harvest Day",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 881,
+      "records": 971,
       "counts": {
         "stuck": 512,
-        "death": 185,
-        "kill": 175,
-        "vstuck": 6,
-        "spot": 3
+        "death": 223,
+        "kill": 225,
+        "vstuck": 7,
+        "spot": 4
       },
-      "cells": 378
+      "cells": 377
     },
     {
       "key": "bc2v2_cq6_81529a79",
