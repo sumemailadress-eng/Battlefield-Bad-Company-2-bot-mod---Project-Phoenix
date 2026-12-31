@@ -382,11 +382,11 @@
       "title": "Atacama Desert",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 1151,
+      "records": 1153,
       "counts": {
         "stuck": 512,
-        "kill": 92,
-        "death": 73,
+        "kill": 93,
+        "death": 74,
         "walk": 470,
         "water": 2,
         "spot": 2
@@ -399,13 +399,13 @@
       "title": "Harvest Day",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 35,
+      "records": 86,
       "counts": {
-        "stuck": 33,
-        "kill": 1,
-        "death": 1
+        "stuck": 79,
+        "death": 5,
+        "kill": 2
       },
-      "cells": 22
+      "cells": 47
     },
     {
       "key": "bc2v2_cq2_cf86426a",
@@ -429,13 +429,13 @@
       "title": "Port Valdez",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 164,
+      "records": 256,
       "counts": {
-        "stuck": 130,
-        "kill": 17,
-        "death": 17
+        "stuck": 206,
+        "death": 27,
+        "kill": 23
       },
-      "cells": 92
+      "cells": 125
     },
     {
       "key": "bc2v2_cq2_e556e7b1",
@@ -474,14 +474,14 @@
       "title": "Laguna Presa",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 516,
+      "records": 563,
       "counts": {
-        "stuck": 436,
-        "death": 40,
-        "kill": 20,
-        "water": 20
+        "stuck": 479,
+        "death": 41,
+        "kill": 21,
+        "water": 22
       },
-      "cells": 244
+      "cells": 256
     },
     {
       "key": "bc2v2_cq5_04b429f5",
