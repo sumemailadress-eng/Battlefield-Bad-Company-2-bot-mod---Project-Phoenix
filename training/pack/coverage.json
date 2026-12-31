@@ -76,11 +76,11 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 79,
+      "records": 95,
       "counts": {
-        "stuck": 79
+        "stuck": 95
       },
-      "cells": 31
+      "cells": 32
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -145,9 +145,9 @@
       "title": "Port Valdez",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 191,
+      "records": 198,
       "counts": {
-        "stuck": 157,
+        "stuck": 164,
         "kill": 16,
         "death": 18
       },
@@ -159,13 +159,13 @@
       "title": "Atacama Desert",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 167,
+      "records": 185,
       "counts": {
-        "stuck": 130,
-        "death": 20,
-        "kill": 17
+        "stuck": 145,
+        "kill": 19,
+        "death": 21
       },
-      "cells": 66
+      "cells": 76
     },
     {
       "key": "bc2v2_cq1_e279f88d",
@@ -743,13 +743,13 @@
       "title": "Arica Harbor",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 19,
+      "records": 293,
       "counts": {
-        "stuck": 7,
-        "death": 7,
-        "kill": 5
+        "stuck": 97,
+        "death": 100,
+        "kill": 96
       },
-      "cells": 7
+      "cells": 71
     },
     {
       "key": "bc2v2_cq5_7ed96ed2",
