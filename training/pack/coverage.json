@@ -306,15 +306,15 @@
       "title": "Isla Inocentes",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 323,
+      "records": 393,
       "counts": {
-        "stuck": 236,
-        "death": 46,
-        "kill": 25,
-        "water": 14,
-        "spot": 2
+        "stuck": 287,
+        "death": 58,
+        "kill": 26,
+        "water": 19,
+        "spot": 3
       },
-      "cells": 130
+      "cells": 150
     },
     {
       "key": "bc2v2_cq2_76a2dbdc",
@@ -443,15 +443,16 @@
       "title": "Arica Harbor",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 3201,
+      "records": 3216,
       "counts": {
-        "stuck": 503,
-        "kill": 84,
-        "death": 103,
+        "stuck": 512,
+        "kill": 85,
+        "death": 106,
         "walk": 699,
-        "drive": 1812
+        "drive": 1812,
+        "vstuck": 2
       },
-      "cells": 292
+      "cells": 291
     },
     {
       "key": "bc2v2_cq2_fe02ca17",
@@ -535,14 +536,14 @@
       "title": "Heavy Metal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 423,
+      "records": 533,
       "counts": {
-        "stuck": 287,
-        "death": 65,
-        "kill": 70,
+        "stuck": 362,
+        "death": 89,
+        "kill": 81,
         "spot": 1
       },
-      "cells": 238
+      "cells": 294
     },
     {
       "key": "bc2v2_cq5_2e8ad899",
@@ -916,15 +917,15 @@
       "title": "Harvest Day",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 649,
+      "records": 730,
       "counts": {
-        "stuck": 449,
-        "death": 108,
-        "kill": 85,
+        "stuck": 512,
+        "death": 115,
+        "kill": 96,
         "vstuck": 6,
         "spot": 1
       },
-      "cells": 327
+      "cells": 360
     },
     {
       "key": "bc2v2_cq6_81529a79",
