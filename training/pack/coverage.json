@@ -35,13 +35,14 @@
       "title": "Laguna Presa",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 68,
+      "records": 76,
       "counts": {
-        "stuck": 53,
+        "stuck": 58,
         "death": 8,
-        "kill": 7
+        "kill": 9,
+        "spot": 1
       },
-      "cells": 29
+      "cells": 31
     },
     {
       "key": "bc2v2_cq1_36a6250f",
@@ -123,14 +124,14 @@
       "title": "Panama Canal",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 193,
+      "records": 201,
       "counts": {
-        "stuck": 128,
-        "kill": 32,
-        "death": 28,
-        "spot": 5
+        "stuck": 131,
+        "kill": 34,
+        "death": 29,
+        "spot": 7
       },
-      "cells": 62
+      "cells": 63
     },
     {
       "key": "bc2v2_cq1_cbdb6a8f",
@@ -167,13 +168,14 @@
       "title": "Atacama Desert",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 280,
+      "records": 291,
       "counts": {
-        "stuck": 233,
+        "stuck": 243,
         "death": 24,
-        "kill": 23
+        "kill": 23,
+        "spot": 1
       },
-      "cells": 101
+      "cells": 107
     },
     {
       "key": "bc2v2_cq1_e279f88d",
@@ -256,14 +258,14 @@
       "title": "Cold War",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 155,
+      "records": 160,
       "counts": {
-        "stuck": 98,
-        "kill": 38,
-        "death": 18,
+        "stuck": 100,
+        "kill": 39,
+        "death": 20,
         "spot": 1
       },
-      "cells": 60
+      "cells": 61
     },
     {
       "key": "bc2v2_cq2_47310355",
