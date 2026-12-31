@@ -180,14 +180,14 @@
       "title": "Valparaiso",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 159,
+      "records": 177,
       "counts": {
-        "stuck": 115,
-        "kill": 23,
-        "death": 20,
-        "spot": 1
+        "stuck": 124,
+        "kill": 25,
+        "death": 24,
+        "spot": 4
       },
-      "cells": 61
+      "cells": 66
     },
     {
       "key": "bc2v2_cq1_ef556c23",
@@ -365,14 +365,14 @@
       "title": "Operation Hastings",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 810,
+      "records": 821,
       "counts": {
         "stuck": 512,
-        "death": 119,
-        "kill": 128,
+        "death": 120,
+        "kill": 129,
         "vstuck": 1,
         "water": 5,
-        "spot": 45
+        "spot": 54
       },
       "cells": 228
     },
@@ -382,14 +382,15 @@
       "title": "Vantage Point",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 386,
+      "records": 460,
       "counts": {
-        "stuck": 293,
-        "kill": 56,
-        "death": 35,
-        "water": 2
+        "stuck": 357,
+        "kill": 59,
+        "death": 37,
+        "water": 2,
+        "spot": 5
       },
-      "cells": 123
+      "cells": 135
     },
     {
       "key": "bc2v2_cq2_bb46ac1b",
