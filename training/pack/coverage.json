@@ -271,14 +271,14 @@
       "title": "White Pass",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 156,
+      "records": 186,
       "counts": {
-        "stuck": 125,
-        "death": 14,
-        "kill": 16,
+        "stuck": 147,
+        "death": 18,
+        "kill": 20,
         "spot": 1
       },
-      "cells": 61
+      "cells": 68
     },
     {
       "key": "bc2v2_cq2_5a5f2bc3",
@@ -434,13 +434,15 @@
       "title": "Harvest Day",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 544,
+      "records": 644,
       "counts": {
-        "stuck": 454,
-        "kill": 38,
-        "death": 52
+        "stuck": 512,
+        "kill": 49,
+        "death": 61,
+        "vstuck": 1,
+        "spot": 21
       },
-      "cells": 233
+      "cells": 257
     },
     {
       "key": "bc2v2_cq2_cf86426a",
@@ -464,14 +466,14 @@
       "title": "Port Valdez",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 617,
+      "records": 657,
       "counts": {
         "stuck": 512,
-        "kill": 49,
-        "death": 54,
-        "spot": 2
+        "kill": 58,
+        "death": 63,
+        "spot": 24
       },
-      "cells": 215
+      "cells": 226
     },
     {
       "key": "bc2v2_cq2_e556e7b1",
@@ -512,15 +514,15 @@
       "title": "Laguna Presa",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 711,
+      "records": 740,
       "counts": {
         "stuck": 512,
-        "death": 90,
-        "kill": 27,
-        "water": 25,
-        "spot": 57
+        "death": 93,
+        "kill": 28,
+        "water": 26,
+        "spot": 81
       },
-      "cells": 236
+      "cells": 226
     },
     {
       "key": "bc2v2_cq5_04b429f5",
