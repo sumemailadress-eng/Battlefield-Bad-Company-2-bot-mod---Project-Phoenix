@@ -20,159 +20,159 @@
   "method": "Only completed rounds. Within each role compare matched infantry kills per firing window to the other ranges. Require 2 rounds and 40 windows per band and 80 comparison windows, shrink toward role average with 30 prior windows. Cost multiplier bounded to 0.94\u20131.06. Neutral when evidence is insufficient.",
   "rows": {
     "0-0": {
-      "windows": 9752,
-      "matched": 1449,
-      "rounds": 74,
+      "windows": 9777,
+      "matched": 1452,
+      "rounds": 76,
       "cost": 0.9463
     },
     "0-1": {
-      "windows": 20187,
-      "matched": 438,
-      "rounds": 74,
-      "cost": 1.0148
+      "windows": 20410,
+      "matched": 444,
+      "rounds": 76,
+      "cost": 1.0143
     },
     "0-2": {
-      "windows": 16128,
-      "matched": 71,
-      "rounds": 74,
-      "cost": 1.0234
+      "windows": 16726,
+      "matched": 73,
+      "rounds": 76,
+      "cost": 1.0233
     },
     "1-0": {
-      "windows": 13726,
-      "matched": 2358,
-      "rounds": 74,
+      "windows": 13778,
+      "matched": 2371,
+      "rounds": 76,
       "cost": 0.94
     },
     "1-1": {
-      "windows": 28525,
-      "matched": 804,
-      "rounds": 74,
-      "cost": 1.0153
+      "windows": 28722,
+      "matched": 811,
+      "rounds": 76,
+      "cost": 1.0149
     },
     "1-2": {
-      "windows": 23667,
-      "matched": 126,
-      "rounds": 72,
+      "windows": 24434,
+      "matched": 128,
+      "rounds": 74,
       "cost": 1.0278
     },
     "10-0": {
-      "windows": 438,
-      "matched": 29,
-      "rounds": 20,
-      "cost": 0.9889
+      "windows": 463,
+      "matched": 38,
+      "rounds": 22,
+      "cost": 0.9839
     },
     "10-1": {
-      "windows": 1385,
-      "matched": 94,
-      "rounds": 24,
-      "cost": 0.9845
+      "windows": 1509,
+      "matched": 113,
+      "rounds": 26,
+      "cost": 0.9828
     },
     "10-2": {
-      "windows": 3251,
-      "matched": 76,
-      "rounds": 27,
-      "cost": 1.0174
+      "windows": 3732,
+      "matched": 93,
+      "rounds": 29,
+      "cost": 1.0204
     },
     "2-0": {
-      "windows": 11382,
-      "matched": 1122,
-      "rounds": 74,
-      "cost": 0.9634
+      "windows": 11435,
+      "matched": 1124,
+      "rounds": 76,
+      "cost": 0.9635
     },
     "2-1": {
-      "windows": 22725,
-      "matched": 257,
-      "rounds": 73,
-      "cost": 1.0105
+      "windows": 22950,
+      "matched": 258,
+      "rounds": 75,
+      "cost": 1.01
     },
     "2-2": {
-      "windows": 19506,
-      "matched": 38,
-      "rounds": 71,
-      "cost": 1.0154
+      "windows": 20705,
+      "matched": 41,
+      "rounds": 73,
+      "cost": 1.0153
     },
     "3-0": {
-      "windows": 8160,
-      "matched": 813,
-      "rounds": 73,
-      "cost": 0.964
+      "windows": 8198,
+      "matched": 818,
+      "rounds": 75,
+      "cost": 0.9638
     },
     "3-1": {
-      "windows": 17175,
-      "matched": 296,
-      "rounds": 73,
-      "cost": 1.0053
+      "windows": 17320,
+      "matched": 299,
+      "rounds": 75,
+      "cost": 1.0049
     },
     "3-2": {
-      "windows": 20029,
+      "windows": 21239,
       "matched": 48,
-      "rounds": 72,
-      "cost": 1.0165
+      "rounds": 74,
+      "cost": 1.0166
     },
     "4-0": {
-      "windows": 2931,
+      "windows": 2941,
       "matched": 413,
-      "rounds": 65,
+      "rounds": 66,
       "cost": 0.9513
     },
     "4-1": {
-      "windows": 8481,
+      "windows": 8539,
       "matched": 250,
-      "rounds": 70,
-      "cost": 1.0064
+      "rounds": 72,
+      "cost": 1.006
     },
     "4-2": {
-      "windows": 6633,
-      "matched": 22,
-      "rounds": 61,
-      "cost": 1.0218
+      "windows": 6918,
+      "matched": 23,
+      "rounds": 63,
+      "cost": 1.0217
     },
     "5-0": {
-      "windows": 3898,
+      "windows": 3921,
       "matched": 82,
-      "rounds": 24,
-      "cost": 1.0039
+      "rounds": 25,
+      "cost": 1.0044
     },
     "5-1": {
-      "windows": 1737,
-      "matched": 59,
-      "rounds": 26,
-      "cost": 0.9951
+      "windows": 1785,
+      "matched": 64,
+      "rounds": 27,
+      "cost": 0.9943
     },
     "5-2": {
-      "windows": 782,
+      "windows": 810,
       "matched": 19,
-      "rounds": 23,
-      "cost": 1.0003
+      "rounds": 24,
+      "cost": 1.0008
     },
     "6-0": {
-      "windows": 7601,
-      "matched": 10,
-      "rounds": 26,
-      "cost": 1.0016
-    },
-    "6-1": {
-      "windows": 3477,
+      "windows": 7605,
       "matched": 10,
       "rounds": 27,
-      "cost": 1.0
+      "cost": 1.0015
+    },
+    "6-1": {
+      "windows": 3607,
+      "matched": 10,
+      "rounds": 28,
+      "cost": 1.0001
     },
     "6-2": {
-      "windows": 2059,
+      "windows": 2128,
       "matched": 19,
-      "rounds": 22,
-      "cost": 0.9971
+      "rounds": 23,
+      "cost": 0.9972
     },
     "8-1": {
-      "windows": 42,
+      "windows": 48,
       "matched": 1,
-      "rounds": 4,
+      "rounds": 5,
       "cost": 1.0
     },
     "8-2": {
-      "windows": 64,
-      "matched": 2,
-      "rounds": 4,
+      "windows": 72,
+      "matched": 3,
+      "rounds": 5,
       "cost": 1.0
     }
   }

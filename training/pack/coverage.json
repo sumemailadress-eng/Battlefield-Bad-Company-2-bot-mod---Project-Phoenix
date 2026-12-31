@@ -123,13 +123,14 @@
       "title": "Panama Canal",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 132,
+      "records": 193,
       "counts": {
-        "stuck": 86,
-        "kill": 25,
-        "death": 21
+        "stuck": 128,
+        "kill": 32,
+        "death": 28,
+        "spot": 5
       },
-      "cells": 50
+      "cells": 62
     },
     {
       "key": "bc2v2_cq1_cbdb6a8f",
@@ -248,6 +249,21 @@
         "spot": 50
       },
       "cells": 200
+    },
+    {
+      "key": "bc2v2_cq2_42660a37",
+      "code": "MP_SP_002GR",
+      "title": "Cold War",
+      "mode": "RUSH",
+      "expansion": "BC2",
+      "records": 155,
+      "counts": {
+        "stuck": 98,
+        "kill": 38,
+        "death": 18,
+        "spot": 1
+      },
+      "cells": 60
     },
     {
       "key": "bc2v2_cq2_47310355",
@@ -481,16 +497,16 @@
       "title": "Oasis",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 667,
+      "records": 696,
       "counts": {
         "stuck": 512,
-        "death": 78,
-        "kill": 28,
+        "death": 92,
+        "kill": 34,
         "vstuck": 1,
         "water": 10,
-        "spot": 38
+        "spot": 47
       },
-      "cells": 226
+      "cells": 229
     },
     {
       "key": "bc2v2_cq2_fc5167d4",
@@ -516,15 +532,15 @@
       "title": "Laguna Presa",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 773,
+      "records": 803,
       "counts": {
         "stuck": 512,
-        "death": 107,
-        "kill": 30,
+        "death": 117,
+        "kill": 36,
         "water": 26,
-        "spot": 98
+        "spot": 112
       },
-      "cells": 227
+      "cells": 226
     },
     {
       "key": "bc2v2_cq5_04b429f5",
