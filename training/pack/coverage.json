@@ -257,13 +257,13 @@
       "title": "White Pass",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 136,
+      "records": 245,
       "counts": {
-        "stuck": 96,
-        "kill": 25,
-        "death": 15
+        "stuck": 194,
+        "kill": 30,
+        "death": 21
       },
-      "cells": 55
+      "cells": 81
     },
     {
       "key": "bc2v2_cq2_5a5f2bc3",
@@ -382,16 +382,16 @@
       "title": "Atacama Desert",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 1072,
+      "records": 1145,
       "counts": {
-        "stuck": 460,
-        "kill": 75,
-        "death": 63,
+        "stuck": 512,
+        "kill": 87,
+        "death": 72,
         "walk": 470,
         "water": 2,
         "spot": 2
       },
-      "cells": 226
+      "cells": 250
     },
     {
       "key": "bc2v2_cq2_cdc319ac",
@@ -457,16 +457,16 @@
       "title": "Arica Harbor",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 3232,
+      "records": 3252,
       "counts": {
         "stuck": 512,
-        "kill": 87,
-        "death": 119,
+        "kill": 90,
+        "death": 135,
         "walk": 699,
         "drive": 1812,
-        "vstuck": 3
+        "vstuck": 4
       },
-      "cells": 282
+      "cells": 280
     },
     {
       "key": "bc2v2_cq2_fe02ca17",
@@ -474,14 +474,14 @@
       "title": "Laguna Presa",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 63,
+      "records": 380,
       "counts": {
-        "stuck": 50,
-        "death": 4,
-        "kill": 3,
-        "water": 6
+        "stuck": 314,
+        "death": 30,
+        "kill": 18,
+        "water": 18
       },
-      "cells": 40
+      "cells": 197
     },
     {
       "key": "bc2v2_cq5_04b429f5",
