@@ -537,16 +537,16 @@
       "title": "Arica Harbor",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1093,
+      "records": 1127,
       "counts": {
         "stuck": 512,
-        "kill": 211,
-        "death": 169,
+        "kill": 237,
+        "death": 176,
         "walk": 196,
         "water": 1,
-        "spot": 4
+        "spot": 5
       },
-      "cells": 296
+      "cells": 292
     },
     {
       "key": "bc2v2_cq5_2a6a5d50",
@@ -601,18 +601,18 @@
       "title": "Atacama Desert",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 5256,
+      "records": 5311,
       "counts": {
         "stuck": 512,
-        "kill": 180,
-        "death": 186,
+        "death": 213,
+        "kill": 206,
         "walk": 2298,
         "drive": 2033,
-        "vstuck": 29,
+        "vstuck": 31,
         "water": 5,
         "spot": 13
       },
-      "cells": 326
+      "cells": 324
     },
     {
       "key": "bc2v2_cq5_41b67b7a",
@@ -944,18 +944,18 @@
       "title": "Panama Canal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 6523,
+      "records": 6604,
       "counts": {
         "stuck": 512,
-        "kill": 160,
-        "death": 209,
+        "kill": 208,
+        "death": 240,
         "walk": 2439,
         "drive": 3091,
-        "vstuck": 90,
+        "vstuck": 92,
         "water": 14,
         "spot": 8
       },
-      "cells": 363
+      "cells": 365
     },
     {
       "key": "bc2v2_cq6_4cd5fc50",
