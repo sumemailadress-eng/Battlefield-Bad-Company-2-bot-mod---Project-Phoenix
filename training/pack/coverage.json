@@ -76,11 +76,11 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 143,
+      "records": 145,
       "counts": {
-        "stuck": 143
+        "stuck": 145
       },
-      "cells": 37
+      "cells": 38
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -573,13 +573,13 @@
       "title": "Vantage Point",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 58,
+      "records": 84,
       "counts": {
-        "stuck": 56,
+        "stuck": 82,
         "death": 1,
         "water": 1
       },
-      "cells": 47
+      "cells": 70
     },
     {
       "key": "bc2v2_cq5_383bcdd5",
@@ -774,13 +774,13 @@
       "title": "Heavy Metal",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 306,
+      "records": 314,
       "counts": {
-        "stuck": 129,
-        "death": 83,
-        "kill": 94
+        "stuck": 134,
+        "death": 85,
+        "kill": 95
       },
-      "cells": 89
+      "cells": 92
     },
     {
       "key": "bc2v2_cq5_9c98e7da",
