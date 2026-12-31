@@ -382,16 +382,16 @@
       "title": "Atacama Desert",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 1145,
+      "records": 1151,
       "counts": {
         "stuck": 512,
-        "kill": 87,
-        "death": 72,
+        "kill": 92,
+        "death": 73,
         "walk": 470,
         "water": 2,
         "spot": 2
       },
-      "cells": 250
+      "cells": 245
     },
     {
       "key": "bc2v2_cq2_cdc319ac",
@@ -429,13 +429,13 @@
       "title": "Port Valdez",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 65,
+      "records": 164,
       "counts": {
-        "stuck": 44,
-        "kill": 12,
-        "death": 9
+        "stuck": 130,
+        "kill": 17,
+        "death": 17
       },
-      "cells": 35
+      "cells": 92
     },
     {
       "key": "bc2v2_cq2_e556e7b1",
@@ -457,16 +457,16 @@
       "title": "Arica Harbor",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 3252,
+      "records": 3257,
       "counts": {
         "stuck": 512,
-        "kill": 90,
-        "death": 135,
+        "kill": 91,
+        "death": 139,
         "walk": 699,
         "drive": 1812,
         "vstuck": 4
       },
-      "cells": 280
+      "cells": 281
     },
     {
       "key": "bc2v2_cq2_fe02ca17",
@@ -474,14 +474,14 @@
       "title": "Laguna Presa",
       "mode": "RUSH",
       "expansion": "BC2",
-      "records": 380,
+      "records": 516,
       "counts": {
-        "stuck": 314,
-        "death": 30,
-        "kill": 18,
-        "water": 18
+        "stuck": 436,
+        "death": 40,
+        "kill": 20,
+        "water": 20
       },
-      "cells": 197
+      "cells": 244
     },
     {
       "key": "bc2v2_cq5_04b429f5",
