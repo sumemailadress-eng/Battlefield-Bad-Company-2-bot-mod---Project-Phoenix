@@ -33,13 +33,13 @@
       "title": "Laguna Presa",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 34,
+      "records": 68,
       "counts": {
-        "stuck": 24,
-        "kill": 5,
-        "death": 5
+        "stuck": 53,
+        "death": 8,
+        "kill": 7
       },
-      "cells": 17
+      "cells": 29
     },
     {
       "key": "bc2v2_cq1_36a6250f",
@@ -75,11 +75,11 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 11,
+      "records": 43,
       "counts": {
-        "stuck": 11
+        "stuck": 43
       },
-      "cells": 9
+      "cells": 25
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -144,11 +144,13 @@
       "title": "Port Valdez",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 19,
+      "records": 83,
       "counts": {
-        "stuck": 19
+        "stuck": 66,
+        "kill": 9,
+        "death": 8
       },
-      "cells": 14
+      "cells": 41
     },
     {
       "key": "bc2v2_cq1_e0cebfab",
@@ -156,13 +158,13 @@
       "title": "Atacama Desert",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 88,
+      "records": 141,
       "counts": {
-        "stuck": 68,
-        "death": 9,
-        "kill": 11
+        "stuck": 106,
+        "death": 19,
+        "kill": 16
       },
-      "cells": 36
+      "cells": 60
     },
     {
       "key": "bc2v2_cq1_e279f88d",
