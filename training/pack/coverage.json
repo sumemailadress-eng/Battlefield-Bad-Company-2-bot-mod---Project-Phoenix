@@ -686,14 +686,14 @@
       "title": "White Pass",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 772,
+      "records": 785,
       "counts": {
         "stuck": 512,
-        "kill": 145,
-        "death": 114,
+        "kill": 152,
+        "death": 120,
         "spot": 1
       },
-      "cells": 302
+      "cells": 292
     },
     {
       "key": "bc2v2_cq5_583aee62",
@@ -944,11 +944,11 @@
       "title": "Panama Canal",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 6611,
+      "records": 6617,
       "counts": {
         "stuck": 512,
-        "kill": 211,
-        "death": 244,
+        "kill": 212,
+        "death": 249,
         "walk": 2439,
         "drive": 3091,
         "vstuck": 92,
@@ -979,16 +979,16 @@
       "title": "Nelson Bay",
       "mode": "CONQUEST",
       "expansion": "BC2",
-      "records": 1422,
+      "records": 1350,
       "counts": {
         "stuck": 512,
-        "death": 317,
-        "kill": 279,
+        "death": 276,
+        "kill": 247,
         "walk": 290,
-        "water": 16,
+        "water": 17,
         "spot": 8
       },
-      "cells": 297
+      "cells": 298
     }
   ],
   "missing": []
