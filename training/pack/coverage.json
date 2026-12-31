@@ -76,9 +76,9 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 115,
+      "records": 127,
       "counts": {
-        "stuck": 115
+        "stuck": 127
       },
       "cells": 35
     },
@@ -159,13 +159,13 @@
       "title": "Atacama Desert",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 208,
+      "records": 211,
       "counts": {
-        "stuck": 167,
+        "stuck": 170,
         "kill": 19,
         "death": 22
       },
-      "cells": 80
+      "cells": 81
     },
     {
       "key": "bc2v2_cq1_e279f88d",
@@ -729,14 +729,15 @@
       "title": "Oasis",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 23,
+      "records": 341,
       "counts": {
-        "stuck": 10,
-        "kill": 6,
-        "death": 6,
-        "water": 1
+        "stuck": 149,
+        "death": 96,
+        "kill": 92,
+        "water": 2,
+        "spot": 2
       },
-      "cells": 10
+      "cells": 108
     },
     {
       "key": "bc2v2_cq5_74a740be",
@@ -802,13 +803,14 @@
       "title": "Harvest Day",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 18,
+      "records": 319,
       "counts": {
-        "stuck": 13,
-        "death": 3,
-        "kill": 2
+        "stuck": 145,
+        "death": 89,
+        "kill": 84,
+        "water": 1
       },
-      "cells": 12
+      "cells": 98
     },
     {
       "key": "bc2v2_cq5_b568965e",
