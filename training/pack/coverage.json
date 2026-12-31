@@ -79,11 +79,12 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 199,
+      "records": 202,
       "counts": {
-        "stuck": 199
+        "stuck": 201,
+        "death": 1
       },
-      "cells": 50
+      "cells": 51
     },
     {
       "key": "bc2v2_cq1_a75be402",
@@ -421,15 +422,15 @@
       "title": "Cao Son Temple",
       "mode": "RUSH",
       "expansion": "VIETNAM",
-      "records": 305,
+      "records": 392,
       "counts": {
-        "stuck": 204,
-        "death": 23,
-        "kill": 28,
+        "stuck": 266,
+        "death": 28,
+        "kill": 32,
         "water": 9,
-        "spot": 41
+        "spot": 57
       },
-      "cells": 117
+      "cells": 133
     },
     {
       "key": "bc2v2_cq2_d683c633",
@@ -612,14 +613,14 @@
       "title": "Cao Son Temple",
       "mode": "SQDM",
       "expansion": "VIETNAM",
-      "records": 55,
+      "records": 141,
       "counts": {
-        "stuck": 13,
-        "kill": 21,
-        "death": 17,
-        "water": 4
+        "stuck": 39,
+        "death": 47,
+        "kill": 49,
+        "water": 6
       },
-      "cells": 12
+      "cells": 34
     },
     {
       "key": "bc2v2_cq5_4625512f",
@@ -886,15 +887,15 @@
       "title": "Cao Son Temple",
       "mode": "CONQUEST",
       "expansion": "VIETNAM",
-      "records": 473,
+      "records": 556,
       "counts": {
-        "stuck": 350,
-        "death": 56,
-        "kill": 57,
-        "water": 9,
+        "stuck": 406,
+        "death": 66,
+        "kill": 71,
+        "water": 12,
         "spot": 1
       },
-      "cells": 216
+      "cells": 236
     },
     {
       "key": "bc2v2_cq5_f97cc283",

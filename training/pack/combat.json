@@ -20,15 +20,15 @@
   "method": "Only completed rounds. Within each role compare matched infantry kills per firing window to the other ranges. Require 2 rounds and 40 windows per band and 80 comparison windows, shrink toward role average with 30 prior windows. Cost multiplier bounded to 0.94\u20131.06. Neutral when evidence is insufficient.",
   "rows": {
     "0-0": {
-      "windows": 5089,
-      "matched": 837,
-      "rounds": 40,
+      "windows": 5104,
+      "matched": 838,
+      "rounds": 41,
       "cost": 0.94
     },
     "0-1": {
-      "windows": 10059,
+      "windows": 10060,
       "matched": 208,
-      "rounds": 40,
+      "rounds": 41,
       "cost": 1.018
     },
     "0-2": {
@@ -38,15 +38,15 @@
       "cost": 1.026
     },
     "1-0": {
-      "windows": 6266,
+      "windows": 6267,
       "matched": 1181,
-      "rounds": 40,
+      "rounds": 41,
       "cost": 0.94
     },
     "1-1": {
-      "windows": 12930,
+      "windows": 12931,
       "matched": 363,
-      "rounds": 40,
+      "rounds": 41,
       "cost": 1.0182
     },
     "1-2": {
@@ -74,9 +74,9 @@
       "cost": 1.0189
     },
     "2-0": {
-      "windows": 6133,
+      "windows": 6139,
       "matched": 634,
-      "rounds": 40,
+      "rounds": 41,
       "cost": 0.9617
     },
     "2-1": {
