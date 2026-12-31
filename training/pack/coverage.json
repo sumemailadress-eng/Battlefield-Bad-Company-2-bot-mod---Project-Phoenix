@@ -33,13 +33,13 @@
       "title": "Laguna Presa",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 11,
+      "records": 34,
       "counts": {
-        "stuck": 7,
-        "death": 2,
-        "kill": 2
+        "stuck": 24,
+        "kill": 5,
+        "death": 5
       },
-      "cells": 6
+      "cells": 17
     },
     {
       "key": "bc2v2_cq1_36a6250f",
@@ -116,13 +116,13 @@
       "title": "Panama Canal",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 80,
+      "records": 132,
       "counts": {
-        "stuck": 55,
-        "death": 11,
-        "kill": 14
+        "stuck": 86,
+        "kill": 25,
+        "death": 21
       },
-      "cells": 34
+      "cells": 50
     },
     {
       "key": "bc2v2_cq1_cbdb6a8f",
@@ -144,11 +144,11 @@
       "title": "Port Valdez",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 9,
+      "records": 19,
       "counts": {
-        "stuck": 9
+        "stuck": 19
       },
-      "cells": 6
+      "cells": 14
     },
     {
       "key": "bc2v2_cq1_e0cebfab",
@@ -156,13 +156,13 @@
       "title": "Atacama Desert",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 58,
+      "records": 88,
       "counts": {
-        "stuck": 44,
-        "kill": 8,
-        "death": 6
+        "stuck": 68,
+        "death": 9,
+        "kill": 11
       },
-      "cells": 27
+      "cells": 36
     },
     {
       "key": "bc2v2_cq1_e279f88d",
