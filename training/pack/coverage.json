@@ -82,12 +82,12 @@
       "title": "Oasis",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 253,
+      "records": 255,
       "counts": {
-        "stuck": 226,
+        "stuck": 227,
         "death": 7,
         "kill": 2,
-        "spot": 18
+        "spot": 19
       },
       "cells": 58
     },
@@ -157,12 +157,12 @@
       "title": "Port Valdez",
       "mode": "SQRUSH",
       "expansion": "BC2",
-      "records": 349,
+      "records": 360,
       "counts": {
-        "stuck": 256,
+        "stuck": 261,
         "death": 34,
         "kill": 30,
-        "spot": 29
+        "spot": 35
       },
       "cells": 129
     },
@@ -683,15 +683,15 @@
       "title": "Panama Canal",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 566,
+      "records": 619,
       "counts": {
-        "stuck": 307,
-        "death": 126,
-        "kill": 122,
+        "stuck": 344,
+        "death": 134,
+        "kill": 129,
         "water": 7,
-        "spot": 4
+        "spot": 5
       },
-      "cells": 190
+      "cells": 203
     },
     {
       "key": "bc2v2_cq5_4f9cc47c",
@@ -883,13 +883,14 @@
       "title": "Isla Inocentes",
       "mode": "SQDM",
       "expansion": "BC2",
-      "records": 261,
+      "records": 320,
       "counts": {
-        "stuck": 111,
-        "death": 75,
-        "kill": 75
+        "stuck": 150,
+        "kill": 82,
+        "death": 87,
+        "water": 1
       },
-      "cells": 66
+      "cells": 80
     },
     {
       "key": "bc2v2_cq5_bb67935a",
