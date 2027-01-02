@@ -2,14 +2,14 @@
 static int assault_slots(int fullRush,int foot,int live)
 {
     if(!fullRush || !live)return 2;
-    int n=(foot*3)/(5*live);
-    return n<2?2:n>4?4:n;
+    int n=(foot*4+5*live-1)/(5*live);
+    return n<2?2:n>6?6:n;
 }
 static float assault_pause(float range,int blocking)
 {
-    if(range<8)return 1.1f;
-    if(blocking || range<20)return 0.75f;
-    return 0.25f;
+    if(range<8)return .55f;
+    if(blocking || range<20)return .35f;
+    return .10f;
 }
 static int tank_departure(double still,int assault,int blocked,int occupied)
 {

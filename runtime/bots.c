@@ -69,7 +69,8 @@ typedef struct Bot {
     double humanBagAt;
     int stagedBag,retainedLife;
     int homeSlotPlusOne;
-    char primaryFamily[96];
+    char primaryFamily[96],gunKey[2][96];
+    int scoped,aimProfile,aimVariant,practiceCredit,practiceVariant;uint32_t aimEnemy;double aimUntil;
     double slopeProbe, slopeSeen, slopeWait, slopeRelease, exposedAt, sideProbe, gunReport;
     float slopeX,slopeZ,exposedPos[3];
     int lastReserve, supplyKind, supplySlot, thanking;
@@ -133,7 +134,7 @@ typedef struct Bot {
     /* vehicles */
     uint32_t vehicle; int seat, vehRole; double vehSince, vehCheckAt, vehEnterUntil, vehProgressAt; float vehProgressDist;
     int hState; double hStateAt, fireUntil, shootAt; float hBias, hPrevY, hPrevPitch, hPrevRoll, hPrevHeading, hPrevPos[3], hAlt, hLand[3]; int hHaveLand, hFlag; double hLoiterUntil; float hOrbit;
-    float tPush; int tStage, tAct, tCand, gunner, runOut, tBase, tTgtVeh, aimOwned, tLogged; float tBaseYaw, tBasePitch, tPrevRel, viewOffY, viewOffP; uint32_t tTgtRef, trackRef; float tIy, tIp; double nextShell, settledGunAt, tAt, engageUntil, engageCool, hullUntil; float tD1, tPrevPos[3], tSpeed, tTarget[3];
+    float tPush; int tStage, tAct, tCand, gunner, runOut, tBase, tTgtVeh, aimOwned, tLogged; float tBaseYaw, tBasePitch, tPrevRel, viewOffY, viewOffP; uint32_t tTgtRef, trackRef; float tIy, tIp; double tankAuditAt,triggerLog,pushRetry,pushUntil,pushCheck,extendCheck,groundSample; double nextShell, settledGunAt, tAt, engageUntil, engageCool, hullUntil; float tD1, tPrevPos[3], tSpeed, tTarget[3];
     int hasAT, hasGL, atOn, atHeli, atGL, atLight; int vgCat; double vFireAt; uint32_t atVeh, atSkipVeh, emplSkipEnt; double emplSkipUntil, trapAt; float trapPos[3]; double atSince, atSkipUntil; double atAt, atUntil, atPrevAt; float atPt[3], atPrev[3], atVel[3];
     double svAt, rushUntil, supplyAt; float pvPrevHeading, pvPrevErr, pvPrevThr, hNoTurn; double swimAt; uint32_t svRef; float svPrev[3], svVel[3];
     uint32_t chaseTarget; double chaseUntil, chaseRetry; float chaseGoal[3];
@@ -141,11 +142,12 @@ typedef struct Bot {
     double reliefUntil,reliefAgain,lastRocketLog; float reliefTo[3]; int atTank; uint32_t rocketTarget,shellRef; double shellUntil;
     double identityCheckAt, tankAdvanceUntil, tankStillAt, tankOrderUntil; int tankOrderFlag;
     uint32_t cruiseVehicle; float cruiseStart[3], cruiseEnd[3];
+    float pinAnchor[3],pinSeconds; int pinAttempts,straightTried; double pinCheck,straightUntil,straightProbe; float straightHd;
     float tankAnchor[3], tankMove[3]; uint64_t persona;
     double driverSeatDeadline, exitBlockUntil, doorAt, avoidAt, wiggleUntil; uint32_t airEnemy; int airHoldLogged, crewBoard, revCount, airOn, airLogged; double airAt, airSeenAt, tgtSeenAt; float airPt[3], airPrev[3], airVel[3], tgtPrev[3], tgtVel[3]; float stuckTime, avoidBias, frontClear, revSpot[3];
     uint32_t lastVeh; int exitFails; double vehZoneAt, vehWaitUntil, vehParkAt; float steerSign; int steerCalib; float calibStartHeading, calibStart[3]; double calibAt; double reverseUntil;
     /* 1.5: vehicle speed along the hull, escape manoeuvres, route requests from a fixed start, emplacements, Rush */
-    float vPrev[3], vFwd, vFwdPrev, escHeading, pathFrom[3]; double vPrevAt, escUntil, escDriveUntil, thrOnSince, pathFailLogAt, emplUntil, emplNoTgtAt, armUntil; uint32_t vPrevVeh, repairVeh; uint32_t useTarget, useSoldier; double useAt, rushUntilJob; int rushSlot; double armStart, armBlockUntil, fenceLogAt, doorKnifeAt; float vTrail[8][3]; int vTrailN; uint32_t vTrailVeh; const float *inChain; int inIdx, inOn, inLogged; double inDbgAt, inIdxAt, inBanUntil; double swimSince, wpnCheckAt, wpnOffSince, armBestAt; float armBest; int escTries, rockets, mcom, armTries, newLife, boatLand; double repairCheckAt, repairUntil, boatAgroundAt;
+    float vPrev[3], vFwd, vFwdPrev, escHeading, pathFrom[3]; double vPrevAt, escUntil, escDriveUntil, thrOnSince, pathFailLogAt, emplUntil, emplNoTgtAt, armUntil; uint32_t vPrevVeh, repairVeh; float approach[3];double approachAt;int approachValid;uint32_t approachId;uint32_t useTarget, useSoldier; double useAt, rushUntilJob; int rushSlot; double armStart, armBlockUntil, fenceLogAt, doorKnifeAt; float vTrail[8][3]; int vTrailN; uint32_t vTrailVeh; const float *inChain; int inIdx, inOn, inLogged; double inDbgAt, inIdxAt, inBanUntil; double swimSince, wpnCheckAt, wpnOffSince, armBestAt; float armBest; int escTries, rockets, mcom, armTries, newLife, boatLand; double repairCheckAt, repairUntil, boatAgroundAt;
     /* 1.6.6 */
     int stopKilled, pathPartial; double stopExitAt, rejoinAt, rejoinPlanAt; double noRouteSince, hazAt, hazCutAt, routeWaitSince; float hazSpot[3], pathGap;
     /* 1.6.9 */
@@ -161,7 +163,7 @@ typedef struct Bot {
     int pathStrict; int blockSerial;   /* 1.7.7: the road closures this driver's route was last checked against */
     /* 1.7.9: traffic - the vehicle in the way on the route, waiting behind it, going round it */
     uint32_t trafEnt; float trafPrev[3], trafPos[3], trafGap, trafSpeed, trafThr; double trafAt, trafPrevAt, trafStillSince, trafWaitSince, trafJamAt, laneUntil;
-    float bypass[3][3]; int bypassN, bypassI, bypassSide; double bypassUntil, bypassTryAt; float laneSide;
+    float bypass[3][3]; int bypassN, bypassI, bypassSide; double passProbe,passHeld,passBackUntil,passBackRetry,passDeadline; float passStart[3],passBest; uint32_t passBackEntity; int passBlocked; double bypassUntil, bypassTryAt; float laneSide;
     double gunItUntil, gunItAt, gunLogAt;   /* 1.8.0 */
     int aimSample, hqDeparture, hqHold;
     float gate[3], gateDir[2], gateStart[3], gateLength;
@@ -808,7 +810,7 @@ static float enemy_score(const Bot *b,const BC2ObservedPlayer *t,float d)
 static void perceive(Bot *b,double now,const BC2ObservedPlayer *self)
 {
     float eye[3]={self->position[0],self->position[1]+eye_height(b),self->position[2]};
-    float range=class_range(b->cls),lock=1e9f;
+    float range=b->scoped && !b->combatSlot ? 370.f : class_range(b->cls),lock=1e9f;
     int cur=b->target?world_find_player(b->target,b->targetId):-1, budget=4;
     if(cur>=0){
         BC2ObservedPlayer *t=&g_world.obs.players[cur];
@@ -1191,9 +1193,10 @@ static void director_update(double now)
                 if(c->isObj && !c->locked && c->owner!=team && !c->armed && c->armEnt)live++;
             }
             int slots=assault_slots(g_world.mode==MODE_RUSH,foot,live);
-            for(int rank=1;rank<=slots;rank++) for(int f=0;f<nf;f++){
+            int rescue=g_world.mode==MODE_RUSH?4:2;
+            for(int rank=1;rank<=slots || rank<=rescue;rank++) for(int f=0;f<nf;f++){
                 CapturePoint *c=&g_world.cps[f];int def=c->owner==team;
-                if((def && rank>2) || !c->isObj || c->locked || (def ? (!c->armed || !c->disarmEnt) : (c->armed || !c->armEnt)))continue;
+                if((rank>(def?rescue:slots)) || !c->isObj || c->locked || (def ? (!c->armed || !c->disarmEnt) : (c->armed || !c->armEnt)))continue;
                 int best=-1;float cost=1e9f;
                 for(int k=0;k<nu;k++){
                     Bot *x=&g_bots[units[k]];
@@ -1461,7 +1464,7 @@ static int overwatch_pick(Bot *b, int f, int kind, double now)
     if (!navg_ready()) return 0;
     if (!g_owDone[kind][f]) {
         g_owDone[kind][f] = 1;
-        g_owN[kind][f] = kind == 0 ? navg_overwatch(g_world.cps[f].pos, 35, 125, 0, g_ow[kind][f], OW_MAX)
+        g_owN[kind][f] = kind == 0 ? navg_overwatch(g_world.cps[f].pos, 45, 180, 0, g_ow[kind][f], OW_MAX)
                                    : navg_overwatch(g_world.cps[f].pos, 8, 40, 1, g_ow[kind][f], OW_MAX);
         rt_log("flags: %s - %d %s position(s) found", g_world.cps[f].name, g_owN[kind][f], kind == 0 ? "sniper/overwatch" : "window/upper-floor");
     }
@@ -1473,6 +1476,7 @@ static int overwatch_pick(Bot *b, int f, int kind, double now)
         for (int i = 0; i < MAX_BOTS; i++) { Bot *o = &g_bots[i]; if (o != b && o->used && o->owOn && fabsf(o->owSpot[1]-p[1])<1.5f && dist2d(o->owSpot, p) < 4) taken = 1; }
         if (taken || perch_failure(p,now,0)) continue;
         float sc = learn_spot_score(p) * randr(0.6f, 1.4f);
+        if(!kind && b->scoped && dist2d(p,g_world.cps[f].pos)>90)sc*=1.35f;
         if (sc > bs) { bs = sc; best = k; }
     }
     if (best < 0) return 0;
@@ -1513,7 +1517,7 @@ static void objective_goal(Bot *b, double now)
     if (b->goalCp != b->aFlag) {   /* a new job: maybe overwatch, maybe a flanking route */
         b->viaOn = 0; b->owOn = 0;
         int hold = b->aRole == OBJ_GUARD || b->aRole == OBJ_DEFEND;
-        if (!cp->isObj && b->cls == CLS_RECON && now > b->owNext && rt_randf() < 0.7f) overwatch_pick(b, b->aFlag, 0, now);
+        if (!cp->isObj && b->cls == CLS_RECON && b->scoped && now > b->owNext && rt_randf() < 0.7f) overwatch_pick(b, b->aFlag, 0, now);
         else if (hold && !cp->isObj && now > b->owNext && rt_randf() < 0.45f) overwatch_pick(b, b->aFlag, 1, now);
         if (!b->owOn && b->aRole == OBJ_ATTACK && (cp->isObj || rt_randf() < 0.4f)) flank_pick(b, cp->pos);
     }
@@ -2278,6 +2282,8 @@ static int slot_rounds(uint32_t soldier,int slot,int *loaded,int *reserve)
         counts[1]<0 || counts[1]>4096) return 0;
     *loaded=counts[0]; *reserve=counts[1]; return 1;
 }
+#include "lead.inc"
+#include "marksmanship.inc"
 static void inspect_inventory(Bot *b,double now)
 {
     uint32_t launcher=slot_data(b->soldier,2),tool=slot_data(b->soldier,5),side=slot_data(b->soldier,1);
@@ -2286,6 +2292,7 @@ static void inspect_inventory(Bot *b,double now)
         uint32_t kit=0,begin=0,end=0;
         b->canSense=0;
         b->flame=flame_primary(b->primaryFamily);
+        memset(b->gunKey,0,sizeof b->gunKey);b->scoped=0;b->aimProfile=-1;b->aimUntil=0;b->practiceCredit=0;
         b->hasAT=b->hasGL=b->canRepair=b->canRevive=b->hasPistol=0;
         if (eng_u32(b->player+PL_SOLDIER_DAT,&kit) && eng_ptr(kit) &&
             eng_u32(kit+SED_WEAPON_UNLOCKS+8,&begin) && eng_u32(kit+SED_WEAPON_UNLOCKS+12,&end) &&
@@ -2297,7 +2304,11 @@ static void inspect_inventory(Bot *b,double now)
                     data!=(slot==0?primary:slot==2?launcher:slot==5?tool:side)) continue;
                 char path[160]; if (!eng_string(asset+ASSET_NAME,path,sizeof path)) continue;
                 const char *name=strrchr(path,'/'); name=name?name+1:path;
-                if (slot==0) b->flame=flame_primary(name);
+                if(slot<=1){
+                    primary_family(path,b->gunKey[slot]);
+                    for(char *s=b->gunKey[slot];*s;s++)if(isspace((unsigned char)*s))*s='_';
+                    if(!slot){b->flame=flame_primary(name);b->scoped=scoped_weapon(b->gunKey[0]);}
+                }
                 if (slot==5) b->canSense=strstr(name,"MotionSensor")!=NULL;
                 if (slot==1) b->hasPistol=!strstr(name,"Tracer");
                 if (slot==5) b->canRepair=strstr(name,"PowerTool")!=NULL || strstr(name,"Repair")!=NULL;
@@ -2626,6 +2637,9 @@ static int life_class(const Bot *b)
 static Bot *bot_of_player(uint32_t p) { for (int i = 0; i < MAX_BOTS; i++) if (g_bots[i].used && g_bots[i].player == p) return &g_bots[i]; return NULL; }
 
 /* on foot: decide whether to board something; sets b->vehicle/seat/vehRole (boarding) */
+static int name_has(const char *,const char *);
+static int is_attack_helicopter(const char *);
+#include "aircrew.inc"
 static int veh_on_ground(const float *pos)
 {
     float up[3] = {pos[0], pos[1] + 1.0f, pos[2]}, down[3] = {pos[0], pos[1] - 3.5f, pos[2]}, h[3], n[3];
@@ -2712,6 +2726,7 @@ static float range_cost(int group,float distance){
 static void trial_fire(Bot *b,double now,int group,float distance,uint32_t player){
     if(!player || !b->soldier)return;
     if(b->trialTarget==player && b->trialLife==b->soldier && b->trialGroup==group && now-b->trialAt<1)return;
+    mark_fire(b,group,distance,player);
     b->trialAt=now;b->trialGroup=group;b->trialBand=range_band(distance);
     b->trialTarget=player;b->trialLife=b->soldier;
     rt_log("combat window %d %d",group,b->trialBand);
@@ -2725,10 +2740,10 @@ void bots_credit_enemy_kill(uint32_t killer,uint32_t victim)
     if (b->vehicle && b->vehRole && b->seat>=0 && b->vFireAt>0 && rt_now()-b->vFireAt<1.5) {
         const VehicleInfo *v=veh_info(b->vehicle);
         if(v && b->seat<v->seats && eng_vehicle_occupant(v->entity,b->seat)==b->player)
-            rt_log("crew result %d %d %d",b->team,b->seat,b->vgCat);
+            { rt_log("crew result %d %d %d",b->team,b->seat,b->vgCat); rt_log("crew kill %08x %s team %d seat %d at %.1f %.1f victim %08x last input %.2f",v->entity,v->name,b->team,b->seat,v->pos[0],v->pos[2],victim,rt_now()-b->vFireAt); }
     }
     if(b->trialTarget==victim && b->trialLife==b->soldier && rt_now()-b->trialAt<=1.5){
-        rt_log("combat credit %d %d",b->trialGroup,b->trialBand);b->trialTarget=0;
+        mark_kill(b);rt_log("combat credit %d %d",b->trialGroup,b->trialBand);b->trialTarget=0;
     }
     eng_credit_bot_kill(&b->score);
 }
@@ -2859,6 +2874,10 @@ static const float *vehicle_board(Bot *b, double now)
 {
     if (!b->vehRole || b->vehSince) return NULL;
     const VehicleInfo *v = veh_info(b->vehicle);
+    if(v && b->vehRole==VR_PASSENGER && air_gun(v,b->seat)){
+        uint32_t pilot=eng_vehicle_occupant(v->entity,0);
+        if(!pilot || player_team(pilot)!=b->team || eng_player_controlled(pilot)!=v->entity)v=NULL;
+    }
     if (!v || now > b->vehEnterUntil || eng_vehicle_occupant(v->entity, b->seat) || (b->vehRole == VR_PASSENGER && !eng_vehicle_occupant(v->entity, 0))) {
         b->vehRole = VR_NONE; b->vehicle = 0; b->vehCheckAt = now + 8; return NULL;
     }
@@ -2866,12 +2885,15 @@ static const float *vehicle_board(Bot *b, double now)
        1.1's crews spent a minute walking down to them); if the game wants us closer, walk */
     int fast = b->crewBoard && dist2d(b->pos, v->pos) < 90;
     b->crewBoard = 0;
-    if (!fast && dist2d(b->pos, v->pos) > 4.5f) return v->pos;
+    if(b->vehRole==VR_PASSENGER && air_gun(v,b->seat)){
+        if(dist3(b->pos,v->pos)>4.5f)return v->pos;
+        if(!eng_vehicle_seat_allowed(v->entity,b->player,b->seat))return v->pos;
+    }else if (!fast && dist2d(b->pos, v->pos) > 4.5f) return v->pos;
     if (eng_enter_vehicle(b->player, v->entity, b->seat)) {
         b->vehSince = now; b->vehEnterUntil = 0; b->vehProgressAt = now; b->vehProgressDist = 1e30f; b->steerCalib = 0; b->reverseUntil = 0; b->unpinTries = 0;
         b->pathLen = 0; b->pathPending = 0; b->pathAt = 0; memcpy(b->pathFrom, v->pos, 12); b->noRouteSince = 0; b->routeWaitSince = 0;   /* 1.6.6 */
         memcpy(b->calibStart, v->pos, 12); b->calibAt = now;
-        rt_log("vehicles: %s gets in '%s' as %s (seat %d)", b->name, v->name, b->vehRole == VR_DRIVER ? "driver" : "passenger", b->seat);
+        rt_log("vehicles: %s gets in '%s' as %s (seat %d)", b->name, v->name, b->vehRole == VR_DRIVER ? "driver" : air_gun(v,b->seat)?"gunner":"passenger", b->seat);
         if (b->vehRole == VR_DRIVER) veh_claim(v->entity, b, now, 600);
     } else if (fast) { return v->pos;   /* too far for the game: walk over */
     } else {
@@ -2920,7 +2942,7 @@ static void vehicle_leave(Bot *b, double now, const char *why)
 float tur_rel0(int i); float tur_pit0(int i);
 typedef struct TurretCal { uint32_t data, calVeh; int seat, state, yawAct, pitchAct, havePitch; float yawSign, pitchSign, yawOff, pitchOff; TurPath yaw, pitch;
     int fails, guessTries;
-    double retryAt, lastUsed, reportAt, brakeUntil, waitSince;
+    int pitchRetry; double retryAt, lastUsed, reportAt, brakeUntil, waitSince;
 } TurretCal;
 static TurretCal g_turCal[MAX_VEH*3];
 static int g_turOwner=-1;
@@ -2952,7 +2974,7 @@ static TurretCal *turcal_for(const VehicleInfo *vi,int seat,int create,double no
 
 static int same_axis(const TurPath *a,const TurPath *b)
 {
-    return a->local==b->local && a->depth==b->depth &&
+    return a->row==b->row && a->local==b->local && a->depth==b->depth &&
            !memcmp(a->off,b->off,(a->depth+1)*sizeof a->off[0]);
 }
 
@@ -2982,6 +3004,7 @@ static int veh_los(const float *eye, const float *target, float targetRadius)
    the best so far in roster order - with tank guns reaching 450 m that would be dozens of rays 3x a second per gunner.
    Enemy vehicles count as 0.7x as far (armour first). */
 #include "crew.inc"
+#include "mg325.inc"
 #define VT_LOS 5
 static int vehicle_target(Bot *b, const float *pos, float range, float *out, int *isVeh, int groundOnly)
 {
@@ -2994,27 +3017,30 @@ static int vehicle_target(Bot *b, const float *pos, float range, float *out, int
         if(partner && (partner==b || partner->vehicle!=b->vehicle || partner->team!=b->team ||
            partner->state!=BS_ALIVE || partner->engageUntil<=roadTime))partner=NULL;
     }
-    int airGunner=groundOnly && own && own->kind==VK_HELI && b->seat==1;
+    int airGunner=groundOnly && air_gun(own,b->seat);
+    int mg=armour_mg(own,b->seat);
     float eye[3] = {pos[0], pos[1] + 2.2f, pos[2]};
+    if(mg)for(int j=0;j<3;j++)eye[j]=pos[j]+own->up[j]*mg_height(own->name);
     for (int i = 0; i < g_world.obs.count && cn < 96; i++) {
         const BC2ObservedPlayer *t = &g_world.obs.players[i];
         if (t->team < 1 || (int)t->team > nteams() || (int)t->team == b->team || !t->soldierValid || !t->transformValid || t->health <= 0) continue;
         if (t->entry) continue; /* Track the occupied vehicle at its live position. */
         float d = dist3(t->position, pos); if (d > range || d < 3) continue;
         if(d>25)d*=range_cost(crew_group(own,b->seat),d);
-        if(tank || airGunner || groundOnly) {
+        if(mg || tank || airGunner || groundOnly) {
             Bot *op=t->isAI?bot_of_player(t->pointer):NULL;
             int danger=op && op->hasAT && op->rockets>0 && op->atOn && op->atVeh==b->vehicle;
             int duplicate=partner && !partner->tTgtVeh && partner->tTgtRef==t->pointer;
-            d=crew_score(d,tank && b->seat==0,danger,aiming_at_hull(t,pos),
-                         !b->tTgtVeh && b->tTgtRef==t->pointer,duplicate);
+            int held=!b->tTgtVeh && b->tTgtRef==t->pointer,firing=aiming_at_hull(t,pos);
+            d=crew_score(d,tank && b->seat==0,danger,firing,held,duplicate);
+            if(mg)d=mg_priority(d,dist3(t->position,pos),danger,firing,held);
         }
         cand[cn].d = d; cand[cn].c[0] = t->position[0]; cand[cn].c[1] = t->position[1] + 1.2f; cand[cn].c[2] = t->position[2];
         cand[cn].r = 0.65f; cand[cn].ref = t->pointer; cand[cn].veh = 0; cn++;
     }
     for (int i = 0; i < g_world.vehCount && cn < 96; i++) {
         const VehicleInfo *v = &g_world.veh[i];
-        if (tank && b->seat==1 && veh_armoured(v->name)) continue;
+        if (mg && veh_armoured(v->name)) continue;
         if (groundOnly && (v->kind==VK_HELI || v->kind==VK_FIXED)) continue;
         if (v->kind == VK_FIXED && v->seats <= 1) continue;
         uint32_t occ = 0; for (int s2 = 0; s2 < v->seats && !occ; s2++) occ = eng_vehicle_occupant(v->entity, s2);
@@ -3029,7 +3055,7 @@ static int vehicle_target(Bot *b, const float *pos, float range, float *out, int
             d*=tank && roadTime>=b->tac.gunLockAt && roadTime-b->tac.gunLockAt<1.4 ? 0.62f : 0.82f;
         if (tank && b->seat==0 && veh_armoured(v->name)) d-=range;
         else if ((groundOnly && !airGunner) || (tank && veh_armoured(v->name))) d*=0.35f;
-        cand[cn].d = d; cand[cn].c[0] = now.pos[0]; cand[cn].c[1] = now.pos[1] + 1.5f; cand[cn].c[2] = now.pos[2];
+        cand[cn].d = mg ? range*2+d : d; cand[cn].c[0] = now.pos[0]; cand[cn].c[1] = now.pos[1] + 1.5f; cand[cn].c[2] = now.pos[2];
         cand[cn].r = 4.5f; cand[cn].ref = v->entity; cand[cn].veh = 1; cn++;
     }
     if (airGunner) {
@@ -3040,11 +3066,14 @@ static int vehicle_target(Bot *b, const float *pos, float range, float *out, int
             for (int i=0; i<cn; ++i) {
                 float forward=0;
                 for (int j=0; j<3; ++j) forward+=(cand[i].c[j]-pos[j])*live.fwd[j];
-                if (forward<0) cand[i].d*=3;
+                if(air_guns(own)==2){
+                    float side=0;for(int j=0;j<3;j++)side+=(cand[i].c[j]-pos[j])*live.right[j];
+                    if((b->seat==1?side:-side)<0)cand[i].d*=4;
+                }else if (forward<0) cand[i].d*=3;
             }
         }
     }
-    for (int k = 0, checks = 0; k < cn && checks < (airGunner ? 2*VT_LOS : VT_LOS); k++) {
+    for (int k = 0, checks = 0; k < cn && checks < ((airGunner || mg) ? 2*VT_LOS : tank && b->seat==0 ? VT_LOS+2 : VT_LOS); k++) {
         int m = k; for (int j = k + 1; j < cn; j++) if (cand[j].d < cand[m].d) m = j;   /* (next nearest) */
         if (m != k) { __typeof__(cand[0]) tmp = cand[k]; cand[k] = cand[m]; cand[m] = tmp; }
         checks++;
@@ -3085,8 +3114,22 @@ static TurretCal *turret_think(Bot *b, double now, const VehicleInfo *vi, int se
 {
     TurretCal *t = turcal_for(vi,seat,1,now);
     if (!t) return NULL;
+    /* Finish an active pass before braking for an optional turret test. */
+    if(seat==0 && b->bypassN && !turret_calibrating(b))return t->state>0?t:NULL;
     if(t->state==1 && !t->havePitch && seat==0 && veh_tracked(vi->name) &&
-       now>=t->retryAt && b->tSpeed<1 && now>b->engageUntil && g_turOwner<0) t->state=0;
+       now>=t->retryAt && b->tSpeed<1 && (now>b->engageUntil || now-b->vFireAt>4) && g_turOwner<0){
+        t->pitchRetry=1;t->state=0;
+    }
+    int mg=armour_mg(vi,seat);
+    /* Give the main gun first use of a quiet hull. Avoid starving the
+       gunner when the driver keeps a distant contact indefinitely. */
+    if(seat==1 && !t->state && !b->tStage && vi->kind==VK_GROUND && veh_tracked(vi->name)){
+        Bot *driver=bot_of_player(eng_vehicle_occupant(vi->entity,0));
+        if(driver && driver->vehicle==vi->entity && driver->engageUntil>now){
+            if(!t->waitSince)t->waitSince=now;
+            if(now-t->waitSince<4 || (driver->tTgtVeh && dist3(vi->pos,driver->tTarget)<65))return NULL;
+        }
+    }
     if (t->state) { if (b->tStage) turret_release(b); return t->state > 0 ? t : NULL; }
     /* 1.8.3: a light vehicle's driver has no gun (live: 'Cav' counted as armour - its driver ran the turret test again
        and again, sitting still in the seat each time, and blocked every other vehicle's test meanwhile) */
@@ -3107,7 +3150,7 @@ static TurretCal *turret_think(Bot *b, double now, const VehicleInfo *vi, int se
        measurement. Restarting at each acceleration starves moving crews. */
     if (!heli && seat==1 && b->tSpeed>2.5f && !turret_calibrating(b)) {
         if (!t->waitSince) t->waitSince=now;
-        if (now-t->waitSince<10) return NULL;
+        if (now-t->waitSince<(mg?3:10)) return NULL;
     }
     t->waitSince=0;
     if (heli) { const DriveCalib *hc = calib_for(vi->data, 0); if (!hc || hc->ok <= 0) return NULL; }   /* helicopters: after the pilot's own test */
@@ -3119,33 +3162,45 @@ static TurretCal *turret_think(Bot *b, double now, const VehicleInfo *vi, int se
     double tt = now - b->tAt;
     switch (b->tStage) {
     case 0: case 1: {
-        int r = tur_search(vi->entity, vi->pos, 120);
-        if (r < 0) { if (!heli && veh_armoured(vi->name) && seat<=1) t->retryAt=now+12+seat*3;
+        int abrams=seat==0 && (name_has(vi->name,"ABRAMS") || name_has(vi->name,"M1A2"));
+        int expanded=abrams || (mg && t->fails>0);
+        int r = tur_search(vi->entity, vi->pos, expanded?48:120,expanded);
+        if (r < 0) { if(mg){t->fails++;t->retryAt=now+4;}
+            else if (!heli && veh_armoured(vi->name) && seat<=1) t->retryAt=now+12+seat*3;
             else if (++t->fails>=3 || (seat!=1 || heli)) t->state=-1;
             else t->retryAt=now+45; rt_log("vehicles: '%s' seat %d - no turret transform found (%s)", vi->name, seat, t->state ? "holding fire" : "tried again later"); turret_release(b); return NULL; }
         if (r == 0) { b->tStage = 1; return NULL; }
+
         t->havePitch = 0; t->pitchOff = 0;   /* (a re-test starts clean: 1.7.9 kept the last test's elevation part) */
         if (!b->tLogged++) rt_log("vehicles: '%s' seat %d - %d candidate transform(s), testing the turret inputs", vi->name, seat, r);
+        if(t->pitchRetry==1){
+            float r0,p0;t->pitchRetry=0;
+            if(tur_read(vi->entity,&t->yaw,vi,&r0,&p0)){
+                b->tStage=5;b->tAct=b->tBase=0;b->tAt=now;
+                tur_reset_noise();tur_baseline(vi->entity,vi);return NULL;
+            }
+        }
         /* 1.8.2: first look straight ahead along the hull and give a turret that follows the aim 1.5 s to come round:
            live, IFV turrets were found "turned 149 / 160 / -123 degrees when tested" (left where the gunner had been
            looking), and the forward offset guessed from that put their guns 30-60 degrees off the target */
         { const DriveCalib *dc = calib_for(vi->data, 0); float fh = vi->heading + (dc && dc->fwdSign < 0 ? PI : 0);
           b->yaw = yaw_from_heading(fh); b->pitch = 0; }
-        b->tStage = 2; b->tAct = 0; b->tAt = now + 1.3; tur_baseline(vi->entity, vi); return NULL; }
+        b->tStage = 2; b->tAct = 0; b->tAt = now + (mg?.18:1.3); tur_baseline(vi->entity, vi); return NULL; }
     case 2:   /* settle (the last input still lands for a frame or two), then drop anything that moves by itself */
         if (tt < 0) return NULL;
         if (tt < 0.2) { b->tBase = 0; return NULL; }
         if (!b->tBase) { b->tBase = 1; tur_baseline(vi->entity, vi); return NULL; }
-        if (tt < 0.6) return NULL;
+        if (tt < (mg?.36:.6)) return NULL;
         tur_mark_noisy(vi->entity, vi, 0.04f, 0);
         b->tBaseYaw = b->yaw; b->tBasePitch = b->pitch;
         while (yl[b->tAct] >= 0 && yl[b->tAct] == steerAct) b->tAct++;
-        if (yl[b->tAct] < 0) {
+        if (yl[b->tAct] < 0 || (mg && b->tAct>0 && t->fails<2)) {
             /* 1.8.0: three tries before giving up on the seat for the round (live: the Abrams's main gun failed once - a
                moving or shaken vehicle - and its driver turned the hull at targets for the rest of the round) */
             /* (a tank's or IFV's main gun; 1.8.4: and a ground vehicle's machine-gun seat (seat 1) - live 1.8.2, every T-90 and
                Abrams MG seat failed one test, tested on the move, and fired blind for the rest of the round) */
-            if (!heli && veh_armoured(vi->name) && seat<=1) t->retryAt=now+12+seat*3;
+            if(mg){t->fails++;t->retryAt=now+4;}
+            else if (!heli && veh_armoured(vi->name) && seat<=1) t->retryAt=now+12+seat*3;
             else if (++t->fails>=3 || (seat!=1 || heli)) t->state=-1;
             else t->retryAt=now+45;
             rt_log("vehicles: '%s' seat %d - no input turned a turret%s", vi->name, seat, t->state ? "" : " - tried again later");
@@ -3154,14 +3209,14 @@ static TurretCal *turret_think(Bot *b, double now, const VehicleInfo *vi, int se
     case 3: {
         tur_apply(b, yl[b->tAct], 0.6f);
         float amt; int c = tur_moved(vi->entity, vi, 0, &amt);
-        if (c >= 0 && fabsf(amt) > 0.15f) { b->tCand = c; b->tD1 = amt; b->tStage = 4; b->tAt = now; return NULL; }
-        if (tt > 1.6) { tur_apply(b, yl[b->tAct], 0); b->tAct++; b->tStage = 2; b->tAt = now; tur_baseline(vi->entity, vi); }
+        if (c >= 0 && fabsf(amt) > (mg?.095f:.15f)) { b->tCand = c; b->tD1 = amt; b->tStage = 4; b->tAt = now; return NULL; }
+        if (tt > (mg?.85:1.6)) { tur_apply(b, yl[b->tAct], 0); b->tAct++; b->tStage = 2; b->tAt = now; tur_baseline(vi->entity, vi); }
         return NULL; }
     case 4: {   /* back the other way: it has to follow */
         tur_apply(b, yl[b->tAct], yl[b->tAct] == TUR_VIEW_YAW ? 0.0f : -0.6f);
         float back = tur_change(vi->entity, vi, b->tCand, 0);
         if (fabsf(back) < fabsf(b->tD1) * 0.4f) { b->tStage = 10; b->tAt = now; return NULL; }   /* and once more the first way */
-        if (tt > 2.0) { tur_apply(b, yl[b->tAct], 0); b->tAct++; b->tStage = 2; b->tAt = now; tur_baseline(vi->entity, vi); }
+        if (tt > (mg?.85:2.0)) { tur_apply(b, yl[b->tAct], 0); b->tAct++; b->tStage = 2; b->tAt = now; tur_baseline(vi->entity, vi); }
         return NULL; }
     case 10: {   /* third push: something else moving by chance (another seat's turret) does not follow three times */
         tur_apply(b, yl[b->tAct], 0.6f);
@@ -3188,15 +3243,47 @@ static TurretCal *turret_think(Bot *b, double now, const VehicleInfo *vi, int se
             tur_reset_noise();
             b->tStage = 5; b->tAct = 0; b->tAt = now; tur_baseline(vi->entity, vi); return NULL;
         }
-        if (tt > 2.0) { tur_apply(b, yl[b->tAct], 0); b->tAct++; b->tStage = 2; b->tAt = now; tur_baseline(vi->entity, vi); }
+        if (tt > (mg?.85:2.0)) { tur_apply(b, yl[b->tAct], 0); b->tAct++; b->tStage = 2; b->tAt = now; tur_baseline(vi->entity, vi); }
         return NULL; }
+    case 11: case 12: case 13: {
+        /* Establish a quiet baseline, then command opposite pitch pulses.
+           Read each pose once per phase instead of polling every frame. */
+        float dir=b->tAct?-1.f:1.f;
+        int phase=b->tStage-10;
+        if(tt<(phase==1?.16:phase==2?.48:.61)){
+            tur_apply(b,BC2_EiaPitch,phase==1?0:phase==2?.8f*dir:-.8f*dir);return NULL;
+        }
+        float sign;
+        int ok=tur_elevation(vi->entity,vi,phase,dir,&t->pitch,&sign);
+        if(phase<3){
+            b->tStage++;b->tAt=now;
+            tur_apply(b,BC2_EiaPitch,phase==1?.8f*dir:-.8f*dir);return NULL;
+        }
+        tur_apply(b,BC2_EiaPitch,0);
+        if(ok){
+            t->pitchAct=BC2_EiaPitch;t->pitchSign=sign;t->pitchOff=0;t->havePitch=1;
+            rt_log("elevation: %s %08x axis %d response %+.0f depth %d offset %x",vi->name,vi->entity,t->pitch.row,sign,t->pitch.depth,t->pitch.off[t->pitch.depth]);
+            b->tStage=8;return NULL;
+        }
+        if(!b->tAct){b->tAct=1;b->tAt=now;b->tStage=5;return NULL;}
+        rt_log("elevation: %s %08x no reversible axis out of %d poses",vi->name,vi->entity,tur_count());
+        b->tStage=8;t->pitchRetry=0;
+        return NULL;
+    }
     case 5:
+        if((mg || (seat==0 && (name_has(vi->name,"ABRAMS") || name_has(vi->name,"M1A2")))) &&
+           steerAct!=BC2_EiaPitch){
+            if(tt<.25)return NULL;
+            tur_elevation(vi->entity,vi,0,1,NULL,NULL);
+            b->tAt=now;b->tStage=11;return NULL;
+        }
         if (tt < 0.2) { b->tBase = 0; return NULL; }
-        if (!b->tBase) { b->tBase = 1; tur_baseline(vi->entity, vi); return NULL; }
+        if (!b->tBase) { b->tBase = 1; tur_reset_noise();tur_baseline(vi->entity, vi); return NULL; }
         if (tt < 0.6) return NULL;
         tur_mark_noisy(vi->entity, vi, 0.03f, 1);
         b->tBaseYaw = b->yaw; b->tBasePitch = b->pitch;
-        b->tStage = pitchList[b->tAct] >= 0 && pitchList[b->tAct] != steerAct ? 6 : 8; b->tAt = now; return NULL;
+        while(pitchList[b->tAct]>=0 && pitchList[b->tAct]==steerAct)b->tAct++;
+        b->tStage = pitchList[b->tAct] >= 0 ? 6 : 8; b->tAt = now; return NULL;
     case 6: {   /* up, then down: a gun resting at its lowest (or highest) elevation does not move one way (1.4 tried one way only:
                    "no elevation found" on the T-54, the Gaz-69 and the Huey) */
         float push = tt < 1.0 ? 0.8f : -0.8f;   /* (1.8.0: longer and harder - IFV guns elevate slowly: "no elevation found") */
@@ -3221,21 +3308,22 @@ static TurretCal *turret_think(Bot *b, double now, const VehicleInfo *vi, int se
             if(seat==0 && veh_tracked(vi->name)){
                 /* Preserve the measured traverse. Only permit settled, nearly
                    level shots until we can recheck elevation at a quiet stop. */
-                t->retryAt=now+25; t->state=1;t->calVeh=vi->entity;
+                t->retryAt=now+10; t->state=1;t->calVeh=vi->entity;
                 turret_release(b);b->tIy=b->tIp=b->viewOffY=b->viewOffP=0;
-                rt_log("vehicles: %s driver using level fallback until next quiet stop",vi->name);
+                rt_log("vehicles: %s driver using level fallback until next quiet stop %08x",vi->name,vi->entity);
                 return t;
             }
-            t->retryAt=now+15;
+            if(mg)t->fails++;
+            t->retryAt=now+(mg?4:15);
             turret_release(b);
-            rt_log("vehicles: %s elevation unresolved, retrying after 15 seconds",vi->name);
+            rt_log("vehicles: %s elevation unresolved, retrying after %.0f seconds",vi->name,t->retryAt-now);
             return NULL;
         }
         /* A yaw-only mount can point sideways. If the same measured
            vector also follows elevation, a quarter turn would make it
            parallel to the elevation axle. Do not freeze a test turn in
            as the permanent gunner offset. */
-        if(seat==1 && t->havePitch && same_axis(&t->yaw,&t->pitch) &&
+        if((seat==1 || air_gun(vi,seat) || (seat==0 && veh_tracked(vi->name))) && t->havePitch && same_axis(&t->yaw,&t->pitch) &&
            fabsf(fabsf(t->yawOff)-PI*0.5f)<0.02f){
             const DriveCalib *dc=calib_for(vi->data,0);
             t->yawOff=dc && dc->fwdSign<0 ? PI : 0;
@@ -3412,6 +3500,7 @@ int vehicle_aim_regression(void)
 static int name_has(const char *n,const char *sub);
 /* Seat-zero alternate weapons from the stock BC2 vehicle blueprints. */
 static int blast_clear(Bot *b,const float *impact);
+#include "armour323.inc"
 enum { VSEC_NONE, VSEC_COAX, VSEC_MISSILE, VSEC_FLAME };
 static int use_vehicle_secondary(const VehicleInfo *vi, int seat, const VehicleInfo *target,
                                  int vehicleTarget, float distance)
@@ -3442,12 +3531,12 @@ static int vehicle_shoot(Bot *b, double now, const VehicleInfo *vi, int seat, in
         static double last[MAX_BOTS]; int me = (int)(b - g_bots); double d = now - last[me]; last[me] = now;
         if (d > 0 && d < 0.2) g_vgFire[cat] += d;
         if(!b->tTgtVeh)trial_fire(b,now,crew_group(vi,seat),dist3(vi->pos,b->tTarget),b->tTgtRef);
-        if ((vi->kind==VK_HELI || veh_armoured(vi->name)) && seat==1 && b->tTgtRef && now-b->vFireAt>0.5) {
+        if ((air_gun(vi,seat) || (veh_armoured(vi->name) && seat==1)) && b->tTgtRef && now-b->vFireAt>0.5) {
             const VehicleInfo *target=b->tTgtVeh ? veh_info(b->tTgtRef) : NULL;
             if (!b->tTgtVeh || (target && target->kind!=VK_HELI && target->kind!=VK_FIXED)) {
                 static unsigned logged[5];
                 if (g_cfg.verbose || logged[b->team]++<12)
-                    rt_log("gunner fire: %s in %s seat 1 at %s",b->name,vi->name,target?target->name:"infantry");
+                    rt_log("gunner fire: %s in %s seat %d at %s",b->name,vi->name,seat,target?target->name:"infantry");
             }
         }
         if (veh_armoured(vi->name) && now>=b->gunReport) {
@@ -3464,22 +3553,50 @@ static int vehicle_shoot_inner(Bot *b, double now, const VehicleInfo *vi, int se
     /* speed of the vehicle (turret test waits for a stop on the ground) */
     { float d = dist3(vi->pos, b->tPrevPos); memcpy(b->tPrevPos, vi->pos, 12); b->tSpeed = b->tSpeed * 0.8f + fminf(d * 30.0f, 40) * 0.2f; }
     TurretCal *t = turret_think(b, now, vi, seat, steerAct);
-    if (turret_calibrating(b) || veh_test_running(vi->entity, b)) return 0;
+    if (turret_calibrating(b))return 0;
+    if (veh_test_running(vi->entity,b)) {
+        if(!t || seat!=0 || vi->kind!=VK_GROUND || !veh_tracked(vi->name))return 0;
+        if(g_bots[g_turOwner].seat==1 && now-g_turOwnerAt<3.5 &&
+           !(b->tTgtVeh && b->tTgtRef && dist3(vi->pos,b->tTarget)<65))return 0;
+        /* Keep looking while the MG tests. If a threat appears, interrupt
+           that test before issuing inputs so it cannot learn the main gun. */
+        if(now<b->shootAt)return 0;
+        float pos[3];int vehTarget;
+        if(!vehicle_target(b,vi->pos,450,pos,&vehTarget,0)){
+            b->shootAt=now+.20;return 0;
+        }
+        Bot *other=&g_bots[g_turOwner];
+        TurretCal *mg=turcal_for(vi,other->seat,0,now);
+        if(mg){mg->retryAt=now+5;mg->fails++;}
+        turret_release(other);
+        b->tTgtRef=0;
+    }
     const TurPath *yp=t?&t->yaw:NULL, *pp=t?&t->pitch:NULL;
     int hp=t && t->havePitch;
     float tp[3]; int isVeh = 0;
     /* 1.7.7: tank and IFV guns reach further - a main gun 450 m (enemy vehicles count as 0.7x as far, so armour out to
        ~640 m), other ground gun seats 300 m; helicopters as before. The aim already allows for the shell's drop. */
     float range = vi->kind == VK_HELI ? 400 : (seat == 0 && veh_armoured(vi->name)) ? 450 : seat == 0 ? 260 : 300;
+    int remoteMG=armour_mg(vi,seat);
+    int tankDriver=seat==0 && vi->kind==VK_GROUND && veh_tracked(vi->name);
+    CoverShot *cs=&coverShots[b-g_bots];
+    if(cs->level!=g_world.levelSerial || cs->veh!=vi->entity || !tankDriver)
+        *cs=(CoverShot){.level=g_world.levelSerial,.veh=vi->entity};
     if (now >= b->shootAt) {
-        b->shootAt=now+gun_scan(vi->kind==VK_GROUND && veh_tracked(vi->name),b->tTgtRef!=0);
+        cs->breach=0;
+        b->shootAt=now+(remoteMG?mg_scan(b->tTgtRef!=0):gun_scan(vi->kind==VK_GROUND && veh_tracked(vi->name),b->tTgtRef!=0));
         float hp[3];
         uint32_t previous = b->tTgtRef, he = 0;
-        if (vi->kind == VK_HELI && !veh_on_ground(vi->pos) && enemy_heli(b, vi, 450, hp, &he)) {
+        if (vi->kind == VK_HELI && air_guns(vi)<2 && !veh_on_ground(vi->pos) && enemy_heli(b, vi, 450, hp, &he)) {
             memcpy(b->tTarget, hp, 12); b->engageUntil = now + 1.0; b->tTgtRef = he; b->tTgtVeh = 1;
         } else if (vehicle_target(b, vi->pos, range, tp, &isVeh, vi->kind==VK_HELI)) {
             if (now > b->engageUntil + 3 && dist3(vi->pos, tp) > 260) { static int lr; if (lr++ < 30 || g_cfg.verbose) rt_log("vehicles: %s in '%s' engages %s %.0f m away", b->name, vi->name, isVeh ? "an enemy vehicle" : "an enemy", dist3(vi->pos, tp)); }
             memcpy(b->tTarget, tp, 12); b->engageUntil = now + 1.0;
+            if(tankDriver){
+                cs->ref=isVeh?0:b->tTgtRef;cs->seen=now;memcpy(cs->last,tp,12);
+            }
+        } else if(tankDriver && !b->tTgtVeh && cover_face(cs,vi,b,now)){
+            cs->breach=1;b->engageUntil=cs->seen+1.35;
         } else { b->tTgtRef = 0; b->engageUntil = 0; }
         if (previous != b->tTgtRef) {
             b->shellUntil=0;
@@ -3495,14 +3612,18 @@ static int vehicle_shoot_inner(Bot *b, double now, const VehicleInfo *vi, int se
         b->viewOffY *= 0.98f; b->viewOffP *= 0.98f;
         return 0;
     }
-    track_gun_target(b, now);
+    if(cs->breach){
+        if(cs->ref!=b->tTgtRef || dist3(cs->wall,b->tTarget)>3.5f || now<cs->next){
+            b->shootAt=0;return 0;
+        }
+        memcpy(b->tTarget,cs->wall,12);memset(b->tgtVel,0,sizeof b->tgtVel);b->tgtSeenAt=0;
+    }else track_gun_target(b, now);
     memcpy(tp, b->tTarget, 12);
     int secondary = use_vehicle_secondary(vi, seat, b->tTgtVeh ? veh_info(b->tTgtRef) : NULL,
                                           b->tTgtVeh, dist3(vi->pos,tp));
-    int tankDriver=seat==0 && vi->kind==VK_GROUND && veh_tracked(vi->name);
+    if(cs->breach)secondary=VSEC_NONE;
     float targetRange=dist3(vi->pos,tp);
-    if(tankDriver && !b->tTgtVeh && secondary==VSEC_COAX && targetRange>=17 &&
-       (now>=b->nextShell || (now<b->shellUntil && b->shellRef==b->tTgtRef)) && blast_clear(b,tp)) secondary=VSEC_NONE;
+    if(tankDriver && !b->tTgtVeh && secondary==VSEC_COAX && targetRange>=17 && blast_clear(b,tp)) secondary=VSEC_NONE;
     float flightTime=0,impact[3];
     int action = secondary ? BC2_EiaAltFire : BC2_EiaFire;
     {   /* lead the target and hold over for the drop: main guns / heavy guns ~300 m/s, machine guns ~600 m/s */
@@ -3514,13 +3635,14 @@ static int vehicle_shoot_inner(Bot *b, double now, const VehicleInfo *vi, int se
         b->aimSample=band+1;flightTime=tf;
         for (int j = 0; j < 3; j++) tp[j] += b->tgtVel[j] * tf;
         memcpy(impact,tp,12);
-        if(seat==1)tp[1]+=4.905f*tf*tf;
+        if(seat==1 || air_gun(vi,seat))tp[1]+=4.905f*tf*tf;
         /* 1.8.1: hold-over for shells only (main guns), half of it and from 100 m: the full drop of a 300 m/s round put
            every shot 2-5 m high at 200-300 m, and machine guns got it too */
         float dd = dist3(vi->pos, tp);
         if (!secondary && seat == 0 && veh_armoured(vi->name) && dd > 100) { float t2 = (dd - 100) / 300.0f; tp[1] += 0.25f * 9.81f * t2 * t2; }
     }
     float gun[3] = {vi->pos[0] + vi->up[0] * 2.4f, vi->pos[1] + vi->up[1] * 2.4f, vi->pos[2] + vi->up[2] * 2.4f};
+    if(remoteMG)for(int j=0;j<3;j++)gun[j]=vi->pos[j]+vi->up[j]*mg_height(vi->name);
     int mainGun = !secondary && seat == 0 && vi->kind != VK_HELI && veh_armoured(vi->name);
     float wantRel, wantPit; hull_angles(vi, gun, tp, flip, &wantRel, &wantPit);
     if (!t) return 0; /* Do not rotate an unmeasured gun before taking its baseline. */
@@ -3539,18 +3661,25 @@ static int vehicle_shoot_inner(Bot *b, double now, const VehicleInfo *vi, int se
         b->yaw += b->viewOffY; while (b->yaw < 0) b->yaw += TWO_PI; while (b->yaw >= TWO_PI) b->yaw -= TWO_PI;
     } else {
         /* PI on a rate input: the integral takes out the lag on a moving target / moving vehicle */
+        if(tankDriver && ey*b->tIy<0)b->tIy=0;
         if (fabsf(ey) < 0.15f) b->tIy = fmaxf(-0.4f, fminf(0.4f, b->tIy + ey * 0.033f * 4.0f)); else b->tIy = 0;
         b->levels[t->yawAct] = fmaxf(-1, fminf(1, t->yawSign * (ey * 2.5f + b->tIy)));
     }
     int pitchRead = 0;
     float ep = 0;
-    if (hp) { float r2, p2; if (tur_read(vi->entity, pp, vi, &r2, &p2)) { pitchRead = 1; p2 -= t->pitchOff; ep = wantPit - p2;
+    if (hp) { float r2, p2; if (tur_read(vi->entity, pp, vi, &r2, &p2)) { pitchRead = 1; p2 -= t->pitchOff;
+            /* A rear-facing pose pitches down when the muzzle pitches up.
+               Normalize both feedback and command to the Abrams Pitch axis. */
+            if(tankDriver && t->pitchAct==BC2_EiaPitch && t->pitchSign<0 &&
+               (name_has(vi->name,"ABRAMS") || name_has(vi->name,"M1A2")))p2=-p2;
+            ep = wantPit - p2;
             if (t->pitchAct == TUR_VIEW_PITCH) {
                 if (slew < 0.004f && fabsf(ep) < 0.4f) b->viewOffP = fmaxf(-0.4f, fminf(0.4f, b->viewOffP + ep * 0.15f * t->pitchSign));
                 b->pitch = fmaxf(-1.2f, fminf(1.2f, b->pitch + b->viewOffP));
             } else {
+                if(tankDriver && ep*b->tIp<0)b->tIp=0;
                 if (fabsf(ep) < 0.15f) b->tIp = fmaxf(-0.4f, fminf(0.4f, b->tIp + ep * 0.033f * 4.0f)); else b->tIp = 0;
-                b->levels[t->pitchAct] = fmaxf(-1, fminf(1, t->pitchSign * (ep * 3.0f + b->tIp)));
+                b->levels[t->pitchAct] = fmaxf(-1, fminf(1, ((tankDriver && t->pitchAct==BC2_EiaPitch && (name_has(vi->name,"ABRAMS") || name_has(vi->name,"M1A2")))?1.f:t->pitchSign) * (ep * 3.0f + b->tIp)));
             } } }
     float distance = fmaxf(1, dist3(gun, tp));
     float tolerance = fminf(0.08f, (b->tTgtVeh ? 1.6f : 0.65f) / distance + 0.003f);
@@ -3559,24 +3688,25 @@ static int vehicle_shoot_inner(Bot *b, double now, const VehicleInfo *vi, int se
         return 1;
     }
     int tankWeapon=vi->kind==VK_GROUND && veh_armoured(vi->name);
-    if(seat==1) tolerance=fminf(0.065f,(b->tTgtVeh ? 1.75f : 0.78f)/distance);
+    if(seat==1 || air_gun(vi,seat)) tolerance=fminf(0.065f,(b->tTgtVeh ? 1.75f : 0.78f)/distance);
     if(tankDriver && !b->tTgtVeh && mainGun)
-        tolerance=fminf(0.075f,1.35f/distance+0.003f);
-    if(tankDriver && distance>75)
-        tolerance=fminf(tolerance,(b->tTgtVeh?1.65f:mainGun?1.20f:0.72f)/distance);
+        tolerance=fminf(0.075f,0.90f/distance+0.001f);
+    if(tankDriver)
+        tolerance=fminf(tolerance,(b->tTgtVeh?1.55f:mainGun?1.05f:0.65f)/distance);
     int aligned=pitchRead && hypotf(ey*cosf(wantPit),ep)<tolerance;
-    if(!hp && tankDriver){
-        if(fabsf(ey)>tolerance || slew>0.009f || fabsf(wantPit)>0.055f || distance>95)
+    if(!hp && tankDriver && !cs->breach){
+        if(fabsf(ey)>tolerance || slew>0.009f || fabsf(wantPit)*distance>(b->tTgtVeh?1.3f:.85f) || distance>95)
             b->settledGunAt=0;
         else if(!b->settledGunAt) b->settledGunAt=now;
         else aligned=now-b->settledGunAt>=0.12;
     }
     /* Let the velocity estimator see a second sample before committing
        a long shot. Close threats still get an immediate response. */
-    if(now-b->tac.gunLockAt<shot_delay(tankDriver,distance))aligned=0;
+    if(now-b->tac.gunLockAt<(remoteMG?mg_delay(distance):shot_delay(tankDriver,distance)))aligned=0;
     float radius=b->tTgtVeh ? 4.5f : 0.65f;
     int clear=aligned && (tankWeapon ? veh_los(gun,b->tTarget,radius) :
                          los_clear(gun,b->tTarget,b->tTgtVeh?2.0f:0.65f));
+    if(clear && cs->breach && !blast_clear(b,impact))clear=0;
     if(clear && dist2d(impact,b->tTarget)>1.0f && !veh_los(gun,impact,radius))clear=0;
     if(clear && !crew_clear(b,gun,impact,flightTime,(mainGun || secondary==VSEC_MISSILE)?6.0f:0))clear=0;
     if(clear && tankDriver && !b->tTgtVeh){
@@ -3599,7 +3729,7 @@ static int vehicle_shoot_inner(Bot *b, double now, const VehicleInfo *vi, int se
         rt_log("tank aim: %s %08x seat %d %s yaw error %.2f pitch error %.2f offset %.0f range %.0f %s",
                vi->name,vi->entity,seat,seat?"MG":secondary?"secondary":"cannon",
                ey*57.2958f,ep*57.2958f,t->yawOff*57.2958f,distance,
-               !aligned?"tracking":clear?"aligned":"blocked");
+               !pitchRead && !aligned?"elevation unavailable":!aligned?"tracking":clear?"aligned":"blocked");
     }
     if (clear) {
         if (mainGun) {
@@ -3615,10 +3745,21 @@ static int vehicle_shoot_inner(Bot *b, double now, const VehicleInfo *vi, int se
                 if(tankDriver){
                     int rapid=name_has(vi->name,"BRADLEY") || name_has(vi->name,"BMD") ||
                         name_has(vi->name,"M3A3") || name_has(vi->name,"BMP");
-                    b->shellRef=b->tTgtRef;b->shellUntil=now+(rapid?.06:.12);
-                    b->nextShell=now+(rapid?.16:b->tTgtVeh?.28:3.2);
-                    if(g_cfg.verbose) rt_log("tank trigger: %s main at %s %.0fm",vi->name,b->tTgtVeh?"vehicle":"infantry",distance);
+                    b->shellRef=b->tTgtRef;b->shellUntil=now+(rapid?.065:.10);
+                    b->nextShell=now+(rapid?.11:.15);
+                    if(cs->breach){
+                        cs->next=now+10;cs->ref=0;b->shootAt=now;b->shellUntil=0;
+                        rt_log("armour: %s thin cover trigger at %.1fm",vi->name,distance);
+                    }
+                    if(g_cfg.verbose && now>=b->triggerLog){ b->triggerLog=now+1;rt_log("tank trigger: %s main at %s %.0fm",vi->name,cs->breach?"cover":b->tTgtVeh?"vehicle":"infantry",distance);}
                 }
+            }
+        }
+        else if(remoteMG && !b->tTgtVeh){
+            if(mg_burst(now,&b->burstUntil,distance))b->levels[action]=1;
+            if(now>=b->triggerLog){
+                rt_log("mg infantry: %s team %d %08x range %.0f trigger %d",vi->name,b->team,vi->entity,distance,b->levels[action]>0);
+                b->triggerLog=now+1;
             }
         }
         else { if (now > b->burstUntil + (tankWeapon?.12:.25)) b->burstUntil = now + randr(0.4f, 1.1f); if (now < b->burstUntil) b->levels[action] = 1; }
@@ -3731,11 +3872,7 @@ static void heli_brain(Bot *b, double now, float dt, const VehicleInfo *vi, int 
     float vx = (vi->pos[0] - b->hPrevPos[0]) / sdt, vz = (vi->pos[2] - b->hPrevPos[2]) / sdt;
     if (inFor < 0.2) { vy = pr = rr = yr = vx = vz = 0; }
     b->hPrevY = vi->pos[1]; b->hPrevPitch = pitch; b->hPrevRoll = roll; b->hPrevHeading = heading; memcpy(b->hPrevPos, vi->pos, 12);
-    if (inFor < 8 && agl < 2.0f) {   /* a teammate is walking over to the gunner / passenger seats: wait for them on the pad */
-        int boarding = 0;
-        for (int k = 0; k < MAX_BOTS; k++) { Bot *o = &g_bots[k]; if (o != b && o->used && o->vehRole == VR_PASSENGER && o->vehicle == vi->entity && !o->vehSince) boarding++; }
-        if (boarding) { b->hStateAt = 0; b->levels[BC2_EiaThrottle] = 0; return; }
-    }
+    if(wait_aircrew(b,vi,now,inFor,agl,sqrtf(vx*vx+vy*vy+vz*vz),fmaxf(fabsf(roll),fabsf(pitch))))return;
     double t = now - b->hStateAt;
     if (inFor < 0.1 || b->hStateAt <= 0) { heli_set(b, c->ok > 0 ? HS_CLIMB : HS_TEST_LIFT, now); b->hBias = 0; b->hHaveLand = 0; t = 0; }
     /* a crash on the way (upside down / hitting the ground fast) is counted against this type */
@@ -3803,7 +3940,7 @@ static void heli_brain(Bot *b, double now, float dt, const VehicleInfo *vi, int 
         float fwdSpeed = vx * sinf(heading) + vz * cosf(heading), want = fminf(28.0f, d * 0.18f);
         if (fabsf(wrap_pi(wantHeading - heading)) > 0.5f) want = 3;
         wantPitch = -fmaxf(-0.25f, fminf(0.30f, (want - fwdSpeed) * 0.03f));
-        int passengers = 0; for (int s2 = 2; s2 < vi->seats; s2++) if (eng_vehicle_occupant(vi->entity, s2)) passengers++;   /* seat 1 is the gunner: stays */
+        int passengers = 0; for (int s2=1+air_guns(vi); s2<vi->seats; s2++) if(eng_vehicle_occupant(vi->entity,s2))passengers++;
         if (d < 25 && fabsf(fwdSpeed) < 6) { if (b->hHaveLand && passengers) heli_set(b, HS_LAND, now); else { heli_set(b, HS_LOITER, now); b->hLoiterUntil = now + randr(60, 100); } }
         if (now - b->vehProgressAt > 60) { rt_log("vehicles: %s is not getting closer in '%s' - landing", b->name, vi->name); heli_set(b, HS_LAND, now); b->hHaveLand = 0; }
         break; }
@@ -3813,7 +3950,7 @@ static void heli_brain(Bot *b, double now, float dt, const VehicleInfo *vi, int 
         break;
     case HS_GROUND: {
         land = 1;
-        int passengers = 0; for (int s2 = 2; s2 < vi->seats; s2++) if (eng_vehicle_occupant(vi->entity, s2)) passengers++;   /* seat 1 is the gunner: stays */
+        int passengers = 0; for (int s2=1+air_guns(vi); s2<vi->seats; s2++) if(eng_vehicle_occupant(vi->entity,s2))passengers++;
         if (c->ok <= 0 || now - b->vehProgressAt > 90 || f < 0) { heli_set(b, HS_EXIT, now); break; }
         if (t > 4 && (!passengers || t > 15)) { heli_set(b, HS_CLIMB, now);   /* a passenger that stays (a human) does not ground it */ b->hHaveLand = 0; b->vehProgressAt = now; b->hLoiterUntil = now + randr(60, 100); }
         break; }
@@ -4019,6 +4156,7 @@ static void veh_hold(Bot *b, const DriveCalib *c)
 /* 1.6.6: what is in front of a wheeled vehicle's bumper, below the 1.2 m wall feelers: a barrel, a road blocker, a
    low wall (rays at 0.5 m over the ground there), and the ground every 0.8 m - a step or a stair up or down, a kerb
    too high for it, a drop. Returns the distance to the first hazard (1e9 none); kind 1 low obstacle, 2 step, 3 drop. */
+#include "terrain323.inc"
 static float veh_hazard(const VehicleInfo *vi, float heading, float bumper, float stepMax, float range, int *kind, float *where)
 {
     float sx = sinf(heading), sz = cosf(heading), fx = vi->pos[0] + sx * bumper, fz = vi->pos[2] + sz * bumper, h[3], n[3];
@@ -4039,7 +4177,8 @@ static float veh_hazard(const VehicleInfo *vi, float heading, float bumper, floa
             where[0] = x; where[1] = prev; where[2] = z; break;
         }
         float dy = h[1] - prev;
-        if (fabsf(dy) > stepMax && (fabsf(dy - prevD) > stepMax * 0.6f || fabsf(dy) > 0.9f)) { best = d; *kind = 2; where[0] = x; where[1] = h[1]; where[2] = z; break; }
+        if (fabsf(dy) > stepMax && (fabsf(dy - prevD) > stepMax * 0.6f || fabsf(dy) > 0.9f) &&
+           (fabsf(dy)>.52f || !rolling_ground(x,z,sx,sz,prev,stepMax<.35f?.68f:1.05f))) { best = d; *kind = 2; where[0] = x; where[1] = h[1]; where[2] = z; break; }
         prevD = dy; prev = h[1];
     }
     return best;
@@ -4147,6 +4286,27 @@ static int tracks_supported(const float *from, float *to, float hw)
     return 1;
 }
 
+/* Clear a post beside the hull before swinging the corners into a turn. */
+static int pullout_clear(Bot *b,const VehicleInfo *v,float hd)
+{
+    float w,l; veh_size(v->name,&w,&l);
+    float x=sinf(hd), z=cosf(hd);
+    float nose[3]={v->pos[0]+x*l,v->pos[1],v->pos[2]+z*l};
+    float end[3]={nose[0]+x*4.5f,nose[1],nose[2]+z*4.5f};
+    if (!rn_leg(b->team,v->pos,end) || veh_other_near(nose,v->entity,w+.5f) ||
+        veh_other_near(end,v->entity,w+.5f) ||
+        !tracks_supported(v->pos,nose,w) || !tracks_supported(nose,end,w) ||
+        !body_clear(nose,end,w,NULL,0)) return 0;
+    /* Additional rays between the tracks catch narrow posts. */
+    for(int i=-7;i<=7;i++){
+        if(!i)continue;
+        float offset=w*i/8.0f;
+        float a[3]={nose[0]+z*offset,nose[1]+.85f,nose[2]-x*offset};
+        float e[3]={end[0]+z*offset,end[1]+.85f,end[2]-x*offset},hit[3],normal[3];
+        if(eng_ray(a,e,hit,normal) && normal[1]<.6f)return 0;
+    }
+    return 1;
+}
 static int can_reverse(Bot *b, const VehicleInfo *vi, float heading, double now)
 {
     if (vi->entity == b->rearVehicle && now < b->rearCheckAt) return !b->rearBlocked;
@@ -4385,18 +4545,29 @@ static int lane_has_vehicle(const float *a,const float *z,float hw,uint32_t self
     }
     return 0;
 }
+#include "convoy325.inc"
 static int veh_bypass_plan(Bot *b, const VehicleInfo *vi, float ownHW, const float *op, float ohw, float ohl, float gap)
 {
     /* the road's direction at the blocker */
     float a[3], c[3]; route_point_at(b, vi->pos, fmaxf(0, gap - 4), a); route_point_at(b, vi->pos, gap + 4, c);
     float hd = dist2d(a, c) > 1 ? heading_to(a, c) : vi->heading, fx = sinf(hd), fz = cosf(hd), rx = cosf(hd), rz = -sinf(hd);
-    float off = ownHW + ohw + 1.5f, back[3], rejoin[3];
+    int armour=veh_armoured(vi->name);
+    float off = ownHW + ohw + 1.5f, rejoin[3];
     route_point_at(b, vi->pos, gap + ohl + 10.0f, rejoin);
-    (void)back;
     int order[2] = {1, -1}; if (b->laneSide < 0) { order[0] = -1; order[1] = 1; }   /* right first (keep right), unless it chose left before */
-    for (int attempt=0;attempt<4;attempt++) { int sd=order[attempt%2]; if(attempt==2) off+=ownHW+1;
-        float p1[3] = {op[0] - fx * (ohl + 3) + rx * off * sd, op[1], op[2] - fz * (ohl + 3) + rz * off * sd};
-        float p2[3] = {op[0] + fx * (ohl + 3) + rx * off * sd, op[1], op[2] + fz * (ohl + 3) + rz * off * sd};
+    for(int attempt=0;attempt<(armour?6:4);attempt++){
+        int sd=order[attempt%2];
+        if(attempt==2)off=ownHW+ohw+(armour?.85f:ownHW+2.5f);
+        if(attempt==4)off=ownHW+ohw+3.5f;
+        float pad=armour?5.75f:3.f;
+        if(armour){
+            route_point_at(b,vi->pos,gap+ohl+(attempt>=4?17.f:12.f),rejoin);
+            float reach=(rejoin[0]-op[0])*fx+(rejoin[2]-op[2])*fz;
+            if(reach<ohl+pad+2)continue;
+        }
+        float p1[3] = {op[0] - fx * (ohl + pad) + rx * off * sd, op[1], op[2] - fz * (ohl + pad) + rz * off * sd};
+        float p2[3] = {op[0] + fx * (ohl + pad) + rx * off * sd, op[1], op[2] + fz * (ohl + pad) + rz * off * sd};
+        if(!rn_leg(b->team,vi->pos,p1) || !rn_leg(b->team,p1,p2) || !rn_leg(b->team,p2,rejoin))continue;
         if (!navg_drive_line_ok(vi->pos, p1) || !navg_drive_line_ok(p1, p2) || !navg_drive_line_ok(p2, rejoin)) continue;
         if (!tracks_supported(vi->pos, p1, ownHW) || !tracks_supported(p1, p2, ownHW) || !tracks_supported(p2, rejoin, ownHW)) continue;
         if (!body_clear(vi->pos, p1, ownHW, op, ohw + 1.0f) || !body_clear(p1, p2, ownHW, op, ohw + 1.0f) || !body_clear(p2, rejoin, ownHW, op, ohw + 1.0f)) continue;
@@ -4404,7 +4575,7 @@ static int veh_bypass_plan(Bot *b, const VehicleInfo *vi, float ownHW, const flo
             lane_has_vehicle(p1,p2,ownHW,vi->entity,b->trafEnt) ||
             lane_has_vehicle(p2,rejoin,ownHW,vi->entity,b->trafEnt)) continue;
         memcpy(b->bypass[0], p1, 12); memcpy(b->bypass[1], p2, 12); memcpy(b->bypass[2], rejoin, 12);
-        b->bypassN = 3; b->bypassI = 0; b->bypassSide = sd; b->laneSide = (float)sd;
+        b->passBest=1e6f;b->passProbe=b->passHeld=0;b->passBlocked=0;b->bypassN = 3; b->bypassI = 0; b->bypassSide = sd; b->laneSide = (float)sd;
         return sd;
     }
     return 0;
@@ -4439,7 +4610,8 @@ static void veh_traffic(Bot *b, const VehicleInfo *vi, float vehHeading, float f
     if (now < b->trafAt) return;
     b->hqHold = 0;
     b->trafAt = now + 0.25; b->trafThr = 1.0f; b->trafGap = 99;
-    if (b->pathLen < 2 || b->pastEnd || b->bypassN) return;
+    if(b->bypassN)return;
+    if(b->pathLen<2 || b->pastEnd){b->trafEnt=0;b->trafStillSince=b->trafWaitSince=0;return;}
     float ownHW, ownHL; veh_size(vi->name, &ownHW, &ownHL);
     int best = -1; float bestGap = 35, bestLat = 0; VehicleInfo bl; memset(&bl, 0, sizeof bl);
     for (int i = 0; i < g_world.vehCount; i++) { const VehicleInfo *o = &g_world.veh[i];
@@ -4497,9 +4669,19 @@ static void veh_traffic(Bot *b, const VehicleInfo *vi, float vehHeading, float f
     if (!b->trafStillSince) b->trafStillSince = now;
     if (!b->trafWaitSince) b->trafWaitSince = now;
     uint32_t crewP = eng_vehicle_occupant(bl.entity, 0); int crewed = crewP != 0;
+    int armour=veh_armoured(vi->name);
+    Bot *lead=crewP && player_team(crewP)==b->team?bot_of_player(crewP):NULL;
+    double still=now-b->trafStillSince;
+    int queue=armour && (b->gateWait || now<b->gateLease ||
+        (lead && (lead->gateWait || now<lead->gateLease || now<lead->vehWaitUntil)) ||
+        pass_claimed(b,bl.entity,now));
+    if(queue && bestGap<24){
+        b->trafThr=bestGap>11?.38f:fwdSpeed>2?-.4f:0;
+        b->vehProgressAt=now;b->trafWaitSince=now;return;
+    }
     /* Let a boarding driver or a line of vehicles finish departing. */
     if (b->hqDeparture && crewP && player_team(crewP) == b->team && bestGap < 22 &&
-        now - b->trafStillSince < 24) {
+        still < pass_delay(armour,1,1)) {
         b->hqHold = bestGap < 11;
         b->trafThr = b->hqHold ? 0 : 0.45f;
         b->vehProgressAt = now;
@@ -4507,25 +4689,39 @@ static void veh_traffic(Bot *b, const VehicleInfo *vi, float vehHeading, float f
     }
     b->trafThr = bestGap < 7 ? (fwdSpeed > 2 ? -0.4f : 0.0f) : bestGap < 14 ? 0.45f : 1.0f;
     b->vehProgressAt = now;
-    if (now - b->trafStillSince >= (crewed ? 3.0 : 1.0) && now >= b->bypassTryAt && bestGap < 25) {
+    if(armour && bestGap<11)b->trafThr=fwdSpeed>2?-.45f:0;
+    if(armour && bestGap<4.5f && !queue && still>pass_delay(1,crewed,b->hqDeparture) &&
+       now>b->passBackRetry && fabsf(fwdSpeed)<1.5f && now>=b->reverseUntil &&
+       now>=b->escUntil && can_reverse(b,vi,vehHeading,now)){
+        b->passBackUntil=now+2.7;b->passBackRetry=now+12;
+        b->passBackEntity=bl.entity;memcpy(b->passStart,vi->pos,12);
+        rt_log("tank clearance: %08x making room behind %08x",vi->entity,bl.entity);
+    }
+    if(!queue && (!armour || (bestGap>=4.5f && now>=b->passBackUntil)) && still>=pass_delay(armour,crewed,b->hqDeparture) && now>=b->bypassTryAt && bestGap<25){
         b->bypassTryAt = now + 1.0;
         float ohw, ohl; veh_size(bl.name, &ohw, &ohl);
         float delta=bl.heading-vehHeading, cs=fabsf(cosf(delta)), sn=fabsf(sinf(delta));
         float width=ohw*cs+ohl*sn; ohl=ohl*cs+ohw*sn; ohw=width;
         int sd = veh_bypass_plan(b, vi, ownHW, bl.pos, ohw, ohl, bestGap + ownHL + ohl);
         if (sd) {
-            b->bypassUntil = now + 15; b->trafThr = 1.0f; b->trafStillSince = b->trafWaitSince = 0;
+            if(armour)rt_log("tank pass: %08x around %08x %s side %d gap %.1f after %.1fs",vi->entity,bl.entity,bl.name,sd,bestGap,still);
+            b->passDeadline=now+32;b->bypassUntil = now + 15; b->trafThr = 1.0f; b->trafStillSince = b->trafWaitSince = 0;
             static int bl2; if (bl2++ < 40 || g_cfg.verbose) rt_log("vehicles: %s goes round the stopped '%s' %.0f m ahead on the %s and back onto its route", b->name, bl.name, bestGap, sd > 0 ? "right" : "left");
             return;
         }
     }
-    if (now - b->trafWaitSince > 10) {   /* no way round: that stretch is jammed - another road */
+    if(armour && !queue && lead && lead->vehicle==bl.entity && lead->vehRole==VR_DRIVER &&
+       still>2 && !lead->trafEnt && !lead->bypassN && now>=lead->tankOrderUntil &&
+       now>=lead->tankAdvanceUntil && !lead->pastEnd && lead->pathIdx<lead->pathLen){
+        lead->tankAdvanceUntil=now+5;lead->hullUntil=0;
+    }
+    if (now>=b->passBackUntil && now - b->trafWaitSince > (armour?6:10)) {   /* no way round: that stretch is jammed - another road */
         b->trafWaitSince = now;
         /* 1.8.2: a jam, not a closure - live, a quad stopped for a second at a flag closed the main road for 4 minutes
            and every driver on it re-routed; a vehicle moves on, a closed road stays closed */
         rn_vehicle_jam(bl.pos, crewed ? 1.5f : 3.0f, now);
         /* a second time at the same one: stop waiting for it - backing out and the escape take over */
-        if (b->trafIgnore == bl.entity) { if (++b->trafFails >= 2) { b->trafIgnoreUntil = now + 20; b->trafFails = 0; } } else { b->trafIgnore = bl.entity; b->trafFails = 1; }
+        if (!armour && b->trafIgnore == bl.entity) { if (++b->trafFails >= 2) { b->trafIgnoreUntil = now + 20; b->trafFails = 0; } } else { b->trafIgnore = bl.entity; b->trafFails = 1; }
         b->pathStrict = 0; b->pathAt = 0; memcpy(b->pathFrom, vi->pos, 12);
         static int jl; if (jl++ < 30 || g_cfg.verbose) rt_log("vehicles: %s can't get past the stopped '%s' at (%.0f, %.0f) - takes another road", b->name, bl.name, bl.pos[0], bl.pos[2]);
     }
@@ -4618,7 +4814,9 @@ static int tank_climb_boost(double now, double *until, float pitch, float rise, 
 }
 
 #include "tankrelief.inc"
+#include "push323.inc"
 #include "lightjam.inc"
+#include "depart.inc"
 static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
 {
     b->tac.driverReady=0;
@@ -4644,17 +4842,17 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
         if (eng_vehicle_occupant(veh,i) == b->player) seat = i;
     int role = vi.kind == VK_EMPLACE && seat == 0 ? VR_GUNNER : seat == 0 ? VR_DRIVER : VR_PASSENGER;
     if (b->vehicle != veh || b->seat != seat || b->vehRole != role) {
-        lightJams[b-g_bots].vehicle=0;
+        lightJams[b-g_bots].vehicle=0;bays[b-g_bots].entity=0;
         b->tac.flightCheck=b->tac.pullUpUntil=0;
         turret_release(b);
         b->driverSeatDeadline = 0; b->vehicle = veh; b->seat = seat;
-        b->vehRole = role; b->vehSince = now; b->vehProgressAt = now; b->vehProgressDist = 1e30f;
+        b->pinCheck=b->straightUntil=0; b->vehRole = role; b->vehSince = now; b->vehProgressAt = now; b->vehProgressDist = 1e30f;
         memcpy(b->calibStart, vi.pos, 12); b->calibAt = now; b->steerCalib = 0;
         b->hStateAt = 0; b->hFlag = -2; b->vehEnterUntil = 0;
         if (now < b->exitBlockUntil && (driver || role != VR_PASSENGER)) { b->vehRole = VR_NONE; b->vehicle = 0; veh_hold(b, calib_for(vi.data, 0)); return; }   /* could not get out: sit */
         if (b->vehRole == VR_DRIVER && (g_cfg.vehicles < 2 || (vi.kind != VK_GROUND && vi.kind != VK_UNKNOWN && !(vi.kind == VK_HELI && g_cfg.helicopters) && !(vi.kind == VK_BOAT && g_cfg.boats)))) { vehicle_leave(b, now, "not a vehicle bots drive"); return; }
     }
-    if (g_cfg.botChat && b->vehRole == VR_DRIVER && now >= b->nextRideCheck) {
+    if (vi.kind!=VK_HELI && g_cfg.botChat && b->vehRole == VR_DRIVER && now >= b->nextRideCheck) {
         b->nextRideCheck = now + 8;
         if (fabsf(b->vFwd) < 2 && humans_near(b, 12, 0)) {
             for (int seat = 1; seat < vi.seats; ++seat) if (!eng_vehicle_occupant(veh, seat)) {
@@ -4664,14 +4862,22 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
         }
     }
     if (!b->vehSince) { b->vehSince = now; b->pathLen = 0; b->pathPending = 0; b->pathAt = 0; memcpy(b->pathFrom, vi.pos, 12); b->noRouteSince = 0; b->routeWaitSince = 0; }
+    if(b->bypassN && now>=b->bypassUntil){
+        if(veh_armoured(vi.name))rt_log("tank pass expired: %08x leg %d",vi.entity,b->bypassI);
+        b->bypassN=0;b->trafAt=0;b->trafEnt=0;
+    }
+    if(vi.kind==VK_GROUND && veh_tracked(vi.name) && b->seat==0 && now>=b->tankAuditAt){
+        b->tankAuditAt=now+1;
+        rt_log("tank audit %08x %s team %d at %.1f %.1f hp %.1f target %08x wait %d route %d/%d",vi.entity,vi.name,b->team,vi.pos[0],vi.pos[2],vi.healthOk?vi.health:-1,b->tTgtRef,!!(b->gateWait||b->trafEnt||b->hqHold),b->pathIdx,b->pathLen);
+    }
     if (b->vehicle != b->trafVeh) {
-        b->climbBoostUntil=0; b->armourContact=0; b->armourScanAt=0; b->shellUntil=b->nextShell=b->settledGunAt=b->hullUntil=b->engageCool=b->vFireAt=0;
+        b->pushRetry=b->pushUntil=b->pushCheck=b->extendCheck=b->groundSample=0; b->climbBoostUntil=0; b->armourContact=0; b->armourScanAt=0; b->shellUntil=b->nextShell=b->settledGunAt=b->hullUntil=b->engageCool=b->vFireAt=0;
         b->rocketPulses=0; b->breakUntil=b->rocketNext=b->engageUntil=0;
         float spawn[3];
         b->hqDeparture = vi.kind == VK_GROUND && team_spawn_near(b->team, vi.pos, spawn) && dist2d(spawn, vi.pos) < 85;
         b->gateLease = b->gateProbe = b->gateRetry = 0; b->gateWait = 0; b->pullState = 0; b->pullFlag = -1;
         b->chaseTarget=0; b->chaseRetry=0; b->spacingPeer=0; b->spacingCheckAt=0; b->reliefUntil=b->reliefAgain=b->vehParkAt=b->tankAdvanceUntil=b->tankStillAt=b->tankOrderUntil=0; b->hqHold = 0; b->trafAt = 0; b->trafStillSince = b->trafWaitSince = 0;
-        b->trafVeh = b->vehicle; memcpy(b->vStart, vi.pos, 12); memcpy(b->vProgPos, vi.pos, 12); b->bypassN = 0; b->trafEnt = 0; b->laneUntil = 0; }   /* 1.7.9 */   /* 1.6.6: a route from the vehicle, not from where the soldier was */
+        b->passBackUntil=b->passBackRetry=0;b->trafVeh = b->vehicle; memcpy(b->vStart, vi.pos, 12); memcpy(b->vProgPos, vi.pos, 12); b->bypassN = 0; b->trafEnt = 0; b->laneUntil = 0; }   /* 1.7.9 */   /* 1.6.6: a route from the vehicle, not from where the soldier was */
     if (now < b->vehEnterUntil && b->vehEnterUntil - now < 1.01) { if (b->vehRole == VR_DRIVER) veh_hold(b, calib_for(vi.data, 0)); return; }   /* waiting to retry an exit: stop */
     int f = b->aFlag >= 0 && b->aFlag < g_world.cpCount ? b->aFlag : -1;
     float distFlag = f >= 0 ? dist2d(vi.pos, g_world.cps[f].pos) : 0;
@@ -4697,7 +4903,7 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
     }
     if (b->vehRole == VR_PASSENGER) {
         if (driver) b->driverSeatDeadline = 0;
-        if (driver && b->seat==1 && (is_attack_helicopter(vi.name) || (vi.kind==VK_GROUND && veh_armoured(vi.name)))) {
+        if (driver && player_team(driver)==b->team && (air_gun(&vi,b->seat) || (b->seat==1 && vi.kind==VK_GROUND && veh_armoured(vi.name)))) {
             const DriveCalib *drive=calib_for(vi.data,0);
             float sign=vi.kind==VK_GROUND && drive && drive->fwdSign<0 ? -1.0f : 1.0f;
             vehicle_shoot(b,now,&vi,b->seat,-1,sign);
@@ -4743,6 +4949,7 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
             return;
         }
     }
+    if(vi.kind==VK_GROUND && bay_exit(b,&vi,now))return;
     if(light_jam(b,&vi,now,1))return;
     if (!(vi.kind==VK_GROUND&&rn_restricted())&&pickup_drive(b,&vi,now)) return;
     if (vi.kind == VK_HELI) { heli_brain(b, now, dt, &vi, f, distFlag, inFor); return; }
@@ -4795,7 +5002,7 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
         if (c0 && c0->ok > 0) {
             engaged = vehicle_shoot(b, now, &vi, 0, c0->steerAction, c0->fwdSign < 0 ? -1.0f : 1.0f);
             const TurretCal *driverTest=turcal_for(&vi,0,0,now);
-            if (turret_calibrating(b) || (driverTest && !driverTest->state && now<driverTest->brakeUntil && now>=driverTest->retryAt)) {
+            if (turret_calibrating(b) || (!b->bypassN && driverTest && !driverTest->state && now<driverTest->brakeUntil && now>=driverTest->retryAt)) {
                 veh_hold(b, c0); b->levels[c0->steerAction] = 0;
                 b->vehProgressAt = now; b->calibAt = now; memcpy(b->calibStart, vi.pos, 12);
                 return;
@@ -4803,7 +5010,7 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
 
         }
     }
-    if (vi.kind == VK_GROUND && !b->hqHold && !b->gateWait && now >= b->gateLease && (!b->hqDeparture || !b->trafEnt)) {
+    if (vi.kind == VK_GROUND && !b->bypassN && !b->hqHold && !b->gateWait && now >= b->gateLease && (!b->hqDeparture || !b->trafEnt)) {
         if (now-b->tankStillAt>2 && now>=b->tankOrderUntil && now>=b->spacingCheckAt) {
             b->spacingCheckAt=now+0.5;
             uint32_t previous=b->spacingPeer;
@@ -4889,16 +5096,18 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
             float heading=vi.heading+(drive && drive->fwdSign<0 ? PI : 0);
             float forward=b->vFwd*(drive && drive->fwdSign<0?-1:1);
             float braking=fminf(38.0f,fmaxf(forward,0)*fmaxf(forward,0)/10.0f);
-            int ahead=fabsf(wrap_pi(heading_to(vi.pos,target.pos)-heading))<1;
-            int closeAhead=ahead && separation<55;
-            int slowAhead=ahead && separation<60+braking && forward>3;
+            int push=cp->isObj && cp->owner!=b->team;
+            float stand=armour_spacing(push,wrap_pi(heading_to(vi.pos,target.pos)-heading),separation);
+            if(b->bypassN && stand>28)stand=28;
+            int closeAhead=stand>0 && separation<stand;
+            int slowAhead=stand>0 && separation<stand+3+braking && forward>3;
             int firing = engaged && b->vFireAt > 0 && now - b->vFireAt < 0.35;
             if (firing && now >= b->engageCool) {
                 b->hullUntil = now + 1.25; b->engageCool = now + 10;
             }
-            if (closeAhead || slowAhead || (!advancing && now >= b->tankOrderUntil && firing && now < b->hullUntil)) {
+            if (closeAhead || slowAhead || (!b->bypassN && !push && !advancing && now >= b->tankOrderUntil && firing && now < b->hullUntil)) {
                 veh_hold(b,drive);
-                if (closeAhead && forward<1 && forward>-3.5f && can_reverse(b,&vi,heading,now))
+                if (closeAhead && separation<stand-6 && forward<1 && forward>-3.5f && can_reverse(b,&vi,heading,now))
                     b->levels[BC2_EiaThrottle]=-0.46f;
                 if (g_cfg.verbose && now>=b->spacingLogAt) {
                     rt_log("armour: %s holds spacing at %.0f m",vi.name,separation);
@@ -4912,7 +5121,7 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
             }
         }
     }
-    if(vi.kind==VK_GROUND && veh_tracked(vi.name) && tank_backstep(b,&vi,now))return;
+    if(vi.kind==VK_GROUND && !b->bypassN && veh_tracked(vi.name) && tank_backstep(b,&vi,now))return;
     /* passengers walking over (at the start, or after a flag fell): wait up to 7 s for them */
     {
         int boarding = 0;
@@ -4924,7 +5133,7 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
     if (cp->owner == b->team && distFlag < fmaxf(28, cp->radius) && pull_off(b,&vi,f,now,1)) return;
     /* at the flag: park in the zone - a crew captures from inside the vehicle - until it falls, then on to
        the next flag the director gives. Nothing happening after 20 s: get out and take it on foot. */
-    if (distFlag < cp->radius * 0.7f || (cp->owner == b->team && distFlag < cp->radius + 20)) {
+    if (!b->bypassN && (distFlag < cp->radius * 0.7f || (cp->owner == b->team && distFlag < cp->radius + 20))) {
         veh_hold(b, calib_for(vi.data, 0)); b->vehProgressAt = now; b->vehProgressDist = distFlag;
         if (!b->vehZoneAt) b->vehZoneAt = now;
         if(vi.kind==VK_GROUND && veh_tracked(vi.name) && tank_relief(b,&vi,f,now))return;
@@ -4938,7 +5147,8 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
     }
     b->vehZoneAt = 0;
     /* the drivable route ends short of the flag (it is in a building, up stairs, off-road): park there and walk */
-    if (!b->chaseTarget && b->pathLen && !b->pathPartial && b->pathIdx >= b->pathLen - 1 && !b->pathPending && dist2d(vi.pos, &b->path[(b->pathLen - 1) * 3]) < 8 && distFlag < 60) {
+    if (!b->bypassN && !b->chaseTarget && b->pathLen && !b->pathPartial && b->pathIdx >= b->pathLen - 1 && !b->pathPending && dist2d(vi.pos, &b->path[(b->pathLen - 1) * 3]) < 8 && distFlag < 60 &&
+        !(vi.kind==VK_GROUND && extend_road(b,&vi,cp,now))) {
         if (pull_off(b,&vi,f,now,0)) return;
         veh_hold(b, calib_for(vi.data, 0));
         /* 1.8.4: a tank or IFV does not get abandoned at the end of the road (live: a T-90 driver parked 50 m from its flag
@@ -5216,8 +5426,11 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
         return;
     }
     b->routeWaitSince = 0;
-    /* speed (for the look-ahead and braking into bends) */
-    float sdt = dt > 0.005f ? dt : 1.0f / 30, speed = inFor > 0.3 ? dist2d(vi.pos, b->hPrevPos) / sdt : 0;
+    /* An early return for calibration or spacing can skip several samples. */
+    float sdt = dt > 0.005f ? dt : 1.0f / 30;
+    float speed = inFor>.3 && b->groundSample && now>b->groundSample ?
+        dist2d(vi.pos,b->hPrevPos)/(float)(now-b->groundSample):fabsf(b->vFwd);
+    b->groundSample=now;
     if (speed > 40) speed = 40;
     float fwdSpeed = b->vFwd * c->fwdSign;   /* + = forward, the way the throttle drives */
     int tracked = veh_tracked(vi.name);
@@ -5233,6 +5446,19 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
             memcpy(b->hPrevPos, vi.pos, 12);
             return;
         }
+    }
+    if(now<b->passBackUntil){
+        float rear[3]={vi.pos[0]-sinf(vehHeading)*7,vi.pos[1],vi.pos[2]-cosf(vehHeading)*7};
+        if(!b->gateWait && !b->hqHold && now>=b->gateLease && b->trafEnt==b->passBackEntity &&
+           b->trafSpeed<1.5f && b->trafGap<6 && dist2d(vi.pos,b->passStart)<6 &&
+           rn_leg(b->team,vi.pos,rear) && can_reverse(b,&vi,vehHeading,now)){
+            b->levels[c->steerAction]=0;b->levels[BC2_EiaThrottle]=fwdSpeed > -3 ? -.55f : 0;
+            b->vehProgressAt=now;b->stuckTime=0;memcpy(b->hPrevPos,vi.pos,12);return;
+        }
+        b->passBackUntil=0;b->trafAt=0;
+    }
+    if(b->bypassN && veh_armoured(vi.name) && !pass_clear(b,&vi,now,vehHeading,fwdSpeed)){
+        veh_hold(b,c);b->vehProgressAt=now;b->stuckTime=0;memcpy(b->hPrevPos,vi.pos,12);return;
     }
     if(vi.kind==VK_GROUND && now>=b->escUntil && now>=b->reverseUntil && fwdSpeed>=-0.3f){
         float hw,hl;veh_size(vi.name,&hw,&hl);
@@ -5354,10 +5580,21 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
         }
         /* 1.7.9: going round a stopped vehicle: the way round first, then straight back onto the route */
         if (b->bypassN) {
-            if (now > b->bypassUntil) b->bypassN = 0;
+            if(now>b->bypassUntil){
+                b->bypassN=0;b->trafAt=0;
+            }
             else {
-                while (b->bypassI < b->bypassN && dist2d(vi.pos, b->bypass[b->bypassI]) < (b->bypassI == b->bypassN - 1 ? 5.0f : 3.5f)) b->bypassI++;
-                if (b->bypassI >= b->bypassN) { b->bypassN = 0; static int bd; if (bd++ < 40 || g_cfg.verbose) rt_log("vehicles: %s is past it and back on its route", b->name); }
+                while(b->bypassI<b->bypassN){
+                    float d=dist2d(vi.pos,b->bypass[b->bypassI]);
+                    if(veh_armoured(vi.name) && d<b->passBest-1){
+                        b->passBest=d;b->bypassUntil=fmin(b->passDeadline,fmax(b->bypassUntil,now+10));
+                    }
+                    if(d>=pass_radius(veh_armoured(vi.name),b->bypassI==b->bypassN-1))break;
+                    b->bypassI++;b->passProbe=0;b->passBest=1e6f;
+                }
+                if (b->bypassI >= b->bypassN) {
+                    if(veh_armoured(vi.name))rt_log("tank merged: %08x past %08x",vi.entity,b->trafEnt);
+                    b->trafAt=0;b->trafEnt=0;b->bypassN = 0; static int bd; if (bd++ < 40 || g_cfg.verbose) rt_log("vehicles: %s is past it and back on its route", b->name); }
                 else { memcpy(target, b->bypass[b->bypassI], 12); offRoute = 0; }
             }
         }
@@ -5529,7 +5766,7 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
     /* Intercept only on the current straight stretch. Steering is bounded
        and the normal collision, convoy and braking checks still apply. */
     int intercept=0;
-    if(tracked && engaged && !b->tTgtVeh && b->tTgtRef && !escaping && !b->armourContact &&
+    if(tracked && !b->bypassN && engaged && !b->tTgtVeh && b->tTgtRef && !escaping && !b->armourContact &&
        !b->gateWait && !b->hqHold && !b->hqDeparture && now>=b->reverseUntil &&
        b->pathLen>=2 && !b->pastEnd && offRoute<2 && bend<0.4f && b->routeLeft>14 &&
        fabsf(b->avoidBias)<0.05f && fabsf(wrap_pi(want-vehHeading))<0.32f){
@@ -5578,10 +5815,10 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
     if (!escaping) {   /* 1.7.9: the vehicle in front on the route: follow, wait or go round it */
         veh_traffic(b, &vi, vehHeading, fwdSpeed, now);
         if (b->trafThr < 1.0f) thr = fminf(thr, b->trafThr);
-        if (b->bypassN) thr = fminf(thr, 0.7f);
+        if (b->bypassN) thr = fminf(thr, tracked && speed>7 ? 0 : 0.7f);
     }
     if (engaged && !intercept && !advancing && !gunIt) thr = fminf(thr, 0.75f);   /* fighting: ease off so the gun settles (1.6.10: 0.75, was 0.55) */
-    if (gunIt && !escaping && now >= b->reverseUntil && b->trafThr >= 1.0f && !(b->cornerV < 50 && fwdSpeed > b->cornerV + 4) && fabsf(err) < 0.9f) thr = 1.0f;   /* 1.8.0: through the dip at full throttle */
+    if (gunIt && !b->bypassN && !escaping && now >= b->reverseUntil && b->trafThr >= 1.0f && !(b->cornerV < 50 && fwdSpeed > b->cornerV + 4) && fabsf(err) < 0.9f) thr = 1.0f;   /* 1.8.0: through the dip at full throttle */
     if (escaping && now > b->escDriveUntil && fabsf(err) < 0.35f) b->escDriveUntil = now + 2.5;   /* lined up: drive out */
     /* 1.6.10: a wheeled vehicle not yet facing the way out turns by reversing (the wheel the other way swings the nose
        round) - 1.6.9 turned it with the throttle on, which against a wall only pushes the nose into it */
@@ -5605,9 +5842,55 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
         if (b->vTrailN == 8) { memmove(b->vTrail, b->vTrail + 1, sizeof b->vTrail[0] * 7); b->vTrailN = 7; }
         memcpy(b->vTrail[b->vTrailN++], vi.pos, 12);
     }
+    /* Measure actual displacement independently of M-COM changes and route retries.
+       A tracked vehicle pivoting against a wall may never request forward throttle. */
+    int pinned=0;
+    if (tracked && vi.kind==VK_GROUND) {
+        if (!b->pinCheck || dist2d(vi.pos,b->pinAnchor)>3.5f) {
+            memcpy(b->pinAnchor,vi.pos,12); b->pinSeconds=0; b->pinAttempts=b->straightTried=0; b->straightUntil=0;
+        } else if (!b->gateWait && !b->hqHold && !b->trafEnt && !b->reliefUntil &&
+                   !b->pastEnd && (!engaged || advancing) && distFlag>22 && b->trafThr>.35f &&
+                   now>=b->reverseUntil && now>=b->escUntil && now>=b->wiggleUntil) {
+            double delta=now-b->pinCheck;
+            if (delta>0 && delta<.25) b->pinSeconds+=(float)delta;
+            if (!b->straightTried && b->pinSeconds>=1.8f && speed<1.0f) {
+                b->straightTried=1;
+                if (pullout_clear(b,&vi,vehHeading)) {
+                    b->straightUntil=now+2.4; b->straightProbe=now+.18;
+                    b->straightHd=vehHeading;
+                    rt_log("armour: %s pulling straight clear before turning",vi.name);
+                } else b->pinSeconds=5;
+            }
+            if (b->pinSeconds>=5) {
+                b->pinSeconds=0;
+                if (++b->pinAttempts>3) {
+                    veh_ban(veh,now,45);vehicle_leave(b,now,"armour pinned after three escapes");return;
+                }
+                pinned=1;
+                rt_log("armour: %s pinned at %.1f %.1f, heading error %.2f, throttle %.2f, escape %d",
+                       vi.name,vi.pos[0],vi.pos[2],err,thr,b->pinAttempts);
+            }
+        }
+        if (b->straightUntil) {
+            int ok=now<b->straightUntil && now-b->pinCheck<.25 && !b->gateWait &&
+                !b->hqHold && !b->trafEnt && !b->reliefUntil && !b->pastEnd &&
+                (!engaged || advancing) && distFlag>22 && b->trafThr>.35f && now>=b->reverseUntil &&
+                now>=b->escUntil && now>=b->wiggleUntil && !pinned &&
+                fabsf(wrap_pi(vehHeading-b->straightHd))<.10f &&
+                !friendly_crossing(b,&vi,vehHeading,3.5f,2.0f,3.8f,0);
+            if (ok && now>=b->straightProbe) {
+                ok=pullout_clear(b,&vi,vehHeading); b->straightProbe=now+.18;
+            }
+            if(ok) {
+                thr=fwdSpeed<2.6f?fminf(.68f,b->trafThr):0;
+                steerCmd=0; escTurnBack=0; b->stuckTime=0;
+            } else b->straightUntil=0;
+        }
+        b->pinCheck=now;
+    }
     if (now >= b->reverseUntil && now >= b->wiggleUntil) {
         if (thr > 0.3f && speed < 1.0f && !(tracked && fabsf(err) > 0.75f)) b->stuckTime += sdt; else b->stuckTime = fmaxf(0, b->stuckTime - sdt * 2);
-        if (b->stuckTime > 3.0f) {
+        if (pinned || b->stuckTime > 3.0f) {
             b->stuckTime = 0;
             if (dist2d(vi.pos, b->revSpot) > 15) { b->revCount = 0; memcpy(b->revSpot, vi.pos, 12); }
             b->revCount++; b->unpinTries++;
@@ -5623,6 +5906,7 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
                 else if (bestScore < -1e8f && cl > bestClear) { bestClear = cl; best = hh; }
             }
             b->escHeading = wrap_pi(best); b->escUntil = now + 6.0; b->escDriveUntil = 0;
+            if (pinned && can_reverse(b,&vi,vehHeading,now)) b->reverseUntil=now+1.25;
             if (!tracked && b->frontClear < 5) b->reverseUntil = now + 1.0;   /* wheels: back off first, nose swinging towards the way out */
             /* 1.6.5: boxed in (an alley, a dead end: nothing open ahead or to the sides) - back out the way we came, tail
                towards where the vehicle was 10-20 m ago, for up to 4 s, instead of pivoting against the walls */
@@ -5668,13 +5952,19 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
                       fabsf(err) < 0.75f && fwdSpeed < b->cornerV - 1 &&
                       !(bend > 0.6f && speed > 9);
         int boost = tank_climb_boost(now, &b->climbBoostUntil, pitch, tankRise, driving);
+        if(thr>0 && speed<5 && b->frontClear<9 && !escaping && !b->pastEnd &&
+           !b->gateWait && !b->hqHold && !b->trafEnt && b->trafThr>=1 && !b->bypassN &&
+           now>=b->reverseUntil && now>=b->wiggleUntil && fabsf(err)<.24f && offRoute<3 &&
+           debris_push(b,&vi,vehHeading,now)){
+            boost=1;b->levels[BC2_EiaThrottle]=thr=1;
+        }
         b->levels[BC2_EiaSprint] = boost;
         if (boost && speed < 4 && offRoute < 3 && b->frontClear > 8 &&
             (b->pathPartial || b->routeLeft > 15) && distFlag > 15) {
             thr = 1;
             b->levels[BC2_EiaThrottle] = thr;
         }
-        if (boost && g_cfg.verbose && now >= b->boostLogAt) {
+        if (boost && now>=b->pushUntil && g_cfg.verbose && now >= b->boostLogAt) {
             rt_log("vehicles: %s holds climb boost in '%s' (pitch %.2f, rise %.1f m, throttle %.2f)", b->name, vi.name, pitch, tankRise, thr);
             b->boostLogAt = now + 5;
         }
@@ -5687,6 +5977,8 @@ static void vehicle_brain(Bot *b, double now, float dt, uint32_t veh)
     }
     if(vi.kind==VK_GROUND && now>=b->trainSampleAt){
         b->trainSampleAt=now+2;
+        if (tracked) rt_log("armour sample %s at %.1f %.1f speed %.2f throttle %.2f turn %.2f wait %d traffic %.2f end %d",
+            vi.name,vi.pos[0],vi.pos[2],speed,thr,steerCmd,!!(b->gateWait||b->hqHold||b->trafEnt),b->trafThr,b->pastEnd);
         rt_log("drive sample %d %d %d %d",speed>1.0f,thr<-.2f,b->levels[BC2_EiaSprint]>.5f,engaged!=0);
     }
     b->pvPrevThr = thr;
@@ -5725,7 +6017,7 @@ static int at_target(Bot *b, double now, const float *eye, float *aim)
         float c[3] = {nv.pos[0], nv.pos[1] + 1.2f, nv.pos[2]};
         if (!los_clear(eye, c, 5.0f)) continue;
         int tank=nv.kind==VK_GROUND && main_tank(v->name);
-        if(tank && b->hasAT && b->rockets>0 && friendly_in_line(b,eye,c))continue;
+        if(b->hasAT && b->rockets>0 && friendly_in_line(b,eye,c))continue;
         d=launcher_score(d,b->hasAT && b->rockets>0,tank,nv.kind==VK_GROUND && veh_armoured(v->name),v->entity==b->atVeh);
         if (d < bd) { bd = d; best = i; bv = nv; memcpy(bv.name, v->name, sizeof bv.name); }
     }
@@ -5733,15 +6025,14 @@ static int at_target(Bot *b, double now, const float *eye, float *aim)
     b->atTank=bv.kind==VK_GROUND && main_tank(bv.name);
     b->atLight = bv.kind != VK_HELI && !veh_armoured(bv.name);
     if (bv.entity != b->atVeh) { b->atVeh = bv.entity; memcpy(b->atPrev, bv.pos, 12); b->atPrevAt = now; memset(b->atVel, 0, 12); }
-    else if (now - b->atPrevAt > 0.2) {
-        float k = 1.0f / (float)(now - b->atPrevAt);
-        for (int j = 0; j < 3; j++) b->atVel[j] = b->atVel[j] * 0.5f + (bv.pos[j] - b->atPrev[j]) * k * 0.5f;
+    else if (now - b->atPrevAt >= .09) {
+        at_motion_sample(b->atVel,bv.pos,b->atPrev,(float)(now-b->atPrevAt),bv.kind==VK_HELI);
         memcpy(b->atPrev, bv.pos, 12); b->atPrevAt = now;
     }
     b->atHeli = bv.kind == VK_HELI;
-    /* lead: rockets fly ~85 m/s, bullets ~400 m/s */
+    /* Use the same nominal launcher speed as the drop calculation. */
     b->atGL = !(b->hasAT && b->rockets > 0) && b->hasGL && b->rockets>0 && !b->atHeli;
-    float d = dist3(bv.pos, eye), tf = d / (b->hasAT && b->rockets > 0 ? 140.0f : b->atGL ? 75.0f : 400.0f);
+    float tf=intercept_time(eye,bv.pos,b->atVel,b->hasAT && b->rockets>0 ? 140.f : b->atGL ? 75.f : 400.f);
     for (int j = 0; j < 3; j++) aim[j] = bv.pos[j] + b->atVel[j] * tf;
     aim[1] += 0.8f;   /* centre of the hull */
     return 1;
@@ -5861,7 +6152,7 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
     if (b->owOn && (now > b->owUntil || b->aFlag < 0)) { b->owOn = 0; b->owNext = now + 45; }
     /* 1.6.10: snipers go back up now and then - 1.6.9 only picked a high spot (a roof, an upper floor, a ridge that sees the
        flag from 35-125 m) when the bot got a new job, so most recons fought at ground level for the whole round */
-    if (acp && !acp->isObj && b->cls == CLS_RECON && !b->owOn && !b->vehRole && b->aFlag >= 0 && now > b->owNext) {
+    if (acp && !acp->isObj && b->cls == CLS_RECON && b->scoped && !b->owOn && !b->vehRole && b->aFlag >= 0 && now > b->owNext) {
         b->owNext = now + randr(40, 80);
         if (rt_randf() < 0.5f && overwatch_pick(b, b->aFlag, 0, now)) {
             b->pathLen = 0; b->pathAt = 0;
@@ -5887,7 +6178,7 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
         uint32_t target = attacker ? (oc->armed ? 0 : oc->armEnt) : (oc->armed ? oc->disarmEnt : 0);
         int want = target && now > b->armBlockUntil && now>=oc->pendingUntil && (attacker ? (b->aRole == OBJ_ATTACK && d < 70 && (!b->viaOn || d < 35)) : d < 250);
         if(b->useTarget!=target || b->useSoldier!=b->soldier){
-            b->armStart=0;b->armTries=0;b->armBest=1e9f;
+            b->armStart=0;b->armTries=0;b->armBest=1e9f;b->approachValid=0;b->approachAt=0;
             b->useTarget=target;b->useSoldier=b->soldier;
         }
         /* Covering soldiers keep shooting while the closest runner works. */
@@ -5910,8 +6201,7 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
         }
         if (want && (!partner || b->armStart>0) && (rushJob || d<2.4f || b->armStart>0)) {
             memcpy(armAt, oc->pos, 12);
-            /* the M-COM is a box: a bot cannot stand on its centre - close enough is in reach (2.6 m), or 3.5 m once it stops
-               getting closer (pressed against the crate) */
+            /* Keep the original interaction radius and hold time. */
             if (d < b->armBest - 0.3f) { b->armBest = d; b->armBestAt = now; }
             if (d > 6 || b->armBest <= 0) { b->armBest = 1e9f; b->armBestAt = now; }
             int reach = dy<2.0f && (d<2.0f || (d<2.4f && (b->armStart>0 || now-b->armBestAt>0.8)));   /* (UseWithinRadius is 2 m) */
@@ -6057,6 +6347,29 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
     /* movement wish */
     float moveHeading = heading_from_yaw(b->yaw), remaining = 0, wayDist = 0; int moving = 0;
     follow(b, now, dest, &moveHeading, &moving, &remaining, &wayDist);
+    /* Aim for a reachable stance on the near face of the crate, not the
+       solid centre. Never change the interaction range or hold timer. */
+    int lastLeg=0;
+    if(rushJob && !screening && !holdHere && !b->swimHave && acp &&
+       fabsf(b->pos[1]-acp->pos[1])<1.65f){
+        float gap=dist2d(b->pos,acp->pos);
+        if(gap>=2 && gap<=6 && now>=b->approachAt){
+            b->approachAt=now+.22;b->approachValid=0;
+            float hd=heading_to(acp->pos,b->pos);
+            for(int k=0;k<3;k++){
+                float side=hd+(k==0?0:k==1?.7f:-.7f);
+                float x=acp->pos[0]+1.35f*sinf(side),z=acp->pos[2]+1.35f*cosf(side),fy;
+                if(foot_corridor(eng_ray,b->pos,x-b->pos[0],z-b->pos[2],&fy) && fabsf(fy-acp->pos[1])<1.65f){
+                    b->approach[0]=x;b->approach[1]=fy;b->approach[2]=z;
+                    b->approachValid=1;b->approachId=b->useTarget;break;
+                }
+            }
+        }
+        if(gap>=2 && gap<=6 && b->approachValid && b->approachId==b->useTarget && now<b->approachAt){
+            moveHeading=heading_to(b->pos,b->approach);moving=1;lastLeg=1;
+            wayDist=dist2d(b->pos,b->approach);remaining=gap;
+        }
+    }
     if (holdHere) moving = 0;
     int pathMoving=moving;
     /* fight on the way: stand only for close enemies or enemies on the route; everything else is shot
@@ -6134,7 +6447,7 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
     if(!priority && !urgent && !seekingCover && !moving && engaging && !mcomThreat)
         plan_gl(b,now,tdist);
     int steerAct = STEER_FREE; float steerHeading = moveHeading;
-    if (moving && !b->inOn) steerHeading = steer(b, now, moveHeading, &steerAct);   /* (on a surveyed way in: walk it as surveyed - steps read as obstacles) */
+    if (moving && !b->inOn && !lastLeg) steerHeading = steer(b, now, moveHeading, &steerAct);   /* (on a surveyed way in: walk it as surveyed - steps read as obstacles) */
     /* vault: jump and keep pushing straight for a second (AltBotMod: 30 frames) */
     if (moving && steerAct == STEER_VAULT && now - b->vaultAt > 1.4 && now > b->vaultUntil) {
         b->vaultAt = now; b->vaultUntil = now + 1.0; b->vaultHeading = steerHeading; press(b, BC2_EiaJump); if (b->lspot >= 0) b->lastAct = LA_JUMP;
@@ -6268,14 +6581,14 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
             float k = b->svAt > 0 && now - b->svAt > 0.02 && now - b->svAt < 0.6 && b->svRef == tgt->pointer ? 1.0f / (float)(now - b->svAt) : 0;
             for (int j = 0; j < 3; j++) b->svVel[j] = k ? b->svVel[j] * 0.7f + (tgt->position[j] - b->svPrev[j]) * k * 0.3f : 0;
             memcpy(b->svPrev, tgt->position, 12); b->svAt = now; b->svRef = tgt->pointer;
-            float lead = tdist / 550.0f + 0.07f;
-            aimPt[0] += b->svVel[0] * lead; aimPt[2] += b->svVel[2] * lead;
-            if (tdist > 60) aimPt[1] += 0.5f * 9.81f * (tdist / 550.0f) * (tdist / 550.0f);
+            firearm_aim(b,eye,aimPt,tdist,now,tgt->pointer);
         }
-        if (now - b->aimErrAt > 0.6) {   /* new error each burst-ish, shrinking while the target is tracked */
+        if (now - b->aimErrAt > (b->scoped && tdist>85?.40:.60)) {   /* new error each burst-ish, shrinking while the target is tracked */
             b->aimErrAt = now;
             float settle = fmaxf(0.25f, 1.0f - (float)(now - b->targetSince) * 0.6f);
             float e = skill_error() * settle * (pressured?1.25f:1.0f);
+            if(b->scoped && !b->combatSlot && !moving && tdist>65 && now-b->targetSince>.4)
+                e=fminf(e,.31f/tdist);
             b->aimErr[0] = randr(-e, e); b->aimErr[1] = randr(-e, e) * 0.6f;
         }
         float h = heading_to(eye, aimPt) + b->aimErr[0];
@@ -6304,24 +6617,24 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
     /* anti-vehicle: pick the vehicle (2x a second) and aim at its lead point */
     int rocketReady=b->hasAT && b->rockets>0;
     int guardUse=defuseRun || (rushJob && (!rushPush || dist2d(b->pos,acp->pos)<12));
-    if(guardUse || (rushJob && (!rocketReady || !b->atTank)))b->atOn=0;
-    if (now >= b->atUntil - 0.01 || (!b->atOn && !rocketReady)) {
+    if(guardUse || (rushJob && !rocketReady))b->atOn=0;
+    if (now >= b->atUntil - 0.01) {
         float eyeA[3] = {self->position[0], self->position[1] + eye_height(b), self->position[2]}, ap[3];
         int launcher = (b->hasAT && b->rockets > 0) || b->hasGL;
         /* 1.8.3: a launcher goes onto a vehicle unless an enemy soldier is right on top of us (1.8.2: 25 m - an engineer
            in a firefight let the tank roll through) */
-        int want = (!rushJob || (rocketReady && !guardUse)) && !b->tac.breach && g_cfg.equipment && (launcher ? (!engaging || b->hasAT || tdist > 12) : !engaging);
+        int want = (!rushJob || (rocketReady && !guardUse)) && (rocketReady || !b->tac.breach) && g_cfg.equipment && (launcher ? (!engaging || b->hasAT || tdist > 12) : !engaging);
         uint32_t prevVeh = b->atVeh;
         b->atOn = want && (!b->flame || (b->hasAT && b->rockets>0)) && at_target(b, now, eyeA, ap) && ((b->hasAT && b->rockets > 0) || b->atGL || b->atHeli || b->atLight);
         if (b->atOn) {
-            if(rushJob && !b->atTank)b->atOn=0;
+            /* All occupied hostile vehicle classes qualify during an approach. */
             memcpy(b->atPt, ap, 12);
             if (b->atVeh != prevVeh || !b->atSince) b->atSince = now;
             /* 1.8.3: no standing duel with one vehicle: after 25 s (armour 40 s) it is left alone for a while and the bot
                moves on (live: an assault soldier fired 40 mm at the same vehicle 8 m away for a minute) */
             if (!(b->hasAT && b->rockets>0) && now - b->atSince > (b->atLight ? 25 : 40)) { b->atSkipVeh = b->atVeh; b->atSkipUntil = now + (b->atLight ? 30 : 15); b->atSince = 0; b->atOn = 0; }
         } else b->atSince = 0;
-        b->atUntil = now + (rocketReady ? (b->atOn?.15:.24) : .5);
+        b->atUntil = now + (rocketReady ? (b->atOn?.105:.19) : .4);
     }
     if(rocketReady && !b->rocketTarget && now<b->glAt-.65 && engaging)b->atOn=0;
     if (b->atOn && b->knifeLeft <= 0) {
@@ -6405,9 +6718,9 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
         }
     }
     int eqBusy = eq_update(b, now);
-    if(rocketActive && b->rocketTarget && b->levels[BC2_EiaFire]>0 && b->eqState==EQ_USING && b->atTank &&
+    if(rocketActive && b->rocketTarget && b->levels[BC2_EiaFire]>0 && b->eqState==EQ_USING &&
        now-b->eqAt<.12 && b->lastRocketLog+1<now){
-        rt_log("combat: %s anti-armour trigger at %.0f m",b->name,dist3(b->pos,b->atPt));
+        rt_log("combat: %s anti-vehicle trigger %s at %.0f m lead %.1f m",b->name,b->atTank?"tank":b->atHeli?"heli":b->atLight?"light":"armour",dist3(b->pos,b->atPt),dist2d(b->atPrev,b->atPt));
         b->lastRocketLog=now;
     }
     if(b->eqState!=EQ_SELECTING && b->eqState!=EQ_USING)b->rocketTarget=0;
@@ -6433,7 +6746,7 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
             float atTol = fminf(0.04f, 0.008f + 1.5f / fmaxf(20.0f, dist3(b->pos, b->atPt)));
             if (!eqBusy && yawErr < atTol && fabsf(wantPitch - b->pitch) < atTol * 1.5f && now > b->glAt) {
                 if (eq_start(b, now, BC2_EiaGrenadeLauncher, b->atGL ? 0.15 : 0.25, 0, 0, b->atGL ? BC2_EiaGrenadeLauncher : BC2_EiaSwitchPrimaryWeapon)) {
-                    if (b->atGL) b->glAt = now + randr(4.0f, 6.0f); else { b->glAt = now + (b->atTank ? 4.0 : randr(5.5f, 8.0f)); b->rocketTarget=b->atVeh; }   /* reload, then again */
+                    if (b->atGL) b->glAt = now + randr(4.0f, 6.0f); else { b->glAt = now + 4.0; b->rocketTarget=b->atVeh; }   /* reload, then again */
 #ifdef PHX_HARNESS
                     { extern int g_hAT[4]; g_hAT[b->atGL ? 1 : 0]++; }
 #endif
@@ -6477,11 +6790,11 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
                 if (!walk_heading(b->pos,side,1.45f))
                     b->strafe=walk_heading(b->pos,side+PI,1.45f)?-b->strafe:0;
             }
-            b->levels[BC2_EiaStrafe]=b->strafe;
+            b->levels[BC2_EiaStrafe]=(b->scoped && tdist>85 && !moving && !pressured)?0:b->strafe;
         }
         b->levels[BC2_EiaSprint] = 0;
         int zoom = b->cls == CLS_RECON ? tdist > 12 : tdist > 25;
-        if (zoom && !eqBusy && !moving) b->levels[BC2_EiaZoom] = 1;   /* aim down sights when standing */
+        if ((zoom || b->scoped) && !eqBusy && !moving) b->levels[BC2_EiaZoom] = 1;   /* aim down sights when standing */
         float tol = atanf(0.55f / fmaxf(tdist, 1.0f)) + 0.03f;
         int ready = now - b->targetSince > reaction_time() && now > b->reloadUntil && b->visible &&
             !duck && now>=b->poseAt && !(b->shelter && b->peeking && moving);
@@ -6495,6 +6808,8 @@ static void brain(Bot *b, double now, float dt, const BC2ObservedPlayer *self)
         int clear=ready && b->lineOpen && !friendly_in_line(b,eye,exposed);
         if(!b->visible || eqBusy || alignment>0.14f) b->settleAt=0;
         else if(!b->settleAt) b->settleAt=now;
+        int precision=b->scoped && !b->combatSlot && tdist>85;
+        if(precision)tol=fminf(tol,.52f/tdist+.0006f);
         int settled=tdist<30 || b->combatSlot==1 || (b->lastShotAt>b->targetSince && now-b->lastShotAt<1.0) ||
             (b->settleAt && now-b->settleAt>=(moving?0.34:0.20));
         /* heavier tools first: rocket (engineer), grenade launcher (assault), hand grenade (everyone) */
@@ -6728,20 +7043,24 @@ void bots_perf(double *out) { memcpy(out, g_perfBots, sizeof g_perfBots); memset
    weapon seat with a live friendly driver and let normal vehicle AI adopt it. */
 static void deploy_to_gunner_seat(Bot *b)
 {
-    if (!g_cfg.vehicles || !b->deployTries || b->crewBoard) return;
-    for (int priority=0; priority<2; ++priority) {
-        for (int i=0; i<g_world.vehCount; ++i) {
+    if(!g_cfg.vehicles || b->crewBoard || !b->soldier)return;
+    for(int priority=0;priority<2;priority++){
+        for(int i=0;i<g_world.vehCount;i++){
             const VehicleInfo *v=&g_world.veh[i];
-            if (v->seats<2) continue;
-            if (!priority) {
-                if (!g_cfg.helicopters || !is_attack_helicopter(v->name)) continue;
-            } else if (v->kind!=VK_GROUND || !veh_armoured(v->name)) continue;
+            int guns=priority?(v->kind==VK_GROUND && v->seats>1 && veh_armoured(v->name)?1:0):
+                   (g_cfg.helicopters?air_guns(v):0);
+            if(!guns)continue;
             uint32_t driver=eng_vehicle_occupant(v->entity,0);
-            if (!driver || eng_player_controlled(driver)!=v->entity || player_team(driver)!=b->team || eng_vehicle_occupant(v->entity,1)) continue;
-            if (eng_enter_vehicle(b->player,v->entity,1)) {
-                if (eng_vehicle_occupant(v->entity,1)==b->player)
-                    rt_log("crew spawn: %s team %d joined %s gunner seat 1",b->name,b->team,v->name);
-                return;
+            if(!driver || eng_player_controlled(driver)!=v->entity || player_team(driver)!=b->team)continue;
+            for(int seat=1;seat<=guns;seat++){
+                if(eng_vehicle_occupant(v->entity,seat))continue;
+                if(eng_enter_vehicle(b->player,v->entity,seat)){
+                    if(eng_vehicle_occupant(v->entity,seat)==b->player){
+                        release_walkers(v->entity,seat,rt_now());
+                        rt_log("crew spawn: %s team %d joined %s gunner seat %d",b->name,b->team,v->name,seat);
+                    }
+                    return;
+                }
             }
         }
     }
@@ -6928,6 +7247,7 @@ int playlist_capacity_test(void)
 void bots_tick(double now, float dt)
 {
     if (g_stopping || !g_world.obsReady || !g_world.manager) return;
+    mark_load();mark_save(now,0);
     { static int tried; if (!tried && g_cfg.keepPlayers) { tried = 1; g_keepOn = eng_keep_ai_players(1);
         rt_log(g_keepOn ? "players: dead bots keep their player and redeploy (KeepBotPlayers=1) - no \"switched teams\" messages, scores add up"
                         : "players: could not find the AI-player deletion in onKilled - every bot life is a new player (as before 1.5)"); } }
@@ -7022,7 +7342,7 @@ void bots_tick(double now, float dt)
                 b->ridePlayer=b->ridingPlayer=0; b->vehicle = 0; b->vehRole = 0; b->vehSince = 0; b->vehCheckAt = now + randr(2, 6);
                 posts[b-g_bots]=(RushPost){0};lightJams[b-g_bots].vehicle=0;
                 footWatch[b-g_bots].steps=0; b->grenadeHold=b->fragProbe=0;
-                b->grenadeAt = now + randr(6, 20); b->glAt = now + (b->cls==CLS_ENGINEER ? .7 : randr(5, 15)); b->atUntil=0;b->rocketTarget=0; b->gadgetAt = now + randr(10, 30);
+                b->grenadeAt = now + randr(6, 20); b->glAt = now + (b->cls==CLS_ENGINEER ? .7 : randr(5, 15)); b->atUntil=0;b->atVeh=0;b->rocketTarget=0; b->gadgetAt = now + randr(10, 30);
                 memset(b->heldUntil, 0, sizeof b->heldUntil);
                 b->yaw = yaw_from_heading(atan2f(self->forward[0], self->forward[2]));
                 memcpy(b->progressPos, self->position, 12); b->progressAt = now;
@@ -7132,7 +7452,7 @@ void bots_tick(double now, float dt)
 int bots_stop_step(double now)
 {
     static double began; static int phase;
-    if (!g_stopping) { g_stopping = 1; phase = 0; began = now; learn_save_now(); }
+    if (!g_stopping) { g_stopping = 1; phase = 0; began = now; mark_save(now,1);learn_save_now(); }
     if (phase == 0) {
         int killed = 0;
         /* the patch off FIRST: whether the engine processes a death at once or a frame later, it then removes the AI

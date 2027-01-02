@@ -12,7 +12,7 @@
 # map list format (a mode line, then "Levels/<map> <rounds>").
 param([string]$Portable = '', [ValidateRange(0, 4)][int]$ScoreboardServer = 0)
 $ErrorActionPreference = 'Continue'
-$Version = '3.2.0'
+$Version = '3.2.5'
 
 # ---------------------------------------------------------------- launcher settings
 $setPath = Join-Path $PSScriptRoot 'Phoenix-Launcher.ini'

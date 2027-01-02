@@ -1,8 +1,14 @@
 /* One row per observed event. Keep every variant true for its trigger. */
 enum ChatEvent {
-    CHAT_RIDE, CHAT_MED_THANKS, CHAT_AMMO_THANKS, CHAT_LOW_AMMO, CHAT_ROCKETS, CHAT_REVIVE, CHAT_MEDIC, CHAT_SUPPORT, CHAT_ARM, CHAT_DEFUSE, CHAT_MARK, CHAT_BANTER, CHAT_COUNT
+    CHAT_AIRCREW, CHAT_RIDE, CHAT_MED_THANKS, CHAT_AMMO_THANKS, CHAT_LOW_AMMO, CHAT_ROCKETS, CHAT_REVIVE, CHAT_MEDIC, CHAT_SUPPORT, CHAT_ARM, CHAT_DEFUSE, CHAT_MARK, CHAT_BANTER, CHAT_COUNT
 };
 static const char *const chatLines[CHAT_COUNT][8] = {
+    [CHAT_AIRCREW] = {
+        "Helicopter gunner needed! Get in.", "Open gun on the chopper. Hop in!",
+        "Need a gunner before takeoff!", "Chopper waiting. Who can man the gun?",
+        "Gunner seat open! Boarding now.", "Need someone on the heli gun!",
+        "Holding for a gunner. Get aboard!", "Taking off soon. Grab the gun!"
+    },
     [CHAT_RIDE] = {
         "Get in, I've got room.",
         "Hop in!",

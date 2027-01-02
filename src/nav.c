@@ -434,7 +434,7 @@ int nav_build_step(NavGrid *g, NavRayFn ray, int rayBudget, double maxMs)
             if(!expansion_old_cell(g,g->cursor>>2,1))used += probe_edge(g,ray,g->cursor>>2,g->cursor&3);
             if (++g->cursor >= n * 4) { g->phase = 2; g->cursor = 0; }
         }
-        if ((++steps & 63) == 0 && now_ms() - t0 > maxMs) break;
+        if ((++steps & 3) == 0 && now_ms() - t0 > maxMs) break;
     }
     g->raysCast += used;
     g->buildMs += now_ms() - t0;
@@ -1076,6 +1076,7 @@ static int rail_top(const NavGrid *g, NavRayFn ray, int node, int *used)
 int nav_fix_stairs_step(NavGrid *g, NavRayFn ray, int rayBudget, int *removed)
 {
     int n = g->w * g->h * L, used = 0;
+    double stairStart = now_ms();
     if (g_stairGrid != g || g_stairOkGrid != g) {
         g_stairGrid = g; g_stairCursor = 0; g_stairRemoved = 0; g_stairRestored = 0; g_railCursor = 0; g_railsRemoved = 0; g_stairsAdded = 0;
         nav_release(g_stairOk);
@@ -1084,6 +1085,7 @@ int nav_fix_stairs_step(NavGrid *g, NavRayFn ray, int rayBudget, int *removed)
     }
     if (g_stairCursor < 0 && g_railCursor < 0) { if (removed) *removed = g_stairRemoved; return 1; }
     for (; g_stairCursor >= 0 && g_stairCursor < n && used < rayBudget; g_stairCursor++) {
+        if (rayBudget <= 96 && used && now_ms()-stairStart >= 2.0) return 0;
         int node = g_stairCursor, c = node / L, l = node % L;
         if (!(g->flags[node] & NAV_WALKABLE)) continue;
         for (int d = 0; d < 8; d += 2) {   // straight directions (staircase links are straight)
@@ -1146,6 +1148,7 @@ int nav_fix_stairs_step(NavGrid *g, NavRayFn ray, int rayBudget, int *removed)
     // then the rail pass (off: it also took floor edges and corners - 25,000 of Metro's nodes cut off)
     if (!g_railPassOn) g_railCursor = -1;
     for (; g_railCursor >= 0 && g_railCursor < n && used < rayBudget; g_railCursor++) {
+        if (rayBudget <= 96 && used && now_ms()-stairStart >= 2.0) return 0;
         int node = g_railCursor;
         if (!(g->flags[node] & NAV_WALKABLE) || (g->flags[node] & NAV_WATER) || !g->edges[node]) continue;
         if (rail_top(g, ray, node, &used)) { g->flags[node] &= (unsigned char)~NAV_WALKABLE; g->edges[node] = 0; g_railsRemoved++; }

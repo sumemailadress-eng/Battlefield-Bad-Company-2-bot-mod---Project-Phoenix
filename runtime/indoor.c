@@ -43,6 +43,14 @@ static int *g_queue, g_qn, *g_doorQ, g_dqn, *g_edgeQ, g_eqn, g_edgeHead;
 static int (*g_col)[IN_LAYERS];   /* node ids per column */
 static unsigned char *g_colN;
 static float g_floor0;
+static int seedAt,seedObjective;
+static int crate_at(const float *t){
+    for(int k=0;k<g_world.cpCount;k++){
+        CapturePoint *c=&g_world.cps[k];
+        if(c->isObj && hypotf(c->pos[0]-t[0],c->pos[2]-t[2])<.20f && fabsf(c->pos[1]-t[1])<.35f)return 1;
+    }
+    return 0;
+}
 static unsigned g_rays;
 static int g_cur = -1, g_curDir;   /* 1.7.5: the point being expanded and its next neighbour */
 
@@ -229,8 +237,9 @@ static void survey_step(void)
 void indoor_reset(void) { survey_free(); memset(g_routes, 0, sizeof g_routes); }
 static IRoute *route_for(const float *target)
 {
+    float tolerance=crate_at(target)?.21f:2.5f;
     for (int i = 0; i < IN_ROUTES; i++) if (g_routes[i].state && g_routes[i].level == g_world.levelSerial &&
-        hypotf(g_routes[i].target[0] - target[0], g_routes[i].target[2] - target[2]) < 2.5f && fabsf(g_routes[i].target[1] - target[1]) < 2.0f) return &g_routes[i];
+        hypotf(g_routes[i].target[0] - target[0], g_routes[i].target[2] - target[2]) < tolerance && fabsf(g_routes[i].target[1] - target[1]) < 2.0f) return &g_routes[i];
     return NULL;
 }
 /* ask for a way in to target (a no-op when one is known or being surveyed) */
@@ -262,20 +271,38 @@ void indoor_tick(void)
             if (g_routes[i].level != g_world.levelSerial) { g_routes[i].state = 0; continue; }
             if (!survey_alloc()) return;
             g_active = i; g_rays = 0;
-            /* seeds: the floor round the target (the M-COM crate itself is no floor), within half a metre of its base */
-            const float *t = g_routes[i].target; int seeds = 0;
-            static const int ring[9][2] = {{0, 0}, {2, 0}, {-2, 0}, {0, 2}, {0, -2}, {2, 2}, {-2, 2}, {2, -2}, {-2, -2}};
-            for (int r = 0; r < 9; r++) { float fy, x = t[0] + ring[r][0] * IN_STEP, z = t[2] + ring[r][1] * IN_STEP;
-                if (!floor_at(x, t[1] + 0.3f, z, &fy) || fabsf(fy - t[1]) > 0.6f || !headroom(x, fy, z)) continue;
-                int id = add_node(ring[r][0], ring[r][1], fy, -1, 0); if (id >= 0) { g_queue[g_qn++] = id; seeds++; } }
-            if (!seeds) { int id = add_node(0, 0, t[1], -1, 0); if (id >= 0) g_queue[g_qn++] = id; }
-            g_floor0 = t[1];
+            seedAt=0;seedObjective=crate_at(g_routes[i].target);
+            g_floor0=g_routes[i].target[1];
             break;
         }
         if (g_active < 0) return;
     }
     if (g_routes[g_active].level != g_world.levelSerial) { g_routes[g_active].state = 0; survey_free(); return; }
-    double ts = rt_now(); survey_step(); g_indoorTime += rt_now() - ts;   /* (at most IN_BUDGET_MS a tick + one neighbour) */
+    double ts = rt_now();
+    /* Search for standable floor around the interaction rather than on
+       the crate lid. Retain the old general survey for non-objective requests. */
+    static const int ring[][2]={{0,0},{2,0},{-2,0},{0,2},{0,-2},{2,2},{-2,2},{2,-2},{-2,-2},
+        {3,0},{-3,0},{0,3},{0,-3},{3,1},{3,-1},{-3,1},{-3,-1},{1,3},{-1,3},{1,-3},{-1,-3},
+        {3,2},{-3,2},{3,-2},{-3,-2},{2,3},{-2,3},{2,-3},{-2,-3}};
+    int count=seedObjective?29:9;
+    const float *t=g_routes[g_active].target;
+    if(seedAt<count){
+        for(int batch=0;seedAt<count && batch<8 && rt_now()-ts<IN_BUDGET_MS*.001;batch++){
+            int r=seedAt++,dx=ring[r][0],dz=ring[r][1];
+            if(seedObjective && !r)continue;
+            float fy,x=t[0]+dx*IN_STEP,z=t[2]+dz*IN_STEP;
+            if(!floor_at(x,t[1]-(seedObjective?.32f:-.3f),z,&fy) ||
+                fabsf(fy-t[1])>(seedObjective?1.45f:.6f) || !headroom(x,fy,z))continue;
+            if(seedObjective){
+                float a[]={x,fy+1.18f,z},end[]={t[0]+(x-t[0])*.53f,t[1]+.6f,t[2]+(z-t[2])*.53f};
+                if(ray(a,end,NULL))continue;
+            }
+            int id=add_node(dx,dz,fy,-1,0);if(id>=0)g_queue[g_qn++]=id;
+        }
+        if(seedAt==count && !g_qn){int id=add_node(0,0,t[1],-1,0);if(id>=0)g_queue[g_qn++]=id;}
+        g_indoorTime+=rt_now()-ts;return;
+    }
+    survey_step(); g_indoorTime += rt_now() - ts;   /* (at most IN_BUDGET_MS a tick + one neighbour) */
 }
 /* the way in to target: 1 = a route (out: points exit -> target, doors), 0 = none / not yet */
 int indoor_route(const float *target, const float **pts, const unsigned char **doors)

@@ -1,3 +1,14 @@
+## 3.2.5
+
+### Tank Rework
+
+- Tank drivers check both shoulders before passing a blocked teammate. One vehicle goes around at a time and checks for traffic again before merging. Drivers can back up or replan when the road is too narrow.
+- Abrams and T-90 MG gunners scan for infantry more often, prioritize nearby anti-tank threats and pause less between bursts. Each tank uses its own MG mount height.
+- Improved main gun elevation tracking, shelter departures and driving over uneven terrain. Drivers check the active Rush stage before leaving the lane.
+- These changes apply to armoured vehicles across maps and modes. Tanks can still lose momentum after merging, especially in tight traffic.
+
+**Conquest is currently the only fully supported main mode.** Rush and other modes remain in development.
+
 ## 3.2.0
 
 **Conquest is currently the only fully supported main game mode.** Rush and other modes remain in development. More improvements are coming.

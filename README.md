@@ -6,9 +6,11 @@ and drives them through the same input path the game's own AI uses. Bots capture
 tanks, jeeps, quads and boats, fly helicopters, man stationary guns, revive, repair and resupply. They also learn each map
 as they play it.
 
-**Version 3.2.0. Conquest is currently the only fully supported main game mode.** More improvements are on the way.
+**Version 3.2.5. Conquest is currently the only fully supported main game mode.** More improvements are on the way.
 
 **Training snapshot** covers 61 map and mode combinations across 69 layouts. [Training details and installation](training/README.md).
+
+**[Tank Rework](https://github.com/sumemailadress-eng/Battlefield-Bad-Company-2-bot-mod---Project-Phoenix/releases/tag/3.2.5)** adds passing and merging for armour, quicker MG response against infantry and improved cannon aiming. See the [vehicle notes](docs/Crew-3.2.5.md) for details.
 
 The classic launcher's Hardcore option applies a 60 HP ceiling to soldiers while Phoenix runs. Restart the server after changing it. Check the Hardcore line in runtime.log to confirm which setting Phoenix read from the server instance.
 

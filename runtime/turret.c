@@ -65,13 +65,14 @@ void tur_reset(void) { memset(&S, 0, sizeof S); }
 uint32_t tur_busy_vehicle(void) { return S.phase ? S.veh : 0; }
 
 /* step the search for this vehicle; returns -1 none found, 0 still looking, >0 candidates */
-int tur_search(uint32_t veh, const float *pos, int budget)
+int tur_search(uint32_t veh, const float *pos, int budget,int abrams)
 {
     if (S.veh != veh || !S.phase) {
         memset(&S, 0, sizeof S); S.veh = veh; memcpy(S.pos, pos, 12);
-        unsigned char b0[0x800];
-        if (!eng_read(veh, b0, sizeof b0)) { S.phase = 3; return -1; }
-        for (unsigned o = 0; o + 4 <= sizeof b0 && S.n1 < TUR_L1_MAX; o += 4) {
+        unsigned char b0[0xc00];
+        unsigned rootBytes=abrams?sizeof b0:0x800;
+        if (!eng_read(veh, b0, rootBytes)) { S.phase = 3; return -1; }
+        for (unsigned o = 0; o + 4 <= rootBytes && S.n1 < TUR_L1_MAX; o += 4) {
             uint32_t p; memcpy(&p, b0 + o, 4);
             if (!eng_ptr(p) || p == veh) continue;
             int dup = 0; for (int i = 0; i < S.n1; i++) if (S.l1[i] == p) { dup = 1; break; }
@@ -84,10 +85,11 @@ int tur_search(uint32_t veh, const float *pos, int budget)
         if (S.phase == 1) {
             if (S.i1 >= S.n1) { S.phase = 2; continue; }
             uint32_t p = S.l1[S.i1]; uint16_t off0 = S.l1off[S.i1++];
-            unsigned char b[0x400];
-            if (!eng_read(p, b, sizeof b)) continue;
-            add_cands(p, b, sizeof b, 1, &off0);
-            for (unsigned o = 0; o + 4 <= sizeof b && S.n2 < TUR_L2_MAX; o += 4) {
+            unsigned char b[0xc00];
+            unsigned size=abrams?sizeof b:0x400;
+            if (!eng_read(p,b,size)) {size=0x400;if(!eng_read(p,b,size))continue;}
+            add_cands(p,b,size,1,&off0);
+            for (unsigned o = 0; o + 4 <= 0x400 && S.n2 < TUR_L2_MAX; o += 4) {
                 uint32_t q; memcpy(&q, b + o, 4);
                 if (!eng_ptr(q) || q == p || q == veh) continue;
                 S.l2[S.n2] = q; S.l2off[S.n2][0] = off0; S.l2off[S.n2][1] = (uint16_t)o; S.n2++;
@@ -101,9 +103,10 @@ int tur_search(uint32_t veh, const float *pos, int budget)
                 S.phase = 3; break;
             }
             int i = S.i2++;
-            unsigned char b[0x200];
-            if (!eng_read(S.l2[i], b, sizeof b)) continue;
-            add_cands(S.l2[i], b, sizeof b, 2, S.l2off[i]);
+            unsigned char b[0xc00];
+            unsigned size=abrams?sizeof b:0x200;
+            if (!eng_read(S.l2[i],b,size)){size=0x200;if(!eng_read(S.l2[i],b,size))continue;}
+            add_cands(S.l2[i],b,size,2,S.l2off[i]);
         } else break;
     }
     if (S.phase == 3) return S.nc ? S.nc : -1;
@@ -120,13 +123,19 @@ static void rel_of(const float *f, int local, const VehicleInfo *vi, float *rel,
     *pit = asinf(fmaxf(-1, fminf(1, l[1])));
 }
 
-int tur_read(uint32_t veh, const TurPath *p, const VehicleInfo *vi, float *rel, float *pit)
+static int tur_matrix(uint32_t veh,const TurPath *p,const VehicleInfo *vi,float *m)
 {
     uint32_t a = veh;
     for (int i = 0; i < p->depth; i++) { uint32_t q = 0; if (!eng_u32(a + p->off[i], &q) || !eng_ptr(q)) return 0; a = q; }
-    float m[16]; if (!eng_read(a + p->off[p->depth], m, 64)) return 0;
+    if (!eng_read(a + p->off[p->depth], m, 64)) return 0;
     if (!matrix_kind(m, vi->pos)) return 0;
-    rel_of(m + 8, p->local, vi, rel, pit);
+    return 1;
+}
+#include "elevation.inc"
+int tur_read(uint32_t veh, const TurPath *p, const VehicleInfo *vi, float *rel, float *pit){
+    float m[16];
+    if(!tur_matrix(veh,p,vi,m))return 0;
+    rel_of(m + 4*((p->row+2)%3),p->local,vi,rel,pit);
     return 1;
 }
 

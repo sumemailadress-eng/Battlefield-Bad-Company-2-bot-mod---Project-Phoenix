@@ -96,7 +96,7 @@ static void navg_maintain(double now)
 {
     if (!g_stairsDone) {
         int removed = 0;
-        if (nav_fix_stairs_step(g_grid, nav_ray, g_cfg.scanMode ? 25000 : 2500, &removed)) {
+        if (nav_fix_stairs_step(g_grid, nav_ray, g_cfg.scanMode ? 25000 : 96, &removed)) {
             g_stairsDone = 1;
             rt_log("nav: stair re-check done - %d false staircase link(s) removed, %d restored, %d staircase(s) added, %d rail top(s) dropped",
                    removed, nav_stairs_restored(), nav_stairs_added(), nav_rails_removed());
@@ -208,11 +208,14 @@ static int ensure_drive_mask(void)
 static void dscan_step(int budget)
 {
     if (g_dscanDone || !navg_ready() || !dscan_alloc()) return;
-    if (!ensure_drive_mask()) return;
+    if (!ensure_drive_mask() || g_dscanDone) return;
+    double scanStart = rt_now();
     int n = g_grid->w * g_grid->h * NAV_LAYERS;
     unsigned before = eng_ray_count();
     for (; g_dscanCursor < n; g_dscanCursor++) {
-        if (eng_ray_count() - before > (unsigned)budget) return;
+        unsigned spent = eng_ray_count() - before;
+        if (spent >= (unsigned)budget ||
+            (!g_cfg.scanMode && spent && rt_now()-scanStart >= .0015)) return;
         int node = g_dscanCursor; if (!g_driveMask[node]) continue;
         unsigned char v = 0x80;
         int e = nav_drive_step(g_grid, node, 0), nn = nav_drive_step(g_grid, node, 2);   /* east (+x) and north (+z) */
@@ -541,7 +544,7 @@ void navg_tick(double now)
 {
     if (!g_cfg.navBuild) return;
     nav_process_paths(1.5);
-    if (g_cfg.vehicles && g_gridDone && g_stairsDone) dscan_step(g_cfg.scanMode ? 8000 : 600);
+    if (g_cfg.vehicles && g_gridDone && g_stairsDone) dscan_step(g_cfg.scanMode ? 8000 : 96);
     if (g_failed) return;
     if (!g_grid) {
         /* wait until the level is settled and its layout is known */
@@ -567,7 +570,7 @@ void navg_tick(double now)
         return;
     }
     if (g_gridDone) { navg_maintain(now); return; }
-    if (nav_build_step(g_grid, nav_ray, 200000, g_cfg.navBudgetMs)) {
+    if (nav_build_step(g_grid, nav_ray, 200000, g_cfg.scanMode ? g_cfg.navBudgetMs : fmin(2.0,g_cfg.navBudgetMs))) {
         g_gridDone = 1;
         rt_log("nav: grid %s complete - %u rays in %.1f s of build time", g_key, g_grid->raysCast, g_grid->buildMs / 1000.0);
         char pa[1200]; rt_nav_cache_path(g_key, pa, sizeof pa);

@@ -738,7 +738,8 @@ void world_tick(double now)
         if (g_cfg.vehicles) {
             int w = 0;
             for (int i = 0; i < g_world.vehCount; i++) { VehicleInfo v = g_world.veh[i];
-                if (world_vehicle_read(v.entity, &v) && v.data == g_world.veh[i].data) g_world.veh[w++] = v; }
+                if (world_vehicle_read(v.entity, &v) && v.data == g_world.veh[i].data) g_world.veh[w++] = v;
+                else bots_vehicle_lost(&g_world.veh[i],now); }
             g_world.vehCount = w;
             if (g_world.cpCount && g_scanState == 0 && now - g_scanLastStart > 10 && now - g_world.levelSince > 8) world_cp_scan_request();   /* new vehicles: respawns, flag-unlocked spawners */
         }

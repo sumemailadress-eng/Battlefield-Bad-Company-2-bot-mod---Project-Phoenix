@@ -4,7 +4,7 @@
 #include "engine.h"
 #include "bc2_observe.h"
 
-#define PHX_VERSION "3.2.0"
+#define PHX_VERSION "3.2.5"
 #define MAX_BOTS 48
 #define MAX_CPS 16
 #define MAX_SPAWNS 64
@@ -149,6 +149,7 @@ void bots_credit_enemy_kill(uint32_t killer,uint32_t victim);
 void bots_note_drop(uint32_t bag,unsigned team,uint32_t owner,int kind);
 void bots_supply_received(int kind, uint32_t receiver, uint32_t soldier, uint32_t bag);
 void world_tick(double now);
+void bots_vehicle_lost(const VehicleInfo *v,double now);
 void world_cp_scan_request(void);
 int  world_find_player(uint32_t pointer, uint32_t id);   /* index into g_world.obs.players or -1 */
 const KitInfo *world_kit_for(int team, int cls);
@@ -180,10 +181,11 @@ int  navg_on_ground(const float *pos);   /* 1.6.3: the lowest walkable surface o
 int  navg_floors(const float *pos, float *heights, int max);
 int  navg_vehicle_block(const float *pos, float radius);
 /* turret.c: find a vehicle's turret transform by testing inputs */
-typedef struct TurPath { uint8_t depth, local; uint16_t off[3]; } TurPath;
+typedef struct TurPath { uint8_t depth, local; uint16_t off[3]; uint8_t row; } TurPath;
+int tur_elevation(uint32_t veh,const VehicleInfo *vi,int phase,float dir,TurPath *out,float *sign);
 void tur_reset(void);
 uint32_t tur_busy_vehicle(void);
-int  tur_search(uint32_t veh, const float *pos, int budget);
+int  tur_search(uint32_t veh, const float *pos, int budget,int abrams);
 int  tur_read(uint32_t veh, const TurPath *p, const VehicleInfo *vi, float *rel, float *pit);
 int  tur_count(void);
 const TurPath *tur_path(int i);
